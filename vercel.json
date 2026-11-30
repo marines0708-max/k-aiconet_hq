@@ -1,6 +1,23 @@
 {
+  "cleanUrls": true,
   "rewrites": [
-    { "source": "/", "destination": "/index.html", "has": [{ "type": "host", "value": "kaiconetwyoming.com" }] },
-    { "source": "/", "destination": "/index.html", "has": [{ "type": "host", "value": "www.kaiconetwyoming.com" }] }
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "kaiconetwyoming.com" }],
+      "destination": "/index.html"
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.kaiconetwyoming.com" }],
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    { "source": "/k-aiconet-busan-FINAL.html", "destination": "/korea", "permanent": true },
+    { "source": "/k-aiconet-busan-FINAL", "destination": "/korea", "permanent": true },
+    { "source": "/k-aiconet-newyork-FINAL.html", "destination": "/newyork", "permanent": true },
+    { "source": "/k-aiconet-newyork-FINAL", "destination": "/newyork", "permanent": true },
+    { "source": "/kaiconetwyoming-FINAL.html", "destination": "/", "permanent": true },
+    { "source": "/kaiconetwyoming-FINAL", "destination": "/", "permanent": true }
   ]
 }
