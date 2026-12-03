@@ -1,204 +1,495 @@
-<!doctype html>
-<html lang="ko" dir="ltr">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>전자공고 · Public Notices — K-AI CONET Co., Ltd.</title>
-<meta name="description" content="주식회사 케이에이아이코넷(K-AI CONET Co., Ltd.) 전자공고 게시판 · Public notices of K-AI CONET Co., Ltd.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<style>
-@font-face{font-family:"Inter";src:url("Inter-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
-:root{--cyan:#19d4ff;--gold:#f6c454;--ink:#f3f7ff;--muted:#aab8d8;--line:rgba(25,212,255,.22)}
-*{box-sizing:border-box;margin:0;padding:0}
-html{background:#040d2b}
-body{font-family:Inter,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans Arabic","Noto Sans Devanagari","Noto Sans JP","Noto Sans SC",sans-serif;color:var(--ink);line-height:1.6;overflow-wrap:break-word;min-height:100vh;
-  background:radial-gradient(1000px 600px at 85% 0%,rgba(25,120,255,.3),transparent 60%),linear-gradient(170deg,#050f33 0%,#071d5a 35%,#040d2b 100%)}
-html[lang="ko"] body,html[lang="ja"] body,html[lang="zh"] body{word-break:keep-all}
-html[lang="hi"] *,html[lang="ar"] *{letter-spacing:0!important}
-a{color:inherit;text-decoration:none}
-.wrap{width:100%;max-width:980px;margin:0 auto;padding:0 20px}
-.ltr{direction:ltr;unicode-bidi:isolate}
-.nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(5,15,51,.8);border-bottom:1px solid rgba(25,212,255,.12)}
-.nav .wrap{display:flex;align-items:center;gap:10px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:15px;white-space:nowrap;margin-inline-end:auto}
-.brand img{width:32px;height:32px;border-radius:50%}
-.brand b{color:var(--cyan)}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 14px;border-radius:12px;font-size:13px;font-weight:700;color:var(--cyan);border:1px solid rgba(0,212,255,.3);background:rgba(0,212,255,.05);cursor:pointer;white-space:nowrap;font-family:inherit}
-.btn:hover{background:rgba(0,212,255,.1)}
-.btn.gold{color:var(--gold);border-color:rgba(246,196,84,.5);background:rgba(246,196,84,.06)}
-.lang{position:relative}
-.lang>button{height:36px;padding:0 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;color:#E9EEF6;background:linear-gradient(180deg,rgba(0,212,255,.5),rgba(0,140,220,.12));border:1px solid rgba(0,212,255,.75);display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-family:inherit}
-.lang ul{position:absolute;inset-inline-end:0;top:calc(100% + 6px);min-width:170px;list-style:none;background:#0a1d4d;border:1px solid rgba(25,212,255,.35);border-radius:14px;padding:4px;box-shadow:0 18px 40px -16px rgba(0,0,0,.8);display:none;direction:ltr}
-.lang.open ul{display:block}
-.lang li button{width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;border-radius:9px;cursor:pointer;text-align:left}
-.lang li button:hover{background:rgba(255,255,255,.08);color:#fff}
-.lang li button.on{color:#fff;background:linear-gradient(180deg,rgba(0,212,255,.35),rgba(0,140,220,.1))}
-.lang li button i{width:26px;font-style:normal;font-size:10px;font-weight:800;color:var(--cyan);letter-spacing:.06em}
-@media(max-width:400px){.nav .home{padding:0 10px}.brand span{display:none}}
-.k{margin-top:40px;font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
-h1{margin-top:6px;font-size:34px;font-weight:900;color:#fff}
-.intro{margin-top:10px;font-size:14px;color:var(--muted)}
-.search{margin-top:26px;display:grid;gap:10px;grid-template-columns:1fr;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(10,30,90,.45)}
-@media(min-width:760px){.search{grid-template-columns:1.6fr 1fr 1fr auto}}
-.search label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:700;color:var(--muted)}
-.search input{height:40px;padding:0 12px;border-radius:10px;border:1px solid rgba(25,212,255,.3);background:#06143f;color:#fff;font:inherit;font-size:14px;color-scheme:dark}
-.search .btns{display:flex;align-items:flex-end;gap:8px}
-table{width:100%;margin-top:18px;border-collapse:collapse;font-size:14px}
-th,td{padding:12px 10px;border-bottom:1px solid rgba(25,212,255,.14);text-align:start;vertical-align:top}
-th{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
-td.t a{font-weight:700;color:#fff}td.t a:hover{color:var(--cyan);text-decoration:underline}
-td.t small{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--muted)}
-td.d{white-space:nowrap;color:var(--muted);font-size:13px}
-.empty{padding:40px 10px;text-align:center!important;color:var(--muted)}
-@media(max-width:759px){th.hm,td.hm{display:none}}
-.tools{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
-.doc{margin-top:18px;padding:28px 24px;border-radius:18px;border:1px solid rgba(246,196,84,.4);background:linear-gradient(170deg,rgba(14,40,110,.85),rgba(6,18,58,.95))}
-.doc h2{font-size:24px;font-weight:900;color:#fff;text-align:center}
-.meta{margin-top:14px;display:grid;gap:4px 16px;grid-template-columns:auto 1fr;font-size:13px;color:var(--muted)}
-.meta dt{font-weight:700;color:#c9d6ff}
-.sec{margin-top:22px;font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--gold);text-transform:uppercase}
-.body{margin-top:8px;font-size:15.5px;color:#eaf0ff;white-space:pre-line}
-.tr{margin-top:26px;padding-top:18px;border-top:1px dashed rgba(25,212,255,.3)}
-.tr h3{font-size:18px;font-weight:800;color:#fff;margin-top:6px}
-.note{margin-top:10px;font-size:12.5px;color:var(--muted);font-style:italic}
-.hist{margin-top:22px;padding-top:14px;border-top:1px dashed rgba(25,212,255,.3);font-size:13px;color:var(--muted);white-space:pre-line}
-footer{margin-top:60px;border-top:1px solid rgba(25,212,255,.12);padding:24px 0 40px;font-size:12.5px;color:var(--muted)}
-@media print{
-  html,body{background:#fff!important;color:#000!important}
-  .nav,.search,.tools,.noprint{display:none!important}
-  .doc{border:1px solid #000;background:#fff!important}
-  .doc h2,.tr h3,.body,.meta,.meta dt,.hist,.note,.sec,td.t a,td,th,h1,.k,.intro,footer{color:#000!important}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-AI CONET — 전자공고 (PUBLIC NOTICES)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #0d2b66 0%, #051129 65%, #030a18 100%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      margin-bottom: 40px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: #051129;
+    }
+    .nav-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(15, 23, 42, 0.65);
+      color: #e2e8f0;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover {
+      border-color: #38bdf8;
+      background: rgba(30, 58, 138, 0.55);
+    }
+    .hero {
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #f59e0b;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    .filter-card {
+      background: rgba(10, 25, 58, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1.2fr auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 24px;
+      backdrop-filter: blur(8px);
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(5, 17, 41, 0.85);
+      color: #f8fafc;
+      font-size: 13.5px;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-primary {
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: none;
+      background: #f59e0b;
+      color: #051129;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.75);
+      color: #e2e8f0;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .table-card {
+      background: rgba(10, 25, 58, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+    thead {
+      background: rgba(15, 38, 86, 0.9);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    th {
+      padding: 14px 16px;
+      font-weight: 600;
+      color: #93c5fd;
+      font-size: 13px;
+    }
+    td {
+      padding: 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      color: #e2e8f0;
+    }
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    tbody tr:hover {
+      background: rgba(30, 58, 138, 0.42);
+    }
+    tbody tr.active-row {
+      background: rgba(30, 64, 175, 0.45);
+    }
+    .notice-title {
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .detail-card {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 14px;
+      padding: 36px 40px;
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.55);
+      margin-bottom: 48px;
+      border: 1px solid #cbd5e1;
+    }
+    .detail-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #0f172a;
+      margin-bottom: 24px;
+    }
+    .detail-meta-info {
+      font-size: 13px;
+      color: #475569;
+    }
+    .print-btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid #0f172a;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .notice-doc-title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 22px;
+      letter-spacing: -0.01em;
+    }
+    .notice-intro {
+      font-size: 15px;
+      color: #1e293b;
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+    .notice-divider {
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      color: #0f172a;
+      margin: 20px 0;
+    }
+    .notice-list {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+    .notice-list li {
+      padding: 8px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 14.5px;
+      color: #1e293b;
+      word-break: keep-all;
+    }
+    .notice-list li strong {
+      color: #0f172a;
+      display: inline-block;
+      min-width: 195px;
+    }
+    .notice-sign {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 15px;
+      color: #0f172a;
+    }
+    .notice-date {
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    .notice-corp {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .notice-addr {
+      font-size: 13.5px;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+    .notice-ceo {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding-top: 24px;
+      font-size: 12.5px;
+      color: #94a3b8;
+      line-height: 1.8;
+    }
+    @media (max-width: 768px) {
+      .filter-card { grid-template-columns: 1fr; }
+      .detail-card { padding: 24px 20px; }
+      .notice-list li strong { display: block; margin-bottom: 2px; }
+    }
+    @media print {
+      body { background: #ffffff; color: #000000; }
+      .topbar, .hero, .filter-card, .table-card, .print-btn, footer { display: none !important; }
+      .container { padding: 0; max-width: 100%; }
+      .detail-card { box-shadow: none; border: none; padding: 10px; }
+    }
+  </style>
 </head>
 <body>
-<nav class="nav"><div class="wrap">
-  <a class="brand" href="/korea"><img src="usai-coin-192.webp" alt=""><span>K-AI <b>CONET</b></span></a>
-  <div class="lang" id="lang">
-    <button type="button" aria-haspopup="listbox" aria-expanded="false">🌐 <span id="langCode">KO</span></button>
-    <ul role="listbox" id="langList"></ul>
+  <div class="container">
+    <header class="topbar">
+      <a href="/korea" class="brand">
+        <span class="brand-badge">K</span>
+        <span>K-AI CONET</span>
+      </a>
+      <div class="nav-actions">
+        <span class="pill-btn">KO</span>
+        <a href="/korea" class="pill-btn">← 회사 홈</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">PUBLIC NOTICES · 전자공고</div>
+      <h1>전자공고</h1>
+      <p class="subtitle">주식회사 케이에이아이코넷(K-AI CONET Co., Ltd)의 상법상 공고를 게시합니다. 공고기간이 지난 공고도 삭제하지 않고 계속 게시합니다.</p>
+    </section>
+
+    <section class="filter-card">
+      <div class="field">
+        <label for="searchInput">제목·본문 검색</label>
+        <input type="text" id="searchInput" placeholder="예: 주식분할, 신주발행" />
+      </div>
+      <div class="field">
+        <label for="dateFrom">게시일(부터)</label>
+        <input type="date" id="dateFrom" />
+      </div>
+      <div class="field">
+        <label for="dateTo">게시일(까지)</label>
+        <input type="date" id="dateTo" />
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn-primary" onclick="filterNotices()">검색</button>
+        <button type="button" class="btn-secondary" onclick="resetFilter()">초기화</button>
+      </div>
+    </section>
+
+    <section class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 70px;">번호</th>
+            <th>제목</th>
+            <th style="width: 125px;">게시일</th>
+            <th style="width: 215px;">공고기간</th>
+            <th style="width: 125px;">만료일</th>
+          </tr>
+        </thead>
+        <tbody id="noticeTableBody"></tbody>
+      </table>
+    </section>
+
+    <section class="detail-card" id="noticeDetailCard">
+      <div class="detail-meta">
+        <div class="detail-meta-info" id="detailMetaText"></div>
+        <button type="button" class="print-btn" onclick="window.print()">공고문 인쇄 / PDF 저장</button>
+      </div>
+      <div id="detailContent"></div>
+    </section>
+
+    <footer>
+      <div>주식회사 케이에이아이코넷 · 대표이사 강일 · 사업자등록번호 692-88-02873</div>
+      <div>부산광역시 사하구 제석로 111-1, 비동 501호(당리동, 파크빌리지) · trade@k-aiconet.com</div>
+      <div>© 2026 K-AI CONET Co., Ltd.</div>
+    </footer>
   </div>
-  <a class="btn home" href="/korea" data-i="home"></a>
-</div></nav>
 
-<main class="wrap">
-  <div class="k" data-i="kicker"></div>
-  <h1 data-i="h1"></h1>
-  <p class="intro" data-i="intro"></p>
-  <div id="view"></div>
-</main>
+  <script>
+    const NOTICES = [
+      {
+        id: 2,
+        badge: "신주발행",
+        title: "신주발행 공고 (제3자배정 유상증자)",
+        postedDate: "2026-12-03",
+        period: "2027-01-05 ~ 2027-04-26",
+        expiryDate: "2027-04-26",
+        docTitle: "신주발행 공고 (제3자배정 유상증자)",
+        intro: "당사는 2027년 1월 5일 주주 전원의 서면결의(상법 제363조 제4항)에 의하여 정관 제8조 제2항 제1호에 따른 제3자배정 방식의 신주발행을 결의하였기에 상법 제418조 제4항의 규정에 의하여 아래와 같이 공고합니다.",
+        items: [
+          { label: "1. 신주의 종류와 수", value: "기명식 보통주식 100,000주" },
+          { label: "2. 1주의 액면가액", value: "금 100원 (2027년 1월 5일 주식분할 효력 발생 후 기준)" },
+          { label: "3. 1주의 발행가액", value: "금 10,000원 (총 발행가액 금 1,000,000,000원)" },
+          { label: "4. 청약 기간", value: "2027년 1월 5일 ~ 2027년 4월 26일" },
+          { label: "5. 주금 납입기일", value: "2027년 4월 26일" },
+          { label: "6. 주금 납입처", value: "당사 지정 주금납입 보관은행 (추후 청약 안내 시 개별 통지)" },
+          { label: "7. 배정 및 인수 방법", value: "당사 정관 제8조 제2항 제1호에 의거하여 신기술의 도입, 재무구조 개선 및 글로벌 플랫폼 사업 확장을 위한 경영상 목적 달성을 위하여 회사가 지정하는 제3자에게 신주를 배정함" },
+          { label: "8. 기타 사항", value: "청약 기간 내에 청약 및 주금 납입이 이루어지지 아니한 주식은 미발행 처리하며, 기타 신주발행에 관한 세부 사항은 대표이사에게 위임함" }
+        ],
+        noticeDate: "2026년 12월 3일"
+      },
+      {
+        id: 1,
+        badge: "주식분할",
+        title: "주식분할 및 구주권 제출 공고",
+        postedDate: "2026-12-03",
+        period: "2026-12-04 ~ 2027-01-04",
+        expiryDate: "2027-01-04",
+        docTitle: "주식분할 및 구주권 제출 공고",
+        intro: "당사는 2026년 11월 23일 주주 전원의 서면결의(상법 제363조 제4항)에 의하여 1주의 금액 금 10,000원의 주식 1주를 분할하여 1주의 금액 금 100원의 주식 100주로 하기로 결의하였기에 상법 제329조의2 및 제440조의 규정에 의하여 아래와 같이 공고합니다.",
+        items: [
+          { label: "1. 분할 전 1주의 금액 및 발행주식총수", value: "금 10,000원 / 기명식 보통주식 1,000주" },
+          { label: "2. 분할 후 1주의 금액 및 발행주식총수", value: "금 100원 / 기명식 보통주식 100,000주" },
+          { label: "3. 구주권 제출 기간", value: "2026년 12월 4일 ~ 2027년 1월 4일 (공고일 익일부터 1개월 이상)" },
+          { label: "4. 주식분할 효력 발생일", value: "2027년 1월 5일 (구주권 제출 기간 만료일의 익일)" },
+          { label: "5. 구주권 제출 장소", value: "부산광역시 사하구 제석로 111-1, 비동 501호(당리동, 파크빌리지) 당사 본점" },
+          { label: "6. 참고사항", value: "당사는 주권을 발행하지 아니하였거나 주권미발행 확인서를 교부한 경우에도 위 구주권 제출 기간 만료일의 익일에 주식분할의 효력이 발생합니다." }
+        ],
+        noticeDate: "2026년 12월 3일"
+      }
+    ];
 
-<footer><div class="wrap">
-  <div data-i="f1"></div>
-  <div data-i="f2"></div>
-  <div class="noprint" style="margin-top:6px">© 2026 K-AI CONET Co., Ltd.</div>
-</div></footer>
+    let selectedId = 1;
 
-<script>
-/*
-  ── 공고 등록 방법 ──────────────────────────────────────────────
-  아래 NOTICES 목록 맨 앞에 항목을 하나 추가합니다. 오래된 공고는 절대 지우지 않습니다.
-    no       공고 번호 (1, 2, 3 …)
-    posted   최초 게시일 "YYYY-MM-DD"
-    from,to  공고기간 시작일·종료일 "YYYY-MM-DD"
-    changed  변경일 목록, 예: ["2026-12-10"] (없으면 [])
-    title    한국어 제목 (법적 원문)      title_en  영어 제목 (참고용)
-    body     한국어 본문 (법적 원문)      body_en   영어 본문 (참고용)
-    history  변경 내용 설명 (없으면 "")   pdf       PDF 파일 경로 (없으면 "")
-  ────────────────────────────────────────────────────────────────
-*/
-const NOTICES = [];
+    function renderTable(list) {
+      const tbody = document.getElementById("noticeTableBody");
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:32px; color:#94a3b8;">검색 조건에 일치하는 공고가 없습니다.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(n => `
+        <tr class="${n.id === selectedId ? 'active-row' : ''}" onclick="selectNotice(${n.id})">
+          <td>${n.id}</td>
+          <td><div class="notice-title"><span class="status-badge">${n.badge}</span><span>${n.title}</span></div></td>
+          <td>${n.postedDate}</td>
+          <td>${n.period}</td>
+          <td>${n.expiryDate}</td>
+        </tr>
+      `).join("");
+    }
 
-const LANGS={"en":"English","ko":"한국어","es":"Español","hi":"हिन्दी","ar":"العربية","ja":"日本語","zh":"中文"};
-const ADDR_EN="B-501, 111-1 Jeseok-ro, Saha-gu, Busan, Republic of Korea · trade@k-aiconet.com";
-const T={
-"ko":{kicker:"Public Notices · 전자공고",h1:"전자공고",intro:"주식회사 케이에이아이코넷(K-AI CONET Co., Ltd.)의 상법상 공고를 게시합니다. 공고기간이 지난 공고도 삭제하지 않고 계속 게시합니다.",kw:"제목·본문 검색",ph:"예: 주식분할",from:"게시일(부터)",to:"게시일(까지)",search:"검색",reset:"초기화",th_no:"번호",th_title:"제목",th_posted:"게시일",th_period:"공고기간",th_changed:"변경일",empty:"등록된 공고가 없습니다.",nores:"검색 결과가 없습니다.",home:"← 회사 홈",list:"← 목록",print:"인쇄",pdf:"PDF 내려받기",m_no:"공고번호",m_posted:"최초 게시일",m_period:"공고기간",m_changed:"변경일",noFmt:"제{n}호",orig:"원문 (한국어)",tr:"영어 번역 (참고용)",prevail:"번역문은 참고용이며, 법적 효력은 한국어 원문에 있습니다.",f1:"주식회사 케이에이아이코넷 · 대표이사 강일 · 사업자등록번호 692-86-02873",f2:"부산광역시 사하구 제석로 111-1, B동 501호 · trade@k-aiconet.com"},
-"en":{kicker:"Public Notices",h1:"Public Notices",intro:"Statutory public notices of K-AI CONET Co., Ltd. under the Korean Commercial Act. Notices remain posted after their notice period ends.",kw:"Search title or text",ph:"e.g. stock split",from:"Posted from",to:"Posted until",search:"Search",reset:"Reset",th_no:"No.",th_title:"Title",th_posted:"Posted",th_period:"Notice period",th_changed:"Amended",empty:"No notices have been posted.",nores:"No results found.",home:"← Company home",list:"← List",print:"Print",pdf:"Download PDF",m_no:"Notice no.",m_posted:"First posted",m_period:"Notice period",m_changed:"Amended",noFmt:"No. {n}",orig:"Korean original",tr:"English translation (for reference)",prevail:"This translation is for reference only. The Korean original is the legally binding text.",f1:"K-AI CONET Co., Ltd. · CEO IL KANG · Business reg. no. 692-86-02873",f2:ADDR_EN},
-"es":{kicker:"Avisos legales",h1:"Avisos legales",intro:"Avisos legales de K-AI CONET Co., Ltd. conforme a la Ley de Comercio de Corea. Los avisos permanecen publicados después de su plazo.",kw:"Buscar en título o texto",ph:"p. ej., división de acciones",from:"Publicado desde",to:"Publicado hasta",search:"Buscar",reset:"Restablecer",th_no:"N.º",th_title:"Título",th_posted:"Publicado",th_period:"Plazo del aviso",th_changed:"Modificado",empty:"No hay avisos publicados.",nores:"No se encontraron resultados.",home:"← Inicio de la empresa",list:"← Lista",print:"Imprimir",pdf:"Descargar PDF",m_no:"N.º de aviso",m_posted:"Primera publicación",m_period:"Plazo del aviso",m_changed:"Modificado",noFmt:"N.º {n}",orig:"Original en coreano",tr:"Traducción al inglés (referencia)",prevail:"La traducción es solo de referencia. El texto original en coreano es el jurídicamente vinculante.",f1:"K-AI CONET Co., Ltd. · Director ejecutivo IL KANG · N.º de registro 692-86-02873",f2:ADDR_EN},
-"hi":{kicker:"सार्वजनिक सूचनाएँ",h1:"सार्वजनिक सूचनाएँ",intro:"कोरियाई वाणिज्य अधिनियम के तहत K-AI CONET Co., Ltd. की वैधानिक सार्वजनिक सूचनाएँ। सूचना अवधि समाप्त होने के बाद भी सूचनाएँ प्रकाशित रहती हैं।",kw:"शीर्षक या पाठ खोजें",ph:"उदा. शेयर विभाजन",from:"प्रकाशित (से)",to:"प्रकाशित (तक)",search:"खोजें",reset:"रीसेट",th_no:"क्रमांक",th_title:"शीर्षक",th_posted:"प्रकाशन तिथि",th_period:"सूचना अवधि",th_changed:"संशोधित",empty:"कोई सूचना प्रकाशित नहीं है।",nores:"कोई परिणाम नहीं मिला।",home:"← कंपनी होम",list:"← सूची",print:"प्रिंट",pdf:"PDF डाउनलोड",m_no:"सूचना क्रमांक",m_posted:"पहली बार प्रकाशित",m_period:"सूचना अवधि",m_changed:"संशोधित",noFmt:"क्रमांक {n}",orig:"मूल कोरियाई पाठ",tr:"अंग्रेज़ी अनुवाद (संदर्भ हेतु)",prevail:"यह अनुवाद केवल संदर्भ के लिए है। कानूनी रूप से मान्य पाठ मूल कोरियाई पाठ है।",f1:"K-AI CONET Co., Ltd. · CEO IL KANG · व्यवसाय पंजीकरण सं. 692-86-02873",f2:ADDR_EN},
-"ar":{kicker:"الإعلانات الرسمية",h1:"الإعلانات الرسمية",intro:"الإعلانات القانونية لشركة K-AI CONET Co., Ltd. وفقًا لقانون التجارة الكوري. تبقى الإعلانات منشورة بعد انتهاء مدتها.",kw:"ابحث في العنوان أو النص",ph:"مثال: تجزئة الأسهم",from:"تاريخ النشر (من)",to:"تاريخ النشر (إلى)",search:"بحث",reset:"إعادة تعيين",th_no:"الرقم",th_title:"العنوان",th_posted:"تاريخ النشر",th_period:"مدة الإعلان",th_changed:"تاريخ التعديل",empty:"لا توجد إعلانات منشورة.",nores:"لا توجد نتائج.",home:"→ الصفحة الرئيسية للشركة",list:"→ القائمة",print:"طباعة",pdf:"تنزيل PDF",m_no:"رقم الإعلان",m_posted:"تاريخ النشر الأول",m_period:"مدة الإعلان",m_changed:"تاريخ التعديل",noFmt:"رقم {n}",orig:"النص الأصلي بالكورية",tr:"الترجمة الإنجليزية (للاستئناس)",prevail:"هذه الترجمة للاستئناس فقط، والنص الكوري الأصلي هو النص الملزم قانونًا.",f1:"K-AI CONET Co., Ltd. · الرئيس التنفيذي IL KANG · رقم السجل التجاري 692-86-02873",f2:ADDR_EN},
-"ja":{kicker:"電子公告",h1:"電子公告",intro:"韓国商法に基づくK-AI CONET Co., Ltd.の公告を掲載します。公告期間の経過後も削除せず掲載を続けます。",kw:"件名・本文検索",ph:"例：株式分割",from:"掲載日（から）",to:"掲載日（まで）",search:"検索",reset:"リセット",th_no:"番号",th_title:"件名",th_posted:"掲載日",th_period:"公告期間",th_changed:"変更日",empty:"掲載中の公告はありません。",nores:"該当する公告はありません。",home:"← 会社ホーム",list:"← 一覧",print:"印刷",pdf:"PDFダウンロード",m_no:"公告番号",m_posted:"初回掲載日",m_period:"公告期間",m_changed:"変更日",noFmt:"第{n}号",orig:"韓国語原文",tr:"英語訳（参考）",prevail:"翻訳は参考用です。法的効力は韓国語原文にあります。",f1:"K-AI CONET Co., Ltd. · 代表取締役 IL KANG · 事業者登録番号 692-86-02873",f2:ADDR_EN},
-"zh":{kicker:"电子公告",h1:"电子公告",intro:"依据韩国商法发布 K-AI CONET Co., Ltd. 的法定公告。公告期满后仍持续保留。",kw:"搜索标题或正文",ph:"例：股份拆分",from:"发布日期（起）",to:"发布日期（止）",search:"搜索",reset:"重置",th_no:"编号",th_title:"标题",th_posted:"发布日期",th_period:"公告期间",th_changed:"变更日期",empty:"暂无公告。",nores:"未找到结果。",home:"← 公司首页",list:"← 列表",print:"打印",pdf:"下载 PDF",m_no:"公告编号",m_posted:"首次发布",m_period:"公告期间",m_changed:"变更日期",noFmt:"第{n}号",orig:"韩文原文",tr:"英文译文（仅供参考）",prevail:"译文仅供参考，具有法律效力的是韩文原文。",f1:"K-AI CONET Co., Ltd. · 代表理事 IL KANG · 营业执照号 692-86-02873",f2:ADDR_EN}
-};
-const RTL=["ar"];
-let L="ko";
-const tt=k=>(T[L]&&T[L][k]!=null)?T[L][k]:T.en[k];
-const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const DAYS=["일","월","화","수","목","금","토"];
-function fdate(iso){
-  const [y,m,d]=iso.split("-").map(Number);
-  if(L==="ko"){const w=new Date(Date.UTC(y,m-1,d)).getUTCDay();return y+"년 "+m+"월 "+d+"일("+DAYS[w]+")";}
-  try{return new Intl.DateTimeFormat(L,{year:"numeric",month:"short",day:"numeric",weekday:"short",timeZone:"UTC"}).format(new Date(Date.UTC(y,m-1,d)));}catch(e){return iso;}
-}
-const period=n=>fdate(n.from)+" ~ "+fdate(n.to);
-const view=document.getElementById("view");
+    function selectNotice(id) {
+      selectedId = id;
+      const notice = NOTICES.find(n => n.id === id) || NOTICES[0];
+      document.getElementById("detailMetaText").textContent =
+        `공고번호 제${notice.id}호 · 게시일: ${notice.postedDate} · 공고기간: ${notice.period} · 만료일: ${notice.expiryDate}`;
+      document.getElementById("detailContent").innerHTML = `
+        <div class="notice-doc-title">${notice.docTitle}</div>
+        <p class="notice-intro">${notice.intro}</p>
+        <div class="notice-divider">- 아 래 -</div>
+        <ul class="notice-list">
+          ${notice.items.map(item => `<li><strong>${item.label}:</strong> ${item.value}</li>`).join("")}
+        </ul>
+        <div class="notice-sign">
+          <div class="notice-date">${notice.noticeDate}</div>
+          <div class="notice-corp">주식회사 케이에이아이코넷</div>
+          <div class="notice-addr">부산광역시 사하구 제석로 111-1, 비동 501호(당리동, 파크빌리지)</div>
+          <div class="notice-ceo">대표이사 강 일 (법인인감)</div>
+        </div>
+      `;
+      filterNotices(false);
+    }
 
-function list(){
-  const q=new URLSearchParams(location.search);
-  const kw=(q.get("q")||"").trim(),from=q.get("from")||"",to=q.get("to")||"";
-  const rows=NOTICES.filter(n=>
-    (!kw||[n.title,n.title_en,n.body,n.body_en].join(" ").toLowerCase().includes(kw.toLowerCase()))&&
-    (!from||n.posted>=from)&&(!to||n.posted<=to));
-  const keep=q.get("lang")?'<input type="hidden" name="lang" value="'+esc(q.get("lang"))+'">':"";
-  view.innerHTML=
-    '<form class="search" method="get">'+keep+
-      '<label>'+esc(tt("kw"))+'<input name="q" value="'+esc(kw)+'" placeholder="'+esc(tt("ph"))+'"></label>'+
-      '<label>'+esc(tt("from"))+'<input type="date" name="from" value="'+esc(from)+'"></label>'+
-      '<label>'+esc(tt("to"))+'<input type="date" name="to" value="'+esc(to)+'"></label>'+
-      '<div class="btns"><button class="btn gold" type="submit">'+esc(tt("search"))+'</button><a class="btn" href="/korea-notice">'+esc(tt("reset"))+'</a></div>'+
-    '</form>'+
-    '<table><thead><tr><th>'+esc(tt("th_no"))+'</th><th>'+esc(tt("th_title"))+'</th><th>'+esc(tt("th_posted"))+'</th><th class="hm">'+esc(tt("th_period"))+'</th><th class="hm">'+esc(tt("th_changed"))+'</th></tr></thead><tbody>'+
-    (rows.length?rows.map(n=>
-      '<tr><td class="d">'+n.no+'</td><td class="t"><a href="?n='+n.no+'">'+esc(n.title)+'</a>'+(L!=="ko"&&n.title_en?'<small>'+esc(n.title_en)+'</small>':'')+'</td>'+
-      '<td class="d">'+fdate(n.posted)+'</td><td class="d hm">'+period(n)+'</td><td class="d hm">'+(n.changed.length?fdate(n.changed[n.changed.length-1]):"-")+'</td></tr>').join("")
-      :'<tr><td colspan="5" class="empty">'+esc(NOTICES.length?tt("nores"):tt("empty"))+'</td></tr>')+
-    '</tbody></table>';
-}
+    function filterNotices(resetSelection = true) {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const from = document.getElementById("dateFrom").value;
+      const to = document.getElementById("dateTo").value;
+      const filtered = NOTICES.filter(n => {
+        const text = (n.title + " " + n.intro + " " + n.items.map(i => i.label + i.value).join(" ")).toLowerCase();
+        const matchQ = !q || text.includes(q);
+        const matchFrom = !from || n.postedDate >= from;
+        const matchTo = !to || n.postedDate <= to;
+        return matchQ && matchFrom && matchTo;
+      });
+      renderTable(filtered);
+      if (resetSelection && filtered.length && !filtered.some(n => n.id === selectedId)) {
+        selectNotice(filtered[0].id);
+      }
+    }
 
-function detail(n){
-  document.title=n.title+" — "+tt("h1")+" | K-AI CONET Co., Ltd.";
-  view.innerHTML=
-    '<div class="tools"><a class="btn" href="/korea-notice">'+esc(tt("list"))+'</a><button class="btn gold" type="button" onclick="window.print()">'+esc(tt("print"))+'</button>'+
-    (n.pdf?'<a class="btn" href="'+esc(n.pdf)+'" download>'+esc(tt("pdf"))+'</a>':'')+'</div>'+
-    '<article class="doc"><h2 lang="ko">'+esc(n.title)+'</h2>'+
-    '<dl class="meta"><dt>'+esc(tt("m_no"))+'</dt><dd>'+esc(tt("noFmt").replace("{n}",n.no))+'</dd>'+
-    '<dt>'+esc(tt("m_posted"))+'</dt><dd>'+fdate(n.posted)+'</dd>'+
-    '<dt>'+esc(tt("m_period"))+'</dt><dd>'+period(n)+'</dd>'+
-    (n.changed.length?'<dt>'+esc(tt("m_changed"))+'</dt><dd>'+n.changed.map(fdate).join(", ")+'</dd>':'')+'</dl>'+
-    '<div class="sec">'+esc(tt("orig"))+'</div><div class="body" lang="ko" dir="ltr">'+esc(n.body)+'</div>'+
-    (n.history?'<div class="hist" lang="ko" dir="ltr">'+esc(n.history)+'</div>':'')+
-    (n.body_en?'<section class="tr" lang="en" dir="ltr"><div class="sec">'+esc(tt("tr"))+'</div>'+(n.title_en?'<h3>'+esc(n.title_en)+'</h3>':'')+
-      '<div class="body">'+esc(n.body_en)+'</div></section>'+
-      '<p class="note">'+esc(tt("prevail"))+(L!=="en"?' / '+esc(T.en.prevail):'')+'</p>':'')+
-    '</article>';
-}
+    function resetFilter() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("dateFrom").value = "";
+      document.getElementById("dateTo").value = "";
+      renderTable(NOTICES);
+      selectNotice(1);
+    }
 
-function render(){
-  const id=new URLSearchParams(location.search).get("n");
-  const found=id&&NOTICES.find(n=>String(n.no)===id);
-  found?detail(found):list();
-}
-function apply(l,save){
-  L=T[l]?l:"en";
-  document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=tt(el.getAttribute("data-i"));});
-  document.documentElement.lang=L;document.documentElement.dir=RTL.includes(L)?"rtl":"ltr";
-  document.getElementById("langCode").textContent=L.toUpperCase();
-  document.querySelectorAll("#langList button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
-  if(save){try{localStorage.setItem("lang",L)}catch(e){}}
-  render();
-}
-function detect(){
-  const q=new URLSearchParams(location.search).get("lang");if(q&&T[q])return q;
-  try{const s=localStorage.getItem("lang");if(s&&T[s])return s}catch(e){}
-  const prefs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"]);
-  for(const p of prefs){const c=String(p).toLowerCase().split("-")[0];if(T[c])return c;}
-  return "en";
-}
-const listEl=document.getElementById("langList"),box=document.getElementById("lang");
-Object.keys(LANGS).forEach(l=>{const li=document.createElement("li");const b=document.createElement("button");b.type="button";b.dataset.l=l;b.innerHTML="<i>"+l.toUpperCase()+"</i>"+LANGS[l];b.onclick=()=>{apply(l,true);box.classList.remove("open")};li.appendChild(b);listEl.appendChild(li)});
-box.querySelector("button").onclick=e=>{e.stopPropagation();box.classList.toggle("open")};
-document.addEventListener("click",()=>box.classList.remove("open"));
-apply(detect());
-</script>
+    selectNotice(1);
+  </script>
 </body>
 </html>
