@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#07122B">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>USAI Exchange — Global Trade. AI Finance. | K-AI CONET</title>
-<meta name="description" content="USAI Exchange by K-AI CONET LLC (Wyoming, USA): live markets, swaps in your own wallet, and cash out to your bank through a licensed partner. We never hold your funds.">
+<meta name="description" content="USAI Exchange by K-AI CONET WYOMING LLC, USA: live markets, swaps in your own wallet, and cash out to your bank through a licensed partner. We never hold your funds.">
 <meta property="og:title" content="USAI Exchange — Global Trade. AI Finance.">
-<meta property="og:description" content="One wallet. One exchange. Non-custodial markets and swaps on Polygon by K-AI CONET LLC, Wyoming, USA.">
+<meta property="og:description" content="One wallet. One exchange. Non-custodial markets and swaps on Polygon by K-AI CONET WYOMING LLC, USA.">
 <meta property="og:image" content="https://k-aiconet.com/usai-coin-384.webp">
 <link rel="canonical" href="https://k-aiconet.com/exchange">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -15,22 +16,24 @@
 <style>
 @font-face{font-family:"Inter";src:url("Inter-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#04080F;--blue:#1A5FFF;--cyan:#19d4ff;--gold:#F5D06E;--gold2:#C8A84B;--green:#00FF9D;--purple:#9B6DFF;--ink:#fff;--muted:rgba(255,255,255,.66);--hint:rgba(200,225,255,.45);--line:rgba(0,200,255,.14)}
+:root{--bg:#07122B;--blue:#1A5FFF;--cyan:#19d4ff;--gold:#F5D06E;--gold2:#C8A84B;--green:#00FF9D;--purple:#9B6DFF;--ink:#fff;--muted:rgba(255,255,255,.80);--hint:rgba(205,225,255,.62);--line:rgba(0,200,255,.14)}
 html{scroll-behavior:smooth;background:var(--bg)}
-body{font-family:Inter,'Noto Sans KR',system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+body{font-family:Inter,'Noto Sans KR',system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse 120% 70% at 50% -10%,#123a8a 0%,#0a1c45 38%,var(--bg) 70%) no-repeat,var(--bg);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 .mono{font-family:'DM Mono',monospace}
 .orb{font-family:Orbitron,sans-serif}
 /* background */
 .bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,200,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,.03) 1px,transparent 1px);background-size:64px 64px}
-.bg-glow{position:fixed;top:12%;left:58%;transform:translateX(-50%);width:900px;height:620px;background:radial-gradient(ellipse,rgba(0,80,200,.14) 0%,transparent 62%);pointer-events:none;z-index:0}
+.bg-glow{position:fixed;top:12%;left:58%;transform:translateX(-50%);width:900px;height:620px;background:radial-gradient(ellipse,rgba(40,110,255,.20) 0%,transparent 62%);pointer-events:none;z-index:0}
 main,nav,footer{position:relative;z-index:2}
 /* nav */
-nav{position:sticky;top:0;z-index:50;background:rgba(4,8,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:50;background:rgba(7,18,43,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;font-family:Orbitron,sans-serif;font-size:15px;letter-spacing:3px}
 .brand b{color:var(--cyan);font-weight:700}
+.brand .mark{flex:none;border-radius:11px;box-shadow:0 0 0 1px rgba(125,240,255,.25),0 6px 22px rgba(0,140,255,.45),0 0 26px rgba(0,212,255,.25);transition:transform .3s}
+.brand:hover .mark{transform:scale(1.06)}
 .links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
 .links a:hover{color:#fff}
 .navr{display:flex;align-items:center;gap:10px}
@@ -119,6 +122,59 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--hint);fo
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 footer a:hover{color:#fff}
 .disc{margin-top:10px;max-width:760px}
+
+/* ===== Times Square / MarketSite 전광판 ===== */
+.tape{position:relative;z-index:2;overflow:hidden;height:36px;background:rgba(3,10,28,.85);border-bottom:1px solid var(--line)}
+.track{display:flex;width:max-content;animation:marq 40s linear infinite;will-change:transform}
+.track.rev{animation-direction:reverse}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tape .it{font:500 13px 'DM Mono',monospace;padding:10px 22px;white-space:nowrap;color:var(--hint)}
+.tape .it b{color:#fff;font-weight:500;margin-inline-start:7px}
+.tape .it em{font-style:normal;margin-inline-start:7px}
+.up{color:#00FF9D}.dn{color:#ff6b6b}
+h1.mega{margin-top:20px;font-family:Orbitron,sans-serif;font-weight:900;line-height:.98;font-size:clamp(44px,6vw,94px);letter-spacing:1px}
+h1.mega .u{display:block;color:#fff}
+h1.mega .x{display:block;background:linear-gradient(90deg,#19d4ff 0%,#1A5FFF 55%,#9B6DFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(26,95,255,.5))}
+.tagline{margin-top:20px;font-weight:900;font-size:clamp(22px,2.4vw,32px);line-height:1.25}
+.tagline .bl{color:var(--blue)}
+.tagline .gd{display:block;margin-top:6px;font-family:'Noto Sans KR',serif;font-style:italic;font-weight:400;color:var(--gold)}
+[dir=rtl] .tagline .gd{font-style:normal}
+.board-sec{position:relative;padding:0 24px 0}
+.hero{padding:40px 0 22px}.hero .scene{height:440px}.hero .tag{margin-top:0}
+.board{position:relative;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:180px minmax(0,1fr);border-radius:14px;overflow:hidden;background:#01040b;border:1px solid rgba(25,212,255,.4);box-shadow:0 0 0 7px #060c1a,0 0 0 8px rgba(25,212,255,.2),0 34px 90px rgba(0,70,220,.4);transform:perspective(1500px) rotateX(7deg);transform-origin:50% 100%}
+.clock{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(180deg,#0c33b0,#061650);border-inline-end:1px solid rgba(255,255,255,.14)}
+.clock .k{font:700 11px Orbitron,sans-serif;letter-spacing:3px;color:#bcd2ff}
+.clock .t{font:500 28px 'DM Mono',monospace;color:#fff;text-shadow:0 0 12px rgba(140,200,255,.85)}
+.clock .live{display:flex;align-items:center;gap:7px;font:700 11px Orbitron,sans-serif;letter-spacing:2px;color:#ff6464}
+.clock .live i{width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b;animation:blink 1.2s infinite}
+.rows{min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.row{overflow:hidden;white-space:nowrap}
+.ra{height:46px;background:linear-gradient(180deg,#0d34b8,#0a2a92)}
+.ra .it{font:800 18px Orbitron,sans-serif;letter-spacing:3px;color:#fff;padding:12px 0}
+.ra .sep{color:var(--gold);padding:0 26px;font-size:14px}
+.rb{height:100px;background:#000}
+.rb .it{display:flex;align-items:baseline;gap:16px;padding:22px 44px;font:500 46px 'DM Mono',monospace;color:#fff;text-shadow:0 0 14px rgba(255,255,255,.35)}
+.rb .it s{text-decoration:none;font:900 34px Orbitron,sans-serif;color:var(--gold);text-shadow:0 0 14px rgba(245,208,110,.55)}
+.rb .it em{font-style:normal;font-size:30px}
+.rb .it em.up{text-shadow:0 0 14px rgba(0,255,157,.55)}.rb .it em.dn{text-shadow:0 0 14px rgba(255,90,90,.55)}
+.rc{height:40px;background:#030a1a;border-top:1px solid rgba(255,255,255,.08)}
+.rc .it{font:600 14px 'DM Mono',monospace;letter-spacing:4px;color:var(--gold);padding:12px 0}
+.rc .sep{color:var(--cyan);padding:0 24px}
+.led{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,transparent 52%,rgba(0,0,0,.55) 58%);background-size:4px 4px}
+.glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.08),transparent 38%)}
+.skyline{display:block;max-width:1280px;width:100%;height:130px;margin:-6px auto 0}
+@media (max-width:760px){
+  .board{grid-template-columns:minmax(0,1fr);transform:none}
+  .clock{flex-direction:row;gap:16px;padding:9px}
+  .clock .t{font-size:18px}
+  .rb{height:72px}.rb .it{font-size:30px;padding:16px 26px}.rb .it s{font-size:22px}.rb .it em{font-size:20px}
+  .ra .it{font-size:14px}.ra{height:40px}.ra .it{padding:11px 0}
+  .skyline{height:80px}
+}
+.flu{animation:flu 1.6s ease-out}.fld{animation:fld 1.6s ease-out}
+@keyframes flu{0%{background:rgba(0,255,157,.45);color:#fff}100%{background:transparent}}
+@keyframes fld{0%{background:rgba(255,80,80,.45);color:#fff}100%{background:transparent}}
+.tape .it b,.rb .it .pr{border-radius:6px;padding:0 4px}
 /* animations */
 @keyframes goldRing{from{transform:rotateX(65deg) rotateZ(0deg)}to{transform:rotateX(65deg) rotateZ(360deg)}}
 @keyframes blueRing{from{transform:rotateX(65deg) rotateZ(180deg)}to{transform:rotateX(65deg) rotateZ(-180deg)}}
@@ -141,7 +197,7 @@ footer a:hover{color:#fff}
 <div class="bg-grid"></div><div class="bg-glow"></div>
 
 <nav><div class="wrap">
-  <a class="brand" href="/"><img src="usai-coin-192.webp" alt="" width="30" height="30"><span>K-AI <b>CONET</b></span></a>
+  <a class="brand" href="/"><svg class="mark" width="42" height="42" viewBox="0 0 512 512" role="img" aria-label="USAI"><defs><linearGradient id="mkBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F5BFF"/><stop offset=".55" stop-color="#0D2F7A"/><stop offset="1" stop-color="#071A4A"/></linearGradient><radialGradient id="mkGlow" cx=".5" cy=".42" r=".55"><stop offset="0" stop-color="#7FD4FF" stop-opacity=".22"/><stop offset="1" stop-color="#00D4FF" stop-opacity="0"/></radialGradient><linearGradient id="mkC" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00A8E8"/><stop offset="1" stop-color="#4FE3FF"/></linearGradient><linearGradient id="mkG" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE07A"/><stop offset="1" stop-color="#D99A17"/></linearGradient><linearGradient id="mkU" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C8DCF5"/></linearGradient></defs><rect width="512" height="512" rx="114" fill="url(#mkBg)"/><rect width="512" height="512" rx="114" fill="url(#mkGlow)"/><g fill="none" stroke-linecap="round" stroke-width="22"><path d="M 118.4 159.6 A 168 168 0 0 1 393.6 352.4" stroke="url(#mkC)"/><path d="M 374.8 374.8 A 168 168 0 0 1 103.7 185.0" stroke="url(#mkG)"/></g><path d="M 186 176 V 282 A 70 70 0 0 0 326 282 V 176" fill="none" stroke="url(#mkU)" stroke-width="36" stroke-linecap="round"/></svg><span>K-AI <b>CONET</b></span></a>
   <div class="links">
     <a href="#markets" data-i="nav_markets"></a>
     <a href="#pillars" data-i="nav_pillars"></a>
@@ -159,10 +215,12 @@ footer a:hover{color:#fff}
 </div></nav>
 
 <main>
+<div class="tape" aria-hidden="true" dir="ltr"><div class="track" id="tape" style="animation-duration:45s"></div></div>
 <header class="hero"><div class="wrap">
   <div>
-    <div class="tag"><i></i><span>USAI EXCHANGE · K-AI CONET LLC · WYOMING, USA</span></div>
-    <h1><span data-i="h1a"></span><span class="l2" data-i="h1b"></span><span class="l3" data-i="h1c"></span></h1>
+    <div class="tag"><i></i><span>USAI EXCHANGE · K-AI CONET WYOMING LLC · USA</span></div>
+    <h1 class="mega"><span class="u">USAI</span><span class="x">EXCHANGE</span></h1>
+    <p class="tagline"><span data-i="h1a"></span> <span class="bl" data-i="h1b"></span><span class="gd" data-i="h1c"></span></p>
     <p class="sub" data-i="sub"></p>
     <div class="cta">
       <a class="btn primary" href="https://usai-wallet.vercel.app/exchange" data-i="open"></a>
@@ -203,9 +261,18 @@ footer a:hover{color:#fff}
   </div>
 </div></header>
 
-<div class="ticker" id="markets" aria-live="polite"><div class="wrap" id="tick">
-  <span>USDC<b>—</b></span><span>USDT<b>—</b></span><span>BTC<b>—</b></span><span>ETH<b>—</b></span><span>POL<b>—</b></span>
-</div></div>
+<section class="board-sec" id="markets" aria-label="Live market board">
+  <div class="board" dir="ltr">
+    <div class="clock"><div class="k">NEW YORK</div><div class="t" id="nyTime">--:--:--</div><div class="live"><i></i>LIVE</div></div>
+    <div class="rows">
+      <div class="row ra"><div class="track" id="trA" style="animation-duration:36s"></div></div>
+      <div class="row rb"><div class="track" id="trB" style="animation-duration:55s"></div></div>
+      <div class="row rc"><div class="track rev" id="trC" style="animation-duration:48s"></div></div>
+    </div>
+    <div class="led"></div><div class="glare"></div>
+  </div>
+  <svg class="skyline" id="sky" viewBox="0 0 1280 130" preserveAspectRatio="none" aria-hidden="true"></svg>
+</section>
 
 <section id="pillars"><div class="wrap">
   <div class="eyebrow" data-i="ex_eyebrow"></div>
@@ -270,12 +337,12 @@ footer a:hover{color:#fff}
 
 <footer><div class="wrap">
   <div>
-    <div style="color:#fff;font-weight:700">K-AI CONET LLC · Wyoming, USA</div>
+    <div style="color:#fff;font-weight:700">K-AI CONET WYOMING LLC, USA</div>
     <div>1621 Central Ave, Cheyenne, WY 82001, USA · <a href="mailto:ceo@k-aiconet.com">ceo@k-aiconet.com</a></div>
     <div><a href="/">Home</a> · <a href="/newyork">New York</a> · <a href="/korea">Busan R&amp;D</a></div>
     <p class="disc" data-i="disc"></p>
   </div>
-  <div class="mono">© 2026 K-AI CONET LLC</div>
+  <div class="mono">© 2026 K-AI CONET WYOMING LLC</div>
 </div></footer>
 
 <script>
@@ -296,7 +363,7 @@ x_k:"Pillar 2 · Finance",x1:"Live markets for major coins",x2:"Non-custodial sw
 tr_eyebrow:"Trust",tr_h2:"How we keep it safe",
 t1_t:"We never hold your funds",t1_p:"Coins stay in the member's own wallet. Swaps are signed by the member, not by us.",
 t2_t:"Licensed partners for fiat",t2_p:"Bank cash-out runs through a licensed partner that handles identity checks and money transfer.",
-t3_t:"Registered in the USA",t3_p:"K-AI CONET LLC (Wyoming) is registered with FinCEN as a Money Services Business (MRX26-00005630).",
+t3_t:"Registered in the USA",t3_p:"K-AI CONET WYOMING LLC is registered with FinCEN as a Money Services Business (MRX26-00005630).",
 t4_t:"Clear country rules",t4_p:"Korea members can view market prices only. Swap and cash out are open to overseas members.",
 rd_eyebrow:"Roadmap",rd_h2:"Step by step",
 r1_t:"Markets",r1_p:"Live in the USAI Wallet app (December 2026).",r2_t:"Swap",r2_p:"Non-custodial swaps from the member's own wallet.",r3_t:"Cash out",r3_p:"Bank deposits through Kraken Ramp, after partner approval.",r4_t:"Vision",r4_p:"A Wyoming SPDI for global trade payments — a long-term goal.",
@@ -317,7 +384,7 @@ x_k:"축 2 · 금융",x1:"주요 코인 실시간 시세",x2:"내 지갑에서 �
 tr_eyebrow:"신뢰",tr_h2:"이렇게 안전하게 운영합니다",
 t1_t:"회원 자금을 보관하지 않습니다",t1_p:"코인은 회원 본인 지갑에 있습니다. 바꾸기 서명도 회사가 아니라 회원이 합니다.",
 t2_t:"법정화폐는 라이선스 파트너가",t2_p:"은행 현금화는 신원 확인과 송금을 맡는 라이선스 보유 파트너를 통해 이뤄집니다.",
-t3_t:"미국 등록 법인",t3_p:"K-AI CONET LLC(와이오밍)는 FinCEN에 송금서비스사업자(MSB)로 등록돼 있습니다(MRX26-00005630).",
+t3_t:"미국 등록 법인",t3_p:"K-AI CONET WYOMING LLC는 FinCEN에 송금서비스사업자(MSB)로 등록돼 있습니다(MRX26-00005630).",
 t4_t:"국가별 이용 기준",t4_p:"한국 회원은 시세 보기만 가능합니다. 바꾸기·현금화는 해외 회원 전용입니다.",
 rd_eyebrow:"로드맵",rd_h2:"한 단계씩",
 r1_t:"시세",r1_p:"USAI Wallet 앱에서 운영 중(2026년 12월).",r2_t:"바꾸기",r2_p:"회원 본인 지갑에서 하는 비수탁 스왑.",r3_t:"현금화",r3_p:"파트너 승인 후 크라켄 Ramp로 은행 입금.",r4_t:"비전",r4_p:"글로벌 무역결제를 위한 와이오밍 SPDI — 장기 목표.",
@@ -338,7 +405,7 @@ x_k:"Pilar 2 · Finanzas",x1:"Precios en vivo de las principales monedas",x2:"In
 tr_eyebrow:"Confianza",tr_h2:"Cómo lo mantenemos seguro",
 t1_t:"Nunca custodiamos tus fondos",t1_p:"Las monedas permanecen en la billetera del miembro. Los intercambios los firma el miembro, no nosotros.",
 t2_t:"Socios con licencia para dinero fiat",t2_p:"El retiro bancario pasa por un socio con licencia que gestiona la verificación de identidad y la transferencia.",
-t3_t:"Registrada en EE. UU.",t3_p:"K-AI CONET LLC (Wyoming) está registrada ante FinCEN como Money Services Business (MRX26-00005630).",
+t3_t:"Registrada en EE. UU.",t3_p:"K-AI CONET WYOMING LLC está registrada ante FinCEN como Money Services Business (MRX26-00005630).",
 t4_t:"Reglas claras por país",t4_p:"Los miembros en Corea solo pueden ver precios. Intercambio y retiro están abiertos a miembros del extranjero.",
 rd_eyebrow:"Hoja de ruta",rd_h2:"Paso a paso",
 r1_t:"Mercados",r1_p:"Activo en la app USAI Wallet (diciembre de 2026).",r2_t:"Intercambio",r2_p:"Intercambios sin custodia desde la billetera del miembro.",r3_t:"Retiro",r3_p:"Depósitos bancarios vía Kraken Ramp, tras la aprobación del socio.",r4_t:"Visión",r4_p:"Un SPDI de Wyoming para pagos del comercio global — meta a largo plazo.",
@@ -359,7 +426,7 @@ x_k:"स्तंभ 2 · वित्त",x1:"प्रमुख कॉइन �
 tr_eyebrow:"भरोसा",tr_h2:"हम इसे सुरक्षित कैसे रखते हैं",
 t1_t:"हम आपका पैसा नहीं रखते",t1_p:"कॉइन सदस्य के अपने वॉलेट में रहते हैं। स्वैप पर हस्ताक्षर सदस्य करता है, हम नहीं।",
 t2_t:"फ़िएट के लिए लाइसेंस प्राप्त पार्टनर",t2_p:"बैंक कैश आउट एक लाइसेंस प्राप्त पार्टनर से होता है जो पहचान जाँच और ट्रांसफ़र संभालता है।",
-t3_t:"अमेरिका में पंजीकृत",t3_p:"K-AI CONET LLC (Wyoming) FinCEN में Money Services Business के रूप में पंजीकृत है (MRX26-00005630)।",
+t3_t:"अमेरिका में पंजीकृत",t3_p:"K-AI CONET WYOMING LLC FinCEN में Money Services Business के रूप में पंजीकृत है (MRX26-00005630)।",
 t4_t:"देश के स्पष्ट नियम",t4_p:"कोरिया के सदस्य केवल मूल्य देख सकते हैं। स्वैप और कैश आउट विदेशी सदस्यों के लिए हैं।",
 rd_eyebrow:"रोडमैप",rd_h2:"कदम दर कदम",
 r1_t:"बाज़ार",r1_p:"USAI Wallet ऐप में चालू (दिसंबर 2026)।",r2_t:"स्वैप",r2_p:"सदस्य के अपने वॉलेट से नॉन-कस्टोडियल स्वैप।",r3_t:"कैश आउट",r3_p:"पार्टनर की मंज़ूरी के बाद Kraken Ramp से बैंक जमा।",r4_t:"विज़न",r4_p:"वैश्विक व्यापार भुगतान के लिए Wyoming SPDI — दीर्घकालिक लक्ष्य।",
@@ -380,7 +447,7 @@ x_k:"الركيزة 2 · التمويل",x1:"أسعار مباشرة للعمل�
 tr_eyebrow:"الثقة",tr_h2:"كيف نحافظ على الأمان",
 t1_t:"لا نحتفظ بأموالك",t1_p:"تبقى العملات في محفظة العضو. والعضو هو من يوقّع المبادلات، لا نحن.",
 t2_t:"شركاء مرخّصون للعملات الورقية",t2_p:"يتم السحب البنكي عبر شريك مرخّص يتولى التحقق من الهوية والتحويل.",
-t3_t:"مسجّلة في الولايات المتحدة",t3_p:"شركة K-AI CONET LLC (وايومنغ) مسجّلة لدى FinCEN كشركة خدمات مالية (MRX26-00005630).",
+t3_t:"مسجّلة في الولايات المتحدة",t3_p:"شركة K-AI CONET WYOMING LLC مسجّلة لدى FinCEN كشركة خدمات مالية (MRX26-00005630).",
 t4_t:"قواعد واضحة لكل دولة",t4_p:"أعضاء كوريا يمكنهم عرض الأسعار فقط. المبادلة والسحب متاحان للأعضاء في الخارج.",
 rd_eyebrow:"خارطة الطريق",rd_h2:"خطوة بخطوة",
 r1_t:"الأسواق",r1_p:"متاحة في تطبيق USAI Wallet (ديسمبر 2026).",r2_t:"المبادلة",r2_p:"مبادلات غير احتجازية من محفظة العضو.",r3_t:"السحب النقدي",r3_p:"إيداعات بنكية عبر Kraken Ramp بعد موافقة الشريك.",r4_t:"الرؤية",r4_p:"مؤسسة SPDI في وايومنغ لمدفوعات التجارة العالمية — هدف طويل الأمد.",
@@ -401,7 +468,7 @@ x_k:"柱2 · 金融",x1:"主要コインのリアルタイム相場",x2:"自分�
 tr_eyebrow:"信頼",tr_h2:"安全への取り組み",
 t1_t:"資金を預かりません",t1_p:"コインは会員自身のウォレットにあります。スワップの署名も当社ではなく会員が行います。",
 t2_t:"法定通貨はライセンスパートナーが",t2_p:"銀行への換金は、本人確認と送金を担うライセンス保有パートナーを通じて行われます。",
-t3_t:"米国登録法人",t3_p:"K-AI CONET LLC(ワイオミング)はFinCENに資金移動サービス事業者(MSB)として登録済みです(MRX26-00005630)。",
+t3_t:"米国登録法人",t3_p:"K-AI CONET WYOMING LLCはFinCENに資金移動サービス事業者(MSB)として登録済みです(MRX26-00005630)。",
 t4_t:"国ごとの明確なルール",t4_p:"韓国の会員は相場の閲覧のみ。スワップ・換金は海外会員向けです。",
 rd_eyebrow:"ロードマップ",rd_h2:"一歩ずつ",
 r1_t:"相場",r1_p:"USAI Walletアプリで稼働中(2026年12月)。",r2_t:"スワップ",r2_p:"会員自身のウォレットでのノンカストディアル・スワップ。",r3_t:"換金",r3_p:"パートナー承認後、Kraken Ramp経由で銀行入金。",r4_t:"ビジョン",r4_p:"グローバル貿易決済のためのワイオミングSPDI — 長期目標。",
@@ -422,7 +489,7 @@ x_k:"支柱 2 · 金融",x1:"主流币实时行情",x2:"在自有钱包中进行
 tr_eyebrow:"信任",tr_h2:"我们如何保障安全",
 t1_t:"我们不托管您的资金",t1_p:"币始终在会员自己的钱包中。兑换由会员签名，而不是我们。",
 t2_t:"法币由持牌合作伙伴处理",t2_p:"银行提现通过负责身份核验与转账的持牌合作伙伴完成。",
-t3_t:"美国注册公司",t3_p:"K-AI CONET LLC（怀俄明州）已在 FinCEN 注册为货币服务企业 (MSB)（MRX26-00005630）。",
+t3_t:"美国注册公司",t3_p:"K-AI CONET WYOMING LLC已在 FinCEN 注册为货币服务企业 (MSB)（MRX26-00005630）。",
 t4_t:"清晰的国家规则",t4_p:"韩国会员仅可查看行情。兑换和提现仅向海外会员开放。",
 rd_eyebrow:"路线图",rd_h2:"一步一步",
 r1_t:"行情",r1_p:"已在 USAI Wallet 应用上线（2026 年 12 月）。",r2_t:"兑换",r2_p:"在会员自有钱包中进行非托管兑换。",r3_t:"提现",r3_p:"合作伙伴批准后通过 Kraken Ramp 存入银行。",r4_t:"愿景",r4_p:"服务全球贸易支付的怀俄明州 SPDI — 长期目标。",
@@ -453,20 +520,49 @@ box.querySelector("button").onclick=e=>{e.stopPropagation();box.classList.toggle
 document.addEventListener("click",()=>box.classList.remove("open"));
 apply(detect());
 
-// 실시간 시세 띠 — CoinGecko 공개 API(표시 전용). 실패하면 "—" 그대로 둔다.
-(async function(){
-  const ids={USDC:"usd-coin",USDT:"tether",BTC:"bitcoin",ETH:"ethereum",POL:"polygon-ecosystem-token"};
+// 전광판 — 시세는 CoinGecko 공개 API(표시 전용). 실패하면 "—" 그대로.
+const COINS=[["USDC","usd-coin"],["USDT","tether"],["BTC","bitcoin"],["ETH","ethereum"],["POL","polygon-ecosystem-token"]];
+const MSG_A=["USAI EXCHANGE","LIVE MARKETS","NON-CUSTODIAL","POLYGON NETWORK","FinCEN MSB MRX26-00005630","KRAKEN INTEGRATION · COMING SOON"];
+const MSG_C=["GLOBAL TRADE","AI FINANCE","ONE WALLET","ONE EXCHANGE","K-AI CONET WYOMING LLC · USA","ALL IS ONE"];
+function fp(p){if(typeof p!=="number")return "—";const d=p>=1000?0:p>=1?2:4;return "$"+p.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d})}
+function fc(c){if(typeof c!=="number")return "";return (c>=0?"▲ +":"▼ ")+c.toFixed(2)+"%"}
+function loop(el,html,n){el.innerHTML=html.repeat(n)+html.repeat(n)}
+let PREV={};
+function cls(s,x){const o=PREV[s];if(!o||typeof o.p!=="number"||typeof x.p!=="number"||o.p===x.p)return "";return x.p>o.p?" flu":" fld"}
+function paint(q){
+  loop(document.getElementById("tape"),COINS.map(([s])=>{const x=q[s]||{};return '<span class="it">'+s+'<b class="'+cls(s,x)+'">'+fp(x.p)+'</b><em class="'+(x.c>=0?"up":"dn")+'">'+fc(x.c)+'</em></span>'}).join(""),4);
+  loop(document.getElementById("trB"),COINS.map(([s])=>{const x=q[s]||{};return '<span class="it"><s>'+s+'</s><span class="pr'+cls(s,x)+'">'+fp(x.p)+'</span><em class="'+(x.c>=0?"up":"dn")+'">'+fc(x.c)+'</em></span>'}).join(""),2);
+}
+loop(document.getElementById("trA"),MSG_A.map(t=>'<span class="it">'+t+'</span><span class="it sep">◆</span>').join(""),2);
+loop(document.getElementById("trC"),MSG_C.map(t=>'<span class="it">'+t+'</span><span class="it sep">•</span>').join(""),2);
+paint({});
+// 1분마다 시세 갱신 (탭이 숨겨져 있으면 쉼). 실패하면 직전 숫자 유지.
+async function load(){
+  if(document.hidden)return;
   try{
-    const r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids="+Object.values(ids).join(",")+"&vs_currencies=usd&include_24hr_change=true");
-    if(!r.ok)return;const d=await r.json();
-    const out=Object.entries(ids).map(([s,id])=>{
-      const x=d[id]||{};const p=x.usd,c=x.usd_24h_change;
-      const ps=typeof p==="number"?"$"+p.toLocaleString("en-US",{maximumFractionDigits:p>=1000?0:p>=1?2:4,minimumFractionDigits:p>=1000?0:p>=1?2:4}):"—";
-      const cs=typeof c==="number"?'<em style="color:'+(c>=0?"#00FF9D":"#ff8a8a")+'">'+(c>=0?"+":"")+c.toFixed(2)+"%</em>":"";
-      return "<span>"+s+"<b>"+ps+"</b>"+cs+"</span>";
-    }).join("");
-    document.getElementById("tick").innerHTML=out;
+    const r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids="+COINS.map(c=>c[1]).join(",")+"&vs_currencies=usd&include_24hr_change=true",{cache:"no-store"});
+    if(!r.ok)return;const d=await r.json();const q={};
+    COINS.forEach(([s,id])=>{const x=d[id]||{};q[s]={p:x.usd,c:x.usd_24h_change}});
+    if(!COINS.some(([s])=>typeof q[s].p==="number"))return;
+    paint(q);PREV=q;
   }catch(e){}
+}
+load();setInterval(load,60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
+// 뉴욕 시계
+function tick(){try{document.getElementById("nyTime").textContent=new Date().toLocaleTimeString("en-US",{timeZone:"America/New_York",hour12:false})}catch(e){}}
+tick();setInterval(tick,1000);
+// 맨해튼 스카이라인 (창문 불빛 포함)
+(function(){
+  const s=document.getElementById("sky");let x=0,seed=42,out="";
+  const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  while(x<1280){
+    const w=28+Math.floor(rnd()*46),hgt=40+Math.floor(rnd()*88),y=130-hgt;
+    out+='<rect x="'+x+'" y="'+y+'" width="'+(w-3)+'" height="'+hgt+'" fill="#0b1a33"/>';
+    for(let wy=y+8;wy<126;wy+=9)for(let wx=x+5;wx<x+w-8;wx+=8)if(rnd()<.22)out+='<rect x="'+wx+'" y="'+wy+'" width="3" height="4" fill="'+(rnd()<.7?"rgba(245,208,110,.55)":"rgba(25,212,255,.5)")+'"/>';
+    x+=w;
+  }
+  s.innerHTML='<defs><linearGradient id="skyF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07122B" stop-opacity="0"/><stop offset="1" stop-color="#07122B"/></linearGradient></defs>'+out+'<rect width="1280" height="130" fill="url(#skyF)"/>';
 })();
 </script>
 </body>
