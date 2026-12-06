@@ -18,6 +18,17 @@
     { "source": "/k-aiconet-newyork-FINAL.html", "destination": "/newyork", "permanent": true },
     { "source": "/k-aiconet-newyork-FINAL", "destination": "/newyork", "permanent": true },
     { "source": "/kaiconetwyoming-FINAL.html", "destination": "/", "permanent": true },
-    { "source": "/kaiconetwyoming-FINAL", "destination": "/", "permanent": true }
+    { "source": "/kaiconetwyoming-FINAL", "destination": "/", "permanent": true },
+
+    { "source": "/index_:lang(kr|en|es|hi|ar|ja|zh).html", "destination": "/exchange", "permanent": true },
+    { "source": "/index_:lang(kr|en|es|hi|ar|ja|zh)", "destination": "/exchange", "permanent": true },
+    { "source": "/index_backup_2026-10-20.html", "destination": "/", "permanent": true },
+    { "source": "/index_backup_2026-10-20", "destination": "/", "permanent": true },
+    { "source": "/k-aiconet-busan-EN.html", "destination": "/korea", "permanent": true },
+    { "source": "/k-aiconet-busan-EN", "destination": "/korea", "permanent": true },
+    { "source": "/k-aiconet-busan-EN_backup_2026-10-20.html", "destination": "/korea", "permanent": true },
+    { "source": "/k-aiconet-busan-EN_backup_2026-10-20", "destination": "/korea", "permanent": true },
+    { "source": "/k-aiconet-busan-FINAL_backup_2026-10-20.html", "destination": "/korea", "permanent": true },
+    { "source": "/k-aiconet-busan-FINAL_backup_2026-10-20", "destination": "/korea", "permanent": true }
   ]
 }

@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USAI Exchange — Global Trade. AI Finance. | K-AI CONET</title>
+<meta name="description" content="USAI Exchange by K-AI CONET LLC (Wyoming, USA): live markets, swaps in your own wallet, and cash out to your bank through a licensed partner. We never hold your funds.">
+<meta property="og:title" content="USAI Exchange — Global Trade. AI Finance.">
+<meta property="og:description" content="One wallet. One exchange. Non-custodial markets and swaps on Polygon by K-AI CONET LLC, Wyoming, USA.">
+<meta property="og:image" content="https://k-aiconet.com/usai-coin-384.webp">
+<link rel="canonical" href="https://k-aiconet.com/exchange">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Inter";src:url("Inter-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#04080F;--blue:#1A5FFF;--cyan:#19d4ff;--gold:#F5D06E;--gold2:#C8A84B;--green:#00FF9D;--purple:#9B6DFF;--ink:#fff;--muted:rgba(255,255,255,.66);--hint:rgba(200,225,255,.45);--line:rgba(0,200,255,.14)}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:Inter,'Noto Sans KR',system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:'DM Mono',monospace}
+.orb{font-family:Orbitron,sans-serif}
+/* background */
+.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,200,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,.03) 1px,transparent 1px);background-size:64px 64px}
+.bg-glow{position:fixed;top:12%;left:58%;transform:translateX(-50%);width:900px;height:620px;background:radial-gradient(ellipse,rgba(0,80,200,.14) 0%,transparent 62%);pointer-events:none;z-index:0}
+main,nav,footer{position:relative;z-index:2}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(4,8,15,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Orbitron,sans-serif;font-size:15px;letter-spacing:3px}
+.brand b{color:var(--cyan);font-weight:700}
+.links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+.links a:hover{color:#fff}
+.navr{display:flex;align-items:center;gap:10px}
+.lang{position:relative}
+.lang>button{font:600 13px Inter,sans-serif;color:#fff;background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer}
+.lang ul{display:none;position:absolute;right:0;top:44px;list-style:none;background:#07122a;border:1px solid var(--line);border-radius:14px;padding:6px;min-width:160px}
+.lang.open ul{display:block}
+.lang li button{width:100%;text-align:start;background:none;border:0;color:#dfe8ff;font:500 14px Inter,'Noto Sans KR',sans-serif;padding:9px 10px;border-radius:10px;cursor:pointer}
+.lang li button i{font-style:normal;color:var(--cyan);font-weight:700;margin-inline-end:8px;font-size:12px}
+.lang li button.on,.lang li button:hover{background:rgba(25,212,255,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:12px;font-weight:700;font-size:14px;letter-spacing:.3px;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(90deg,#1A5FFF,#19a6ff);color:#fff;box-shadow:0 8px 28px rgba(26,95,255,.35)}
+.btn.ghost{border:1px solid rgba(255,255,255,.28);color:#fff}
+.btn.gold{border:1px solid rgba(245,208,110,.6);color:var(--gold)}
+/* hero */
+.hero{padding:72px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.tag{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:8px;font:500 11px 'DM Mono',monospace;letter-spacing:2px;color:var(--cyan);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 2s infinite}
+h1{margin-top:22px;font-weight:900;line-height:1.02;letter-spacing:-1px;font-size:clamp(44px,7vw,92px)}
+h1 .l2{display:block;color:var(--blue)}
+h1 .l3{display:block;margin-top:10px;font-family:'Noto Sans KR',serif;font-style:italic;font-weight:400;font-size:clamp(26px,3.6vw,46px);letter-spacing:0;color:var(--gold)}
+.sub{margin-top:22px;max-width:560px;color:var(--muted);font-size:16px;line-height:1.75}
+.cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+.chips{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;font:500 12px 'DM Mono',monospace;padding:7px 12px;border-radius:8px;border:1px solid rgba(0,255,157,.25);color:#c9ffe6}
+.chip.gold{border-color:rgba(245,208,110,.45);color:var(--gold)}
+.chip b{color:var(--green);font-weight:500}
+/* planet */
+.scene{position:relative;height:520px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.sys{position:relative;width:400px;height:400px;display:flex;align-items:center;justify-content:center;animation:float 6s ease-in-out infinite}
+.ring{position:absolute;inset:-30px;z-index:3}
+.ring.g{animation:goldRing 7s linear infinite}
+.ring.b{animation:blueRing 7s linear infinite}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sphere{position:relative;z-index:5;width:170px;height:170px;border-radius:50%;background:radial-gradient(ellipse at 30% 25%,#1E72D8 0%,#082258 40%,#040E2A 70%,#020812 100%);border:1px solid rgba(30,100,255,.35);box-shadow:0 0 60px rgba(0,80,210,.45),0 0 120px rgba(0,60,180,.18),inset -20px -14px 44px rgba(0,0,0,.65);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.sphere .t1{font:700 12px Orbitron,sans-serif;letter-spacing:1.5px}
+.sphere .t2{font:900 15px Orbitron,sans-serif;letter-spacing:2px;color:var(--cyan);margin-top:2px}
+.sphere .bar{width:70px;height:1px;background:linear-gradient(90deg,transparent,rgba(230,195,80,.6),transparent);margin:7px auto}
+.sphere .t3{font:700 7px Orbitron,sans-serif;letter-spacing:3px;color:rgba(230,195,80,.95)}
+.dot{position:absolute;border-radius:50%;z-index:8;animation:blink 2.5s infinite}
+.card-f{position:absolute;z-index:9;background:rgba(6,16,36,.88);border:1px solid var(--line);border-radius:10px;padding:10px 14px;backdrop-filter:blur(8px);animation:float 6s ease-in-out infinite}
+.card-f .k{font:500 10px 'DM Mono',monospace;letter-spacing:1.5px;color:var(--hint);text-transform:uppercase}
+.card-f .v{font:700 14px Orbitron,sans-serif;margin-top:3px}
+/* ticker */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(4,12,26,.7);overflow:hidden}
+.ticker .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;padding:16px 24px;font:500 14px 'DM Mono',monospace}
+.ticker span{color:var(--hint)}
+.ticker b{color:#fff;font-weight:500;margin-inline-start:6px}
+.ticker em{font-style:normal;margin-inline-start:6px}
+/* sections */
+section{padding:88px 0}
+.eyebrow{font:500 12px 'DM Mono',monospace;letter-spacing:3px;color:var(--cyan);text-transform:uppercase}
+h2{margin-top:12px;font-weight:900;font-size:clamp(30px,4vw,46px);line-height:1.15}
+.lead{margin-top:14px;max-width:700px;color:var(--muted);font-size:16px;line-height:1.75}
+.grid3{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grid2{margin-top:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:20px;padding:26px;background:linear-gradient(160deg,rgba(26,95,255,.10),rgba(4,12,30,.6))}
+.card h3{font:800 20px Orbitron,sans-serif;letter-spacing:.5px}
+.card p{margin-top:10px;color:var(--muted);line-height:1.7;font-size:15px}
+.badge{display:inline-block;margin-bottom:16px;font:600 11px 'DM Mono',monospace;letter-spacing:1.5px;padding:5px 10px;border-radius:999px;text-transform:uppercase}
+.b-live{color:var(--green);border:1px solid rgba(0,255,157,.45)}
+.b-dev{color:var(--cyan);border:1px solid rgba(25,212,255,.45)}
+.b-soon{color:var(--gold);border:1px solid rgba(245,208,110,.5)}
+.ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px}
+.pillar{border-radius:22px;padding:30px;border:1px solid}
+.pillar.w{border-color:rgba(245,208,110,.45);background:linear-gradient(160deg,rgba(245,208,110,.10),rgba(4,12,30,.6))}
+.pillar.x{border-color:rgba(25,212,255,.5);background:linear-gradient(160deg,rgba(25,212,255,.12),rgba(4,12,30,.6))}
+.pillar h3{font:900 24px Orbitron,sans-serif}
+.pillar .k{font:500 12px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase}
+.pillar ul{margin-top:14px;list-style:none;display:grid;gap:9px;color:var(--muted);font-size:15px}
+.pillar li::before{content:"→ ";color:var(--cyan)}
+.road{margin-top:40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.step{border-top:2px solid var(--line);padding-top:18px}
+.step .n{font:900 30px Orbitron,sans-serif;color:rgba(255,255,255,.18)}
+.step h4{margin-top:6px;font-size:17px}
+.step p{margin-top:6px;color:var(--muted);font-size:14px;line-height:1.6}
+.step.on{border-top-color:var(--green)}.step.on .n{color:var(--green)}
+.step.dev{border-top-color:var(--cyan)}.step.dev .n{color:var(--cyan)}
+.step.soon{border-top-color:var(--gold)}.step.soon .n{color:var(--gold)}
+.step.vision{border-top-color:var(--purple)}.step.vision .n{color:var(--purple)}
+.cta-box{border-radius:26px;padding:48px 34px;text-align:center;border:1px solid rgba(25,212,255,.35);background:radial-gradient(ellipse at 50% 0%,rgba(26,95,255,.25),rgba(4,12,30,.85) 70%)}
+.cta-box .cta{justify-content:center}
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--hint);font-size:13px;line-height:1.8}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer a:hover{color:#fff}
+.disc{margin-top:10px;max-width:760px}
+/* animations */
+@keyframes goldRing{from{transform:rotateX(65deg) rotateZ(0deg)}to{transform:rotateX(65deg) rotateZ(360deg)}}
+@keyframes blueRing{from{transform:rotateX(65deg) rotateZ(180deg)}to{transform:rotateX(65deg) rotateZ(-180deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:960px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .scene{height:440px}
+  .sys{transform:scale(.82)}
+  .links{display:none}
+  .grid3,.grid2{grid-template-columns:1fr}
+  .road{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){.road{grid-template-columns:1fr}.card-f{display:none}.scene{height:360px}.sys{transform:scale(.68)}.navr .btn{display:none}.hero{padding-top:40px}}
+[dir=rtl] h1 .l3{font-style:normal}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div><div class="bg-glow"></div>
+
+<nav><div class="wrap">
+  <a class="brand" href="/"><img src="usai-coin-192.webp" alt="" width="30" height="30"><span>K-AI <b>CONET</b></span></a>
+  <div class="links">
+    <a href="#markets" data-i="nav_markets"></a>
+    <a href="#pillars" data-i="nav_pillars"></a>
+    <a href="#trust" data-i="nav_trust"></a>
+    <a href="#roadmap" data-i="nav_road"></a>
+    <a href="/" data-i="nav_home"></a>
+  </div>
+  <div class="navr">
+    <div class="lang" id="lang">
+      <button type="button" aria-haspopup="listbox" aria-expanded="false">🌐 <span id="langCode">EN</span></button>
+      <ul role="listbox" id="langList"></ul>
+    </div>
+    <a class="btn primary" href="https://usai-wallet.vercel.app/exchange" data-i="open"></a>
+  </div>
+</div></nav>
+
+<main>
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="tag"><i></i><span>USAI EXCHANGE · K-AI CONET LLC · WYOMING, USA</span></div>
+    <h1><span data-i="h1a"></span><span class="l2" data-i="h1b"></span><span class="l3" data-i="h1c"></span></h1>
+    <p class="sub" data-i="sub"></p>
+    <div class="cta">
+      <a class="btn primary" href="https://usai-wallet.vercel.app/exchange" data-i="open"></a>
+      <a class="btn ghost" href="mailto:ceo@k-aiconet.com?subject=USAI%20Exchange%20inquiry" data-i="contact"></a>
+    </div>
+    <div class="chips">
+      <span class="chip">FinCEN MSB · <b>MRX26-00005630</b></span>
+      <span class="chip gold" data-i="chip_kraken"></span>
+    </div>
+  </div>
+
+  <div class="scene" aria-hidden="true">
+    <div class="sys">
+      <div class="ring g"><svg viewBox="0 0 440 440"><defs>
+        <linearGradient id="gG" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="rgba(255,240,100,0)"/><stop offset="20%" stop-color="rgba(252,228,88,.45)"/><stop offset="50%" stop-color="rgba(255,238,105,1)"/><stop offset="80%" stop-color="rgba(248,215,78,.45)"/><stop offset="100%" stop-color="rgba(240,200,65,0)"/></linearGradient>
+        <linearGradient id="gB" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="rgba(10,40,180,0)"/><stop offset="20%" stop-color="rgba(20,75,220,.55)"/><stop offset="50%" stop-color="rgba(40,160,255,1)"/><stop offset="80%" stop-color="rgba(20,75,220,.55)"/><stop offset="100%" stop-color="rgba(10,40,180,0)"/></linearGradient>
+      </defs>
+        <path d="M 15,220 A 205,205 0 0 1 425,220" fill="none" stroke="url(#gG)" stroke-width="7" stroke-linecap="round"/>
+        <path d="M 15,220 A 205,205 0 0 1 425,220" fill="none" stroke="url(#gG)" stroke-width="16" stroke-linecap="round" opacity=".3"/>
+      </svg></div>
+      <div class="ring b"><svg viewBox="0 0 440 440">
+        <path d="M 15,220 A 205,205 0 0 1 425,220" fill="none" stroke="url(#gB)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M 15,220 A 205,205 0 0 1 425,220" fill="none" stroke="url(#gB)" stroke-width="14" stroke-linecap="round" opacity=".3"/>
+      </svg></div>
+      <div class="sphere">
+        <div class="t1">USAI</div>
+        <div class="t2">EXCHANGE</div>
+        <div class="bar"></div>
+        <div class="t3">ALL IS ONE</div>
+      </div>
+      <span class="dot" style="width:7px;height:7px;background:#1A5FFF;box-shadow:0 0 10px #1A5FFF;top:9%;right:35%"></span>
+      <span class="dot" style="width:6px;height:6px;background:#FFD700;box-shadow:0 0 8px #FFD700;bottom:11%;left:25%;animation-delay:.5s"></span>
+      <span class="dot" style="width:5px;height:5px;background:#00FF9D;box-shadow:0 0 7px #00FF9D;top:30%;left:6%;animation-delay:1s"></span>
+    </div>
+    <div class="card-f" style="top:6%;right:4%"><div class="k" data-i="fc_markets"></div><div class="v" style="color:var(--green)">5 · LIVE</div></div>
+    <div class="card-f" style="top:44%;right:-1%;animation-delay:.8s"><div class="k">Network</div><div class="v" style="color:#b794ff">Polygon</div></div>
+    <div class="card-f" style="bottom:9%;left:2%;animation-delay:.4s"><div class="k" data-i="fc_custody"></div><div class="v" style="color:var(--cyan)">Non-custodial</div></div>
+  </div>
+</div></header>
+
+<div class="ticker" id="markets" aria-live="polite"><div class="wrap" id="tick">
+  <span>USDC<b>—</b></span><span>USDT<b>—</b></span><span>BTC<b>—</b></span><span>ETH<b>—</b></span><span>POL<b>—</b></span>
+</div></div>
+
+<section id="pillars"><div class="wrap">
+  <div class="eyebrow" data-i="ex_eyebrow"></div>
+  <h2 data-i="ex_h2"></h2>
+  <p class="lead" data-i="ex_lead"></p>
+  <div class="grid3">
+    <div class="card"><span class="badge b-live" data-i="st_live"></span>
+      <div class="ic" style="background:rgba(0,255,157,.12);border:1px solid rgba(0,255,157,.4)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00FF9D" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div>
+      <h3 data-i="m_t"></h3><p data-i="m_p"></p></div>
+    <div class="card"><span class="badge b-dev" data-i="st_dev"></span>
+      <div class="ic" style="background:rgba(25,212,255,.12);border:1px solid rgba(25,212,255,.45)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#19d4ff" stroke-width="2" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></div>
+      <h3 data-i="s_t"></h3><p data-i="s_p"></p></div>
+    <div class="card"><span class="badge b-soon" data-i="st_soon"></span>
+      <div class="ic" style="background:rgba(245,208,110,.12);border:1px solid rgba(245,208,110,.45)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5D06E" stroke-width="2" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></svg></div>
+      <h3 data-i="c_t"></h3><p data-i="c_p"></p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="eyebrow" data-i="two_eyebrow"></div>
+  <h2 data-i="two_h2"></h2>
+  <div class="grid2">
+    <div class="pillar w"><div class="k" style="color:var(--gold)" data-i="w_k"></div><h3>USAI Wallet</h3>
+      <ul><li data-i="w1"></li><li data-i="w2"></li><li data-i="w3"></li></ul>
+      <div class="cta" style="margin-top:22px"><a class="btn gold" href="/" data-i="w_btn"></a></div></div>
+    <div class="pillar x"><div class="k" style="color:var(--cyan)" data-i="x_k"></div><h3>USAI Exchange</h3>
+      <ul><li data-i="x1"></li><li data-i="x2"></li><li data-i="x3"></li></ul>
+      <div class="cta" style="margin-top:22px"><a class="btn primary" href="https://usai-wallet.vercel.app/exchange" data-i="open"></a></div></div>
+  </div>
+</div></section>
+
+<section id="trust" style="padding-top:20px"><div class="wrap">
+  <div class="eyebrow" data-i="tr_eyebrow"></div>
+  <h2 data-i="tr_h2"></h2>
+  <div class="grid2">
+    <div class="card"><h3 data-i="t1_t"></h3><p data-i="t1_p"></p></div>
+    <div class="card"><h3 data-i="t2_t"></h3><p data-i="t2_p"></p></div>
+    <div class="card"><h3 data-i="t3_t"></h3><p data-i="t3_p"></p></div>
+    <div class="card"><h3 data-i="t4_t"></h3><p data-i="t4_p"></p></div>
+  </div>
+</div></section>
+
+<section id="roadmap" style="padding-top:20px"><div class="wrap">
+  <div class="eyebrow" data-i="rd_eyebrow"></div>
+  <h2 data-i="rd_h2"></h2>
+  <div class="road">
+    <div class="step on"><div class="n">01</div><h4 data-i="r1_t"></h4><p data-i="r1_p"></p></div>
+    <div class="step dev"><div class="n">02</div><h4 data-i="r2_t"></h4><p data-i="r2_p"></p></div>
+    <div class="step soon"><div class="n">03</div><h4 data-i="r3_t"></h4><p data-i="r3_p"></p></div>
+    <div class="step vision"><div class="n">04</div><h4 data-i="r4_t"></h4><p data-i="r4_p"></p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <div class="cta-box">
+    <h2 data-i="end_h2"></h2>
+    <p class="lead" style="margin-inline:auto" data-i="end_p"></p>
+    <div class="cta"><a class="btn primary" href="https://usai-wallet.vercel.app/exchange" data-i="open"></a><a class="btn ghost" href="mailto:ceo@k-aiconet.com?subject=USAI%20Exchange%20inquiry" data-i="contact"></a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>
+    <div style="color:#fff;font-weight:700">K-AI CONET LLC · Wyoming, USA</div>
+    <div>1621 Central Ave, Cheyenne, WY 82001, USA · <a href="mailto:ceo@k-aiconet.com">ceo@k-aiconet.com</a></div>
+    <div><a href="/">Home</a> · <a href="/newyork">New York</a> · <a href="/korea">Busan R&amp;D</a></div>
+    <p class="disc" data-i="disc"></p>
+  </div>
+  <div class="mono">© 2026 K-AI CONET LLC</div>
+</div></footer>
+
+<script>
+const LANGS={en:"English",ko:"한국어",es:"Español",hi:"हिन्दी",ar:"العربية",ja:"日本語",zh:"中文"};
+const T={
+en:{nav_markets:"Markets",nav_pillars:"Exchange",nav_trust:"Trust",nav_road:"Roadmap",nav_home:"Home",open:"Open USAI Exchange",contact:"Contact us",
+h1a:"Global Trade.",h1b:"AI Finance.",h1c:"One wallet. One exchange.",
+sub:"USAI Exchange is the finance side of USAI Wallet. See live markets, swap coins in your own wallet, and — after Kraken integration — cash out to your bank. We never hold your funds.",
+chip_kraken:"Kraken integration · coming soon",fc_markets:"Markets",fc_custody:"Custody",
+ex_eyebrow:"USAI Exchange",ex_h2:"Markets, swaps and cash out — in one place",ex_lead:"Built into the USAI Wallet app. Every swap is signed by you in your own wallet on Polygon; K-AI CONET never takes custody of member coins or money.",
+st_live:"Live",st_dev:"In development",st_soon:"Coming soon",
+m_t:"Markets",m_p:"Live prices for USDC, USDT, BTC (WBTC), ETH (WETH) and POL on Polygon, refreshed every minute.",
+s_t:"Swap",s_p:"Swap coins directly from your own app wallet. You sign every swap; gas (POL) is paid by K-AI CONET.",
+c_t:"Cash out",c_p:"Convert USDC or USDT to USD, EUR, GBP, CAD or AUD and receive it in your own bank account through a licensed partner (Kraken Ramp).",
+two_eyebrow:"One platform · two pillars",two_h2:"Trade on one side. Finance on the other.",
+w_k:"Pillar 1 · Trade",w1:"AI partner matching for exporters and buyers",w2:"Trade documents, shipment checks and escrow",w3:"Payment released 48 hours after shipment is verified",w_btn:"About USAI Wallet",
+x_k:"Pillar 2 · Finance",x1:"Live markets for major coins",x2:"Non-custodial swaps in your own wallet",x3:"Cash out to your bank via a licensed partner",
+tr_eyebrow:"Trust",tr_h2:"How we keep it safe",
+t1_t:"We never hold your funds",t1_p:"Coins stay in the member's own wallet. Swaps are signed by the member, not by us.",
+t2_t:"Licensed partners for fiat",t2_p:"Bank cash-out runs through a licensed partner that handles identity checks and money transfer.",
+t3_t:"Registered in the USA",t3_p:"K-AI CONET LLC (Wyoming) is registered with FinCEN as a Money Services Business (MRX26-00005630).",
+t4_t:"Clear country rules",t4_p:"Korea members can view market prices only. Swap and cash out are open to overseas members.",
+rd_eyebrow:"Roadmap",rd_h2:"Step by step",
+r1_t:"Markets",r1_p:"Live in the USAI Wallet app (December 2026).",r2_t:"Swap",r2_p:"Non-custodial swaps from the member's own wallet.",r3_t:"Cash out",r3_p:"Bank deposits through Kraken Ramp, after partner approval.",r4_t:"Vision",r4_p:"A Wyoming SPDI for global trade payments — a long-term goal.",
+end_h2:"One wallet. One exchange. One world of trade.",end_p:"USAI Exchange is open to invited USAI Wallet members.",
+disc:"USAI Exchange is not a bank and does not hold customer funds. Prices are shown for information only. USAI and KAIC are fee vouchers used inside USAI Wallet and are not listed on the exchange. Cash out will be offered only through licensed partners where permitted."},
+ko:{nav_markets:"시세",nav_pillars:"거래소",nav_trust:"신뢰",nav_road:"로드맵",nav_home:"홈",open:"USAI 거래소 열기",contact:"문의하기",
+h1a:"글로벌 무역.",h1b:"AI 금융.",h1c:"하나의 월렛. 하나의 거래소.",
+sub:"USAI Exchange는 USAI Wallet의 금융 축입니다. 실시간 시세를 보고, 내 지갑에서 직접 코인을 바꾸고, 크라켄 연동 후에는 내 은행계좌로 현금화합니다. 회사는 회원의 자금을 보관하지 않습니다.",
+chip_kraken:"크라켄 연동 · 준비 중",fc_markets:"마켓",fc_custody:"자금 보관",
+ex_eyebrow:"USAI Exchange",ex_h2:"시세 · 바꾸기 · 현금화를 한곳에서",ex_lead:"USAI Wallet 앱 안에 들어 있습니다. 모든 바꾸기는 폴리곤 위 회원 본인 지갑에서 회원이 직접 서명하며, K-AI CONET은 회원의 코인이나 돈을 맡지 않습니다.",
+st_live:"운영 중",st_dev:"개발 중",st_soon:"준비 중",
+m_t:"시세",m_p:"폴리곤의 USDC·USDT·BTC(WBTC)·ETH(WETH)·POL 실시간 시세, 1분마다 갱신.",
+s_t:"바꾸기",s_p:"내 앱 지갑에서 직접 코인을 바꿉니다. 서명은 회원 본인이 하고, 가스비(POL)는 K-AI CONET이 냅니다.",
+c_t:"현금화",c_p:"USDC·USDT를 USD·EUR·GBP·CAD·AUD로 바꿔 라이선스를 가진 파트너(크라켄 Ramp)를 통해 내 은행계좌로 받습니다.",
+two_eyebrow:"하나의 플랫폼 · 두 개의 축",two_h2:"한쪽은 무역, 한쪽은 금융.",
+w_k:"축 1 · 무역",w1:"수출기업과 바이어를 잇는 AI 매칭",w2:"무역서류·선적 확인·에스크로",w3:"선적 확인 후 48시간 이내 대금 자동 지급",w_btn:"USAI Wallet 소개",
+x_k:"축 2 · 금융",x1:"주요 코인 실시간 시세",x2:"내 지갑에서 직접 하는 비수탁 바꾸기",x3:"라이선스 파트너를 통한 은행 현금화",
+tr_eyebrow:"신뢰",tr_h2:"이렇게 안전하게 운영합니다",
+t1_t:"회원 자금을 보관하지 않습니다",t1_p:"코인은 회원 본인 지갑에 있습니다. 바꾸기 서명도 회사가 아니라 회원이 합니다.",
+t2_t:"법정화폐는 라이선스 파트너가",t2_p:"은행 현금화는 신원 확인과 송금을 맡는 라이선스 보유 파트너를 통해 이뤄집니다.",
+t3_t:"미국 등록 법인",t3_p:"K-AI CONET LLC(와이오밍)는 FinCEN에 송금서비스사업자(MSB)로 등록돼 있습니다(MRX26-00005630).",
+t4_t:"국가별 이용 기준",t4_p:"한국 회원은 시세 보기만 가능합니다. 바꾸기·현금화는 해외 회원 전용입니다.",
+rd_eyebrow:"로드맵",rd_h2:"한 단계씩",
+r1_t:"시세",r1_p:"USAI Wallet 앱에서 운영 중(2026년 12월).",r2_t:"바꾸기",r2_p:"회원 본인 지갑에서 하는 비수탁 스왑.",r3_t:"현금화",r3_p:"파트너 승인 후 크라켄 Ramp로 은행 입금.",r4_t:"비전",r4_p:"글로벌 무역결제를 위한 와이오밍 SPDI — 장기 목표.",
+end_h2:"하나의 월렛. 하나의 거래소. 하나의 무역 세계.",end_p:"USAI Exchange는 초청받은 USAI Wallet 회원에게 열려 있습니다.",
+disc:"USAI Exchange는 은행이 아니며 고객 자금을 보관하지 않습니다. 시세는 참고용입니다. USAI·KAIC는 USAI Wallet 안에서 쓰는 수수료 상품권이며 거래소에 상장되지 않습니다. 현금화는 허용되는 지역에서 라이선스 파트너를 통해서만 제공됩니다."},
+es:{nav_markets:"Mercados",nav_pillars:"Exchange",nav_trust:"Confianza",nav_road:"Hoja de ruta",nav_home:"Inicio",open:"Abrir USAI Exchange",contact:"Contáctanos",
+h1a:"Comercio global.",h1b:"Finanzas con IA.",h1c:"Una billetera. Un exchange.",
+sub:"USAI Exchange es el lado financiero de USAI Wallet. Consulta precios en vivo, intercambia monedas en tu propia billetera y, tras la integración con Kraken, retira a tu banco. Nunca custodiamos tus fondos.",
+chip_kraken:"Integración con Kraken · próximamente",fc_markets:"Mercados",fc_custody:"Custodia",
+ex_eyebrow:"USAI Exchange",ex_h2:"Mercados, intercambios y retiros en un solo lugar",ex_lead:"Integrado en la app USAI Wallet. Cada intercambio lo firmas tú en tu propia billetera en Polygon; K-AI CONET nunca custodia monedas ni dinero de los miembros.",
+st_live:"Activo",st_dev:"En desarrollo",st_soon:"Próximamente",
+m_t:"Mercados",m_p:"Precios en vivo de USDC, USDT, BTC (WBTC), ETH (WETH) y POL en Polygon, actualizados cada minuto.",
+s_t:"Intercambio",s_p:"Intercambia monedas desde tu billetera de la app. Tú firmas cada intercambio; K-AI CONET paga el gas (POL).",
+c_t:"Retiro",c_p:"Convierte USDC o USDT a USD, EUR, GBP, CAD o AUD y recíbelo en tu cuenta bancaria mediante un socio con licencia (Kraken Ramp).",
+two_eyebrow:"Una plataforma · dos pilares",two_h2:"Comercio de un lado. Finanzas del otro.",
+w_k:"Pilar 1 · Comercio",w1:"Emparejamiento con IA entre exportadores y compradores",w2:"Documentos comerciales, verificación de envíos y escrow",w3:"Pago liberado 48 horas después de verificar el envío",w_btn:"Sobre USAI Wallet",
+x_k:"Pilar 2 · Finanzas",x1:"Precios en vivo de las principales monedas",x2:"Intercambios sin custodia en tu propia billetera",x3:"Retiro a tu banco mediante un socio con licencia",
+tr_eyebrow:"Confianza",tr_h2:"Cómo lo mantenemos seguro",
+t1_t:"Nunca custodiamos tus fondos",t1_p:"Las monedas permanecen en la billetera del miembro. Los intercambios los firma el miembro, no nosotros.",
+t2_t:"Socios con licencia para dinero fiat",t2_p:"El retiro bancario pasa por un socio con licencia que gestiona la verificación de identidad y la transferencia.",
+t3_t:"Registrada en EE. UU.",t3_p:"K-AI CONET LLC (Wyoming) está registrada ante FinCEN como Money Services Business (MRX26-00005630).",
+t4_t:"Reglas claras por país",t4_p:"Los miembros en Corea solo pueden ver precios. Intercambio y retiro están abiertos a miembros del extranjero.",
+rd_eyebrow:"Hoja de ruta",rd_h2:"Paso a paso",
+r1_t:"Mercados",r1_p:"Activo en la app USAI Wallet (diciembre de 2026).",r2_t:"Intercambio",r2_p:"Intercambios sin custodia desde la billetera del miembro.",r3_t:"Retiro",r3_p:"Depósitos bancarios vía Kraken Ramp, tras la aprobación del socio.",r4_t:"Visión",r4_p:"Un SPDI de Wyoming para pagos del comercio global — meta a largo plazo.",
+end_h2:"Una billetera. Un exchange. Un mundo de comercio.",end_p:"USAI Exchange está abierto a miembros invitados de USAI Wallet.",
+disc:"USAI Exchange no es un banco y no custodia fondos de clientes. Los precios son solo informativos. USAI y KAIC son vales de comisión usados dentro de USAI Wallet y no se listan en el exchange. El retiro se ofrecerá solo mediante socios con licencia donde esté permitido."},
+hi:{nav_markets:"बाज़ार",nav_pillars:"एक्सचेंज",nav_trust:"भरोसा",nav_road:"रोडमैप",nav_home:"होम",open:"USAI Exchange खोलें",contact:"संपर्क करें",
+h1a:"वैश्विक व्यापार।",h1b:"AI वित्त।",h1c:"एक वॉलेट। एक एक्सचेंज।",
+sub:"USAI Exchange, USAI Wallet का वित्तीय हिस्सा है। लाइव बाज़ार देखें, अपने वॉलेट में कॉइन स्वैप करें, और Kraken एकीकरण के बाद अपने बैंक में कैश आउट करें। हम आपका पैसा कभी नहीं रखते।",
+chip_kraken:"Kraken एकीकरण · जल्द",fc_markets:"बाज़ार",fc_custody:"कस्टडी",
+ex_eyebrow:"USAI Exchange",ex_h2:"बाज़ार, स्वैप और कैश आउट — एक ही जगह",ex_lead:"USAI Wallet ऐप में बना हुआ। हर स्वैप पर आप Polygon पर अपने वॉलेट से हस्ताक्षर करते हैं; K-AI CONET सदस्यों के कॉइन या पैसे कभी नहीं रखता।",
+st_live:"चालू",st_dev:"विकास में",st_soon:"जल्द",
+m_t:"बाज़ार",m_p:"Polygon पर USDC, USDT, BTC (WBTC), ETH (WETH) और POL के लाइव मूल्य, हर मिनट अपडेट।",
+s_t:"स्वैप",s_p:"अपने ऐप वॉलेट से सीधे कॉइन स्वैप करें। हस्ताक्षर आप करते हैं; गैस (POL) K-AI CONET देता है।",
+c_t:"कैश आउट",c_p:"USDC या USDT को USD, EUR, GBP, CAD या AUD में बदलें और लाइसेंस प्राप्त पार्टनर (Kraken Ramp) के ज़रिए अपने बैंक खाते में पाएँ।",
+two_eyebrow:"एक प्लेटफ़ॉर्म · दो स्तंभ",two_h2:"एक तरफ़ व्यापार। दूसरी तरफ़ वित्त।",
+w_k:"स्तंभ 1 · व्यापार",w1:"निर्यातकों और खरीदारों के लिए AI मिलान",w2:"व्यापार दस्तावेज़, शिपमेंट जाँच और एस्क्रो",w3:"शिपमेंट सत्यापन के 48 घंटे बाद भुगतान",w_btn:"USAI Wallet के बारे में",
+x_k:"स्तंभ 2 · वित्त",x1:"प्रमुख कॉइन के लाइव मूल्य",x2:"अपने वॉलेट में नॉन-कस्टोडियल स्वैप",x3:"लाइसेंस प्राप्त पार्टनर से बैंक में कैश आउट",
+tr_eyebrow:"भरोसा",tr_h2:"हम इसे सुरक्षित कैसे रखते हैं",
+t1_t:"हम आपका पैसा नहीं रखते",t1_p:"कॉइन सदस्य के अपने वॉलेट में रहते हैं। स्वैप पर हस्ताक्षर सदस्य करता है, हम नहीं।",
+t2_t:"फ़िएट के लिए लाइसेंस प्राप्त पार्टनर",t2_p:"बैंक कैश आउट एक लाइसेंस प्राप्त पार्टनर से होता है जो पहचान जाँच और ट्रांसफ़र संभालता है।",
+t3_t:"अमेरिका में पंजीकृत",t3_p:"K-AI CONET LLC (Wyoming) FinCEN में Money Services Business के रूप में पंजीकृत है (MRX26-00005630)।",
+t4_t:"देश के स्पष्ट नियम",t4_p:"कोरिया के सदस्य केवल मूल्य देख सकते हैं। स्वैप और कैश आउट विदेशी सदस्यों के लिए हैं।",
+rd_eyebrow:"रोडमैप",rd_h2:"कदम दर कदम",
+r1_t:"बाज़ार",r1_p:"USAI Wallet ऐप में चालू (दिसंबर 2026)।",r2_t:"स्वैप",r2_p:"सदस्य के अपने वॉलेट से नॉन-कस्टोडियल स्वैप।",r3_t:"कैश आउट",r3_p:"पार्टनर की मंज़ूरी के बाद Kraken Ramp से बैंक जमा।",r4_t:"विज़न",r4_p:"वैश्विक व्यापार भुगतान के लिए Wyoming SPDI — दीर्घकालिक लक्ष्य।",
+end_h2:"एक वॉलेट। एक एक्सचेंज। व्यापार की एक दुनिया।",end_p:"USAI Exchange आमंत्रित USAI Wallet सदस्यों के लिए खुला है।",
+disc:"USAI Exchange बैंक नहीं है और ग्राहक का पैसा नहीं रखता। मूल्य केवल जानकारी के लिए हैं। USAI और KAIC, USAI Wallet में उपयोग होने वाले शुल्क वाउचर हैं और एक्सचेंज पर सूचीबद्ध नहीं हैं। कैश आउट केवल अनुमत स्थानों पर लाइसेंस प्राप्त पार्टनर से मिलेगा।"},
+ar:{nav_markets:"الأسواق",nav_pillars:"المنصة",nav_trust:"الثقة",nav_road:"خارطة الطريق",nav_home:"الرئيسية",open:"افتح USAI Exchange",contact:"تواصل معنا",
+h1a:"تجارة عالمية.",h1b:"تمويل بالذكاء الاصطناعي.",h1c:"محفظة واحدة. منصة واحدة.",
+sub:"USAI Exchange هي الجانب المالي من USAI Wallet. تابع الأسعار المباشرة، وبادِل العملات من محفظتك الخاصة، وبعد التكامل مع Kraken اسحب إلى حسابك البنكي. نحن لا نحتفظ بأموالك أبداً.",
+chip_kraken:"التكامل مع Kraken · قريباً",fc_markets:"الأسواق",fc_custody:"الحفظ",
+ex_eyebrow:"USAI Exchange",ex_h2:"الأسواق والمبادلة والسحب في مكان واحد",ex_lead:"مدمجة في تطبيق USAI Wallet. توقّع كل مبادلة بنفسك من محفظتك على Polygon؛ ولا تحتفظ K-AI CONET بعملات الأعضاء أو أموالهم.",
+st_live:"متاح",st_dev:"قيد التطوير",st_soon:"قريباً",
+m_t:"الأسواق",m_p:"أسعار مباشرة لـ USDC وUSDT وBTC (WBTC) وETH (WETH) وPOL على Polygon، تُحدَّث كل دقيقة.",
+s_t:"المبادلة",s_p:"بادِل العملات مباشرة من محفظة التطبيق. أنت توقّع كل مبادلة، وتدفع K-AI CONET رسوم الغاز (POL).",
+c_t:"السحب النقدي",c_p:"حوّل USDC أو USDT إلى USD أو EUR أو GBP أو CAD أو AUD واستلمها في حسابك البنكي عبر شريك مرخّص (Kraken Ramp).",
+two_eyebrow:"منصة واحدة · ركيزتان",two_h2:"التجارة من جهة، والتمويل من الجهة الأخرى.",
+w_k:"الركيزة 1 · التجارة",w1:"مطابقة بالذكاء الاصطناعي بين المصدّرين والمشترين",w2:"مستندات تجارية وتحقق من الشحن وضمان",w3:"إطلاق الدفع بعد 48 ساعة من التحقق من الشحن",w_btn:"عن USAI Wallet",
+x_k:"الركيزة 2 · التمويل",x1:"أسعار مباشرة للعملات الرئيسية",x2:"مبادلات غير احتجازية من محفظتك",x3:"سحب إلى البنك عبر شريك مرخّص",
+tr_eyebrow:"الثقة",tr_h2:"كيف نحافظ على الأمان",
+t1_t:"لا نحتفظ بأموالك",t1_p:"تبقى العملات في محفظة العضو. والعضو هو من يوقّع المبادلات، لا نحن.",
+t2_t:"شركاء مرخّصون للعملات الورقية",t2_p:"يتم السحب البنكي عبر شريك مرخّص يتولى التحقق من الهوية والتحويل.",
+t3_t:"مسجّلة في الولايات المتحدة",t3_p:"شركة K-AI CONET LLC (وايومنغ) مسجّلة لدى FinCEN كشركة خدمات مالية (MRX26-00005630).",
+t4_t:"قواعد واضحة لكل دولة",t4_p:"أعضاء كوريا يمكنهم عرض الأسعار فقط. المبادلة والسحب متاحان للأعضاء في الخارج.",
+rd_eyebrow:"خارطة الطريق",rd_h2:"خطوة بخطوة",
+r1_t:"الأسواق",r1_p:"متاحة في تطبيق USAI Wallet (ديسمبر 2026).",r2_t:"المبادلة",r2_p:"مبادلات غير احتجازية من محفظة العضو.",r3_t:"السحب النقدي",r3_p:"إيداعات بنكية عبر Kraken Ramp بعد موافقة الشريك.",r4_t:"الرؤية",r4_p:"مؤسسة SPDI في وايومنغ لمدفوعات التجارة العالمية — هدف طويل الأمد.",
+end_h2:"محفظة واحدة. منصة واحدة. عالم واحد للتجارة.",end_p:"USAI Exchange متاحة لأعضاء USAI Wallet المدعوين.",
+disc:"USAI Exchange ليست بنكاً ولا تحتفظ بأموال العملاء. الأسعار للعلم فقط. USAI وKAIC قسائم رسوم تُستخدم داخل USAI Wallet ولا تُدرج في المنصة. سيُتاح السحب النقدي فقط عبر شركاء مرخّصين حيثما يُسمح بذلك."},
+ja:{nav_markets:"相場",nav_pillars:"取引所",nav_trust:"信頼",nav_road:"ロードマップ",nav_home:"ホーム",open:"USAI Exchangeを開く",contact:"お問い合わせ",
+h1a:"グローバル貿易。",h1b:"AI金融。",h1c:"ひとつのウォレット。ひとつの取引所。",
+sub:"USAI ExchangeはUSAI Walletの金融の柱です。リアルタイム相場を確認し、自分のウォレットで直接スワップし、Kraken連携後は銀行口座へ換金できます。当社は資金を預かりません。",
+chip_kraken:"Kraken連携 · 準備中",fc_markets:"マーケット",fc_custody:"資金管理",
+ex_eyebrow:"USAI Exchange",ex_h2:"相場・スワップ・換金をひとつに",ex_lead:"USAI Walletアプリに組み込まれています。スワップはすべてPolygon上の会員自身のウォレットで会員が署名し、K-AI CONETは会員のコインや資金を預かりません。",
+st_live:"稼働中",st_dev:"開発中",st_soon:"準備中",
+m_t:"相場",m_p:"Polygon上のUSDC・USDT・BTC(WBTC)・ETH(WETH)・POLのリアルタイム相場、1分ごとに更新。",
+s_t:"スワップ",s_p:"アプリのウォレットから直接コインをスワップ。署名は会員本人、ガス代(POL)はK-AI CONETが負担します。",
+c_t:"換金",c_p:"USDC・USDTをUSD・EUR・GBP・CAD・AUDに換え、ライセンスを持つパートナー(Kraken Ramp)経由で銀行口座に受け取ります。",
+two_eyebrow:"ひとつのプラットフォーム · 二つの柱",two_h2:"片方は貿易、もう片方は金融。",
+w_k:"柱1 · 貿易",w1:"輸出企業とバイヤーをつなぐAIマッチング",w2:"貿易書類・船積み確認・エスクロー",w3:"船積み確認後48時間以内に代金を自動支払い",w_btn:"USAI Walletについて",
+x_k:"柱2 · 金融",x1:"主要コインのリアルタイム相場",x2:"自分のウォレットでのノンカストディアル・スワップ",x3:"ライセンスパートナー経由の銀行換金",
+tr_eyebrow:"信頼",tr_h2:"安全への取り組み",
+t1_t:"資金を預かりません",t1_p:"コインは会員自身のウォレットにあります。スワップの署名も当社ではなく会員が行います。",
+t2_t:"法定通貨はライセンスパートナーが",t2_p:"銀行への換金は、本人確認と送金を担うライセンス保有パートナーを通じて行われます。",
+t3_t:"米国登録法人",t3_p:"K-AI CONET LLC(ワイオミング)はFinCENに資金移動サービス事業者(MSB)として登録済みです(MRX26-00005630)。",
+t4_t:"国ごとの明確なルール",t4_p:"韓国の会員は相場の閲覧のみ。スワップ・換金は海外会員向けです。",
+rd_eyebrow:"ロードマップ",rd_h2:"一歩ずつ",
+r1_t:"相場",r1_p:"USAI Walletアプリで稼働中(2026年12月)。",r2_t:"スワップ",r2_p:"会員自身のウォレットでのノンカストディアル・スワップ。",r3_t:"換金",r3_p:"パートナー承認後、Kraken Ramp経由で銀行入金。",r4_t:"ビジョン",r4_p:"グローバル貿易決済のためのワイオミングSPDI — 長期目標。",
+end_h2:"ひとつのウォレット。ひとつの取引所。ひとつの貿易の世界。",end_p:"USAI Exchangeは招待されたUSAI Wallet会員にご利用いただけます。",
+disc:"USAI Exchangeは銀行ではなく、顧客資金を預かりません。相場は参考情報です。USAI・KAICはUSAI Wallet内で使う手数料バウチャーで、取引所には上場しません。換金は認められた地域でライセンスパートナーを通じてのみ提供します。"},
+zh:{nav_markets:"行情",nav_pillars:"交易所",nav_trust:"信任",nav_road:"路线图",nav_home:"首页",open:"打开 USAI Exchange",contact:"联系我们",
+h1a:"全球贸易。",h1b:"AI 金融。",h1c:"一个钱包。一个交易所。",
+sub:"USAI Exchange 是 USAI Wallet 的金融板块。查看实时行情，在自己的钱包中直接兑换，并在 Kraken 集成后提现到银行账户。我们从不托管您的资金。",
+chip_kraken:"Kraken 集成 · 即将推出",fc_markets:"市场",fc_custody:"托管",
+ex_eyebrow:"USAI Exchange",ex_h2:"行情、兑换、提现，一站完成",ex_lead:"内置于 USAI Wallet 应用。每笔兑换都由您在 Polygon 上的自有钱包中签名；K-AI CONET 从不托管会员的币或资金。",
+st_live:"运行中",st_dev:"开发中",st_soon:"即将推出",
+m_t:"行情",m_p:"Polygon 上 USDC、USDT、BTC (WBTC)、ETH (WETH) 和 POL 的实时行情，每分钟更新。",
+s_t:"兑换",s_p:"直接从应用钱包兑换。由您本人签名，燃料费 (POL) 由 K-AI CONET 支付。",
+c_t:"提现",c_p:"将 USDC 或 USDT 兑换为 USD、EUR、GBP、CAD 或 AUD，通过持牌合作伙伴 (Kraken Ramp) 存入您的银行账户。",
+two_eyebrow:"一个平台 · 两大支柱",two_h2:"一边是贸易，一边是金融。",
+w_k:"支柱 1 · 贸易",w1:"连接出口商与买家的 AI 匹配",w2:"贸易单证、装运核查与托管",w3:"装运确认后 48 小时内自动付款",w_btn:"了解 USAI Wallet",
+x_k:"支柱 2 · 金融",x1:"主流币实时行情",x2:"在自有钱包中进行非托管兑换",x3:"通过持牌合作伙伴提现到银行",
+tr_eyebrow:"信任",tr_h2:"我们如何保障安全",
+t1_t:"我们不托管您的资金",t1_p:"币始终在会员自己的钱包中。兑换由会员签名，而不是我们。",
+t2_t:"法币由持牌合作伙伴处理",t2_p:"银行提现通过负责身份核验与转账的持牌合作伙伴完成。",
+t3_t:"美国注册公司",t3_p:"K-AI CONET LLC（怀俄明州）已在 FinCEN 注册为货币服务企业 (MSB)（MRX26-00005630）。",
+t4_t:"清晰的国家规则",t4_p:"韩国会员仅可查看行情。兑换和提现仅向海外会员开放。",
+rd_eyebrow:"路线图",rd_h2:"一步一步",
+r1_t:"行情",r1_p:"已在 USAI Wallet 应用上线（2026 年 12 月）。",r2_t:"兑换",r2_p:"在会员自有钱包中进行非托管兑换。",r3_t:"提现",r3_p:"合作伙伴批准后通过 Kraken Ramp 存入银行。",r4_t:"愿景",r4_p:"服务全球贸易支付的怀俄明州 SPDI — 长期目标。",
+end_h2:"一个钱包。一个交易所。一个贸易世界。",end_p:"USAI Exchange 向受邀的 USAI Wallet 会员开放。",
+disc:"USAI Exchange 不是银行，不托管客户资金。行情仅供参考。USAI 和 KAIC 是在 USAI Wallet 内使用的手续费代金券，不在交易所上架。提现仅在允许的地区通过持牌合作伙伴提供。"}
+};
+const RTL=["ar"];
+function apply(l,save){
+  const d=T[l]||T.en;
+  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.getAttribute("data-i");if(d[k]!=null)el.textContent=d[k];});
+  document.documentElement.lang=l;document.documentElement.dir=RTL.includes(l)?"rtl":"ltr";
+  document.getElementById("langCode").textContent=l.toUpperCase();
+  document.querySelectorAll("#langList button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  if(save){try{localStorage.setItem("lang",l)}catch(e){}}
+}
+function detect(){
+  // 메인 홈페이지와 같은 순서: ?lang= → 방문자가 고른 언어 → 기기 언어 → 영어
+  const q=new URLSearchParams(location.search).get("lang");if(q&&T[q])return q;
+  try{const s=localStorage.getItem("lang");if(s&&T[s])return s}catch(e){}
+  const prefs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"]);
+  for(const p of prefs){const c=String(p).toLowerCase().split("-")[0];if(T[c])return c;}
+  return "en";
+}
+const list=document.getElementById("langList");
+Object.keys(T).forEach(l=>{const li=document.createElement("li");const b=document.createElement("button");b.type="button";b.dataset.l=l;b.innerHTML="<i>"+l.toUpperCase()+"</i>"+LANGS[l];b.onclick=()=>{apply(l,true);box.classList.remove("open")};li.appendChild(b);list.appendChild(li)});
+const box=document.getElementById("lang");
+box.querySelector("button").onclick=e=>{e.stopPropagation();box.classList.toggle("open")};
+document.addEventListener("click",()=>box.classList.remove("open"));
+apply(detect());
+
+// 실시간 시세 띠 — CoinGecko 공개 API(표시 전용). 실패하면 "—" 그대로 둔다.
+(async function(){
+  const ids={USDC:"usd-coin",USDT:"tether",BTC:"bitcoin",ETH:"ethereum",POL:"polygon-ecosystem-token"};
+  try{
+    const r=await fetch("https://api.coingecko.com/api/v3/simple/price?ids="+Object.values(ids).join(",")+"&vs_currencies=usd&include_24hr_change=true");
+    if(!r.ok)return;const d=await r.json();
+    const out=Object.entries(ids).map(([s,id])=>{
+      const x=d[id]||{};const p=x.usd,c=x.usd_24h_change;
+      const ps=typeof p==="number"?"$"+p.toLocaleString("en-US",{maximumFractionDigits:p>=1000?0:p>=1?2:4,minimumFractionDigits:p>=1000?0:p>=1?2:4}):"—";
+      const cs=typeof c==="number"?'<em style="color:'+(c>=0?"#00FF9D":"#ff8a8a")+'">'+(c>=0?"+":"")+c.toFixed(2)+"%</em>":"";
+      return "<span>"+s+"<b>"+ps+"</b>"+cs+"</span>";
+    }).join("");
+    document.getElementById("tick").innerHTML=out;
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
