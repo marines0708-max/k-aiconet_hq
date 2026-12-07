@@ -1,883 +1,381 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>전자공고 (PUBLIC NOTICES) | 주식회사 케이에이아이코넷</title>
-  <style>
-    :root {
-      --bg-dark: #061224;
-      --bg-navy: #0b1f3f;
-      --bg-card: rgba(13, 33, 66, 0.72);
-      --border-glass: rgba(56, 189, 248, 0.25);
-      --accent-blue: #38bdf8;
-      --accent-gold: #e2b857;
-      --deep-blue: #0f294a;
-      --text-light: #f1f5f9;
-      --text-sub: #94a3b8;
-      --text-main: #1e293b;
-      --border-light: #e2e8f0;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', '맑은 고딕', sans-serif;
-      background: radial-gradient(circle at 20% 0%, #102d5c 0%, var(--bg-dark) 55%, #040b17 100%);
-      color: var(--text-light);
-      line-height: 1.7;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* 상단 네비게이션 바 (홈페이지 연동) */
-    .top-nav {
-      width: 100%;
-      background: rgba(5, 16, 34, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .top-nav-inner {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .nav-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 0.03em;
-    }
-
-    .brand-emblem {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #f3d078 0%, #b8862d 100%);
-      border: 1.5px solid #fde68a;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 12px rgba(226, 184, 87, 0.35);
-      flex-shrink: 0;
-    }
-
-    .brand-emblem svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    /* 회사 심볼 — 부산 홈페이지(korea.html) 상단과 같은 코인 */
-    .brand-coin {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      box-shadow: 0 0 16px rgba(246, 196, 84, 0.35);
-    }
-
-    .nav-brand span.blue {
-      color: var(--accent-blue);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .lang-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(15, 41, 74, 0.9);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #e0f2fe;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .btn-home {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 15px;
-      border-radius: 8px;
-      background: rgba(14, 165, 233, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #bae6fd;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .btn-home:hover {
-      background: #0ea5e9;
-      color: #ffffff;
-      border-color: #0ea5e9;
-    }
-
-    /* 메인 컨테이너 */
-    .main-wrap {
-      width: 100%;
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 44px 24px 80px;
-      flex: 1;
-    }
-
-    /* 페이지 타이틀 영역 (4번, 5번 이미지 형식) */
-    .page-header {
-      margin-bottom: 28px;
-    }
-
-    .page-eyebrow {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--accent-gold);
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-
-    .page-title {
-      font-size: 32px;
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-
-    .page-desc {
-      font-size: 14px;
-      color: #cbd5e1;
-      word-break: keep-all;
-    }
-
-    /* 검색 필터 패널 */
-    .search-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 12px;
-      padding: 20px 22px;
-      margin-bottom: 26px;
-      display: grid;
-      grid-template-columns: 2fr 1.2fr 1.2fr auto;
-      gap: 14px;
-      align-items: end;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field-group label {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #93c5fd;
-    }
-
-    .field-input {
-      width: 100%;
-      height: 38px;
-      padding: 0 12px;
-      border-radius: 7px;
-      background: rgba(5, 15, 32, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      color: #f8fafc;
-      font-size: 13.5px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    .field-input::placeholder {
-      color: #64748b;
-    }
-
-    .field-input:focus {
-      border-color: var(--accent-blue);
-    }
-
-    .field-input::-webkit-calendar-picker-indicator {
-      filter: invert(1);
-      opacity: 0.75;
-      cursor: pointer;
-    }
-
-    .search-btns {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-search {
-      height: 38px;
-      padding: 0 16px;
-      border-radius: 7px;
-      background: rgba(226, 184, 87, 0.16);
-      border: 1px solid rgba(226, 184, 87, 0.65);
-      color: #fde68a;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-search:hover {
-      background: rgba(226, 184, 87, 0.3);
-      color: #ffffff;
-    }
-
-    .btn-reset {
-      height: 38px;
-      padding: 0 14px;
-      border-radius: 7px;
-      background: rgba(14, 165, 233, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #7dd3fc;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-reset:hover {
-      background: rgba(14, 165, 233, 0.3);
-      color: #ffffff;
-    }
-
-    /* 공고 목록 테이블 (5번 이미지 형식) */
-    .notice-table-wrap {
-      background: rgba(10, 26, 54, 0.78);
-      border: 1px solid var(--border-glass);
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 40px;
-    }
-
-    .notice-table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 13.5px;
-    }
-
-    .notice-table thead th {
-      padding: 13px 16px;
-      background: rgba(7, 19, 40, 0.9);
-      color: #93c5fd;
-      font-weight: 700;
-      font-size: 12.5px;
-      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
-    }
-
-    .notice-table tbody tr {
-      border-bottom: 1px solid rgba(56, 189, 248, 0.12);
-      cursor: pointer;
-      transition: background 0.18s ease;
-    }
-
-    .notice-table tbody tr:last-child {
-      border-bottom: none;
-    }
-
-    .notice-table tbody tr:hover {
-      background: rgba(14, 165, 233, 0.14);
-    }
-
-    .notice-table tbody tr.selected {
-      background: rgba(29, 78, 216, 0.28);
-    }
-
-    .notice-table td {
-      padding: 14px 16px;
-      color: #e2e8f0;
-      vertical-align: middle;
-    }
-
-    .col-no {
-      width: 64px;
-      text-align: center !important;
-      font-weight: 700;
-      color: #93c5fd;
-    }
-
-    .cat-badge {
-      display: inline-block;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-      margin-right: 8px;
-      background: rgba(14, 165, 233, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #7dd3fc;
-    }
-
-    .row-title-text {
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .empty-row td {
-      text-align: center;
-      padding: 36px 16px;
-      color: #94a3b8;
-    }
-
-    /* A4 공고문 상세 시트 */
-    .notice-sheet {
-      width: 100%;
-      max-width: 210mm;
-      min-height: 297mm;
-      margin: 0 auto 40px;
-      background: #ffffff;
-      color: var(--text-main);
-      border-radius: 12px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      padding: 24mm 26mm 24mm;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      page-break-after: always;
-      break-after: page;
-    }
-
-    .notice-sheet:last-of-type {
-      page-break-after: auto;
-      break-after: auto;
-    }
-
-    /* 공고 상단 메타 바 & 인쇄 버튼 */
-    .meta-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 26px;
-      border-bottom: 1.5px solid #cbd5e1;
-      font-size: 12.5px;
-      color: #475569;
-    }
-
-    .meta-left {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .meta-badge {
-      font-weight: 800;
-      color: var(--deep-blue);
-    }
-
-    .btn-sheet-print {
-      background: #0b192c;
-      color: #ffffff;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .btn-sheet-print:hover {
-      background: #1e3a8a;
-    }
-
-    .notice-title {
-      text-align: center;
-      font-size: 24px;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 24px;
-      line-height: 1.4;
-      letter-spacing: -0.02em;
-    }
-
-    .notice-intro {
-      font-size: 14px;
-      color: #1e293b;
-      margin-bottom: 24px;
-      text-align: justify;
-      word-break: keep-all;
-      line-height: 1.9;
-    }
-
-    .divider-label {
-      text-align: center;
-      font-weight: 700;
-      font-size: 14px;
-      color: #0f172a;
-      letter-spacing: 0.35em;
-      margin: 20px 0 22px;
-    }
-
-    /* 항목 리스트 (5번 이미지의 깔끔한 2열 정렬 구조 반영) */
-    .items-list {
-      list-style: none;
-      font-size: 13.8px;
-      color: #1e293b;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    .items-list li {
-      padding: 14px 6px;
-      border-bottom: 1px solid #e2e8f0;
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      line-height: 1.75;
-    }
-
-    .item-title {
-      font-weight: 700;
-      color: #0f172a;
-      min-width: 215px;
-      flex-shrink: 0;
-    }
-
-    .item-desc {
-      color: #334155;
-      word-break: keep-all;
-      flex: 1;
-    }
-
-    /* 하단 날짜 · 회사명 · 대표이사 — 공개 웹 공고라 인감 이미지는 싣지 않는다(위조 방지, 2026-12-07) */
-    .sign-area {
-      margin-top: 32px;
-      padding-top: 18px;
-      text-align: center;
-    }
-
-    .sign-date {
-      font-size: 15px;
-      font-weight: 600;
-      color: #0f172a;
-      margin-bottom: 18px;
-      letter-spacing: 0.04em;
-    }
-
-    .company-details {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      line-height: 1.8;
-    }
-
-    .company-name {
-      font-size: 18px;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .company-addr {
-      font-size: 13px;
-      color: #475569;
-      margin-bottom: 4px;
-    }
-
-    /* 대표이사 강 일 + (직인 생략) */
-    .ceo-seal-row {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 4px;
-      padding: 6px 0;
-    }
-
-    .seal-omit {
-      margin-left: 10px;
-      font-size: 13px;
-      color: #64748b;
-      letter-spacing: 0.02em;
-    }
-
-    .ceo-text {
-      font-size: 17px;
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: 0.08em;
-      position: relative;
-      z-index: 2;
-    }
-
-
-    /* 하단 푸터 (4번, 5번 이미지 형식) */
-    .site-footer {
-      width: 100%;
-      border-top: 1px solid rgba(56, 189, 248, 0.16);
-      background: rgba(4, 12, 26, 0.9);
-      padding: 28px 24px 36px;
-      font-size: 12.5px;
-      color: #94a3b8;
-    }
-
-    .footer-inner {
-      max-width: 1020px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-info p {
-      margin-bottom: 4px;
-    }
-
-    .footer-info a {
-      color: #38bdf8;
-      text-decoration: none;
-    }
-
-    .footer-info a:hover {
-      text-decoration: underline;
-    }
-
-    .footer-home-link {
-      color: #bae6fd;
-      text-decoration: none;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 6px;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      background: rgba(14, 165, 233, 0.1);
-    }
-
-    .footer-home-link:hover {
-      background: #0ea5e9;
-      color: #ffffff;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* 인쇄 및 PDF 저장 시 A4 1장 규격 및 실제 도장 크기(21mm) 완벽 고정 */
-    @page {
-      size: A4 portrait;
-      margin: 0;
-    }
-
-    @media print {
-      body {
-        background: #ffffff !important;
-        color: #0f172a !important;
-        padding: 0;
-      }
-      .top-nav,
-      .page-header,
-      .search-panel,
-      .notice-table-wrap,
-      .btn-sheet-print,
-      .site-footer {
-        display: none !important;
-      }
-      .main-wrap {
-        max-width: none;
-        padding: 0;
-        margin: 0;
-      }
-      .notice-sheet {
-        width: 210mm;
-        height: 297mm;
-        min-height: 297mm;
-        margin: 0;
-        box-shadow: none;
-        border-radius: 0;
-        padding: 24mm 26mm 24mm;
-      }
-      .notice-sheet.print-hide {
-        display: none !important;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .search-panel {
-        grid-template-columns: 1fr;
-      }
-      .items-list li {
-        flex-direction: column;
-        gap: 4px;
-      }
-      .item-title {
-        min-width: auto;
-      }
-      .notice-sheet {
-        padding: 28px 24px;
-        min-height: auto;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전자공고 (Public Notices) | 주식회사 케이에이아이코넷</title>
+<meta name="description" content="주식회사 케이에이아이코넷(K-AI CONET Co., Ltd.)의 상법상 전자공고 게시판입니다.">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!--
+  주식회사 케이에이아이코넷 전자공고 게시판 (2026-12-07 디자인 개편)
+  · 공고방법: 정관·등기상 회사 홈페이지(k-aiconet.com/korea) 전자공고. 법적 효력은 한국어 원문에만 있다.
+  · 영어는 참고용 번역(Courtesy translation) — 한국어 원문이 우선한다.
+  · 공고기간이 지나도 삭제하지 않고 계속 게시한다.
+  · 공개 웹이므로 법인인감 이미지는 싣지 않는다(직인 생략, 위조 방지).
+  · 새 공고 추가: 아래 NOTICES 배열에 한 줄 + <article id="notice-N"> 한 개.
+-->
+<style>
+@font-face{font-family:"Inter";src:url("/Inter-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --cyan:#19d4ff; --gold:#f6c454; --gold2:#ffd98a; --ink:#f3f7ff; --muted:#aab8d8;
+  --line:rgba(25,212,255,.22); --card:rgba(14,40,110,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#040d2b}
+body{
+  font-family:Inter,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;position:relative;
+  background:
+    radial-gradient(1100px 650px at 85% -5%, rgba(25,120,255,.32), transparent 60%),
+    radial-gradient(900px 600px at 5% 25%, rgba(0,212,255,.14), transparent 60%),
+    linear-gradient(170deg,#050f33 0%,#071d5a 32%,#040d2b 72%,#061540 100%);
+}
+body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 1px 1px, rgba(150,215,255,.11) 1px, transparent 1.6px) 0 0/28px 28px;
+  -webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.3) 45%,rgba(0,0,0,.25));mask-image:linear-gradient(#000,rgba(0,0,0,.3) 45%,rgba(0,0,0,.25))}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{position:relative;z-index:1;width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.hidden{display:none!important}
+
+/* ── nav (부산 홈페이지와 같은 모양) ── */
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(5,15,51,.74);border-bottom:1px solid rgba(25,212,255,.12)}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em;font-size:15px;white-space:nowrap}
+.brand img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 18px rgba(246,196,84,.38)}
+.brand b{color:var(--cyan);font-weight:900}
+.brand small{color:var(--gold);font-weight:800;letter-spacing:.14em;font-size:10.5px}
+.home{margin-inline-start:auto;height:38px;padding:0 14px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--cyan);background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.28)}
+.home:hover{background:rgba(0,212,255,.1)}
+.home svg{width:16px;height:16px}
+
+/* ── hero ── */
+.hero{padding:46px 0 22px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+h1{margin-top:12px;font-size:clamp(34px,5vw,52px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+h1 span{background:linear-gradient(90deg,#fff 0%,#bfe9ff 60%,var(--cyan) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:12px;font-size:15px;color:var(--muted);max-width:720px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:700;color:#dfe9ff;background:rgba(14,40,110,.5);border:1px solid var(--line)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.chip.g i{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+
+/* ── search ── */
+.panel{margin-top:22px;border-radius:20px;padding:16px;background:linear-gradient(160deg,rgba(25,212,255,.1),rgba(14,40,110,.35) 60%);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.search{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:10px;align-items:end}
+.search>*{min-width:0}
+.field input{min-width:0;max-width:100%}
+.field label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--cyan);margin:0 0 6px 2px}
+.field input{width:100%;height:44px;border-radius:12px;padding:0 14px;font:inherit;font-size:14px;color:#fff;background:rgba(3,10,36,.7);border:1px solid rgba(110,160,255,.28);outline:none;color-scheme:dark}
+.field input:focus{border-color:rgba(25,212,255,.75);box-shadow:0 0 0 3px rgba(25,212,255,.15)}
+.sbtns{display:flex;gap:8px}
+.btn{height:44px;padding:0 18px;border-radius:12px;font-size:14px;font-weight:800;border:1px solid transparent;white-space:nowrap}
+.btn.primary{color:#eaf0ff;background:linear-gradient(180deg,rgba(0,212,255,.55),rgba(0,140,220,.14));border-color:rgba(0,212,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 22px rgba(0,160,255,.2)}
+.btn.ghost{color:var(--muted);background:transparent;border-color:rgba(110,160,255,.3)}
+.btn.ghost:hover{color:#fff}
+
+/* ── list ── */
+.list-head{display:flex;align-items:baseline;justify-content:space-between;margin:30px 2px 12px}
+.list-head h2{font-size:20px;font-weight:900}
+.list-head span{font-size:12.5px;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;width:100%;text-align:start;padding:16px 18px;border-radius:18px;color:inherit;background:var(--card);border:1px solid rgba(110,160,255,.2);transition:border-color .15s,background .15s,transform .1s}
+.item:hover{border-color:rgba(25,212,255,.5)}
+.item.on{background:linear-gradient(160deg,rgba(25,212,255,.18),rgba(14,40,110,.5) 60%);border-color:rgba(25,212,255,.7);box-shadow:0 10px 30px -14px rgba(0,180,255,.55)}
+.no{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:18px;font-weight:900;color:var(--gold2);background:rgba(246,196,84,.08);border:1px solid rgba(246,196,84,.35)}
+.it-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cat{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;color:var(--cyan);background:rgba(25,212,255,.1);border:1px solid rgba(25,212,255,.4)}
+.it-title{font-size:16px;font-weight:800;color:#fff}
+.it-meta{margin-top:6px;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+.it-meta b{color:#dbe6ff;font-weight:700}
+.status{font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.status.live{color:#1b1300;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 0 16px rgba(246,196,84,.45)}
+.status.done{color:#c7d2ea;background:rgba(150,160,180,.14);border:1px solid rgba(150,160,180,.35)}
+.status.soon{color:var(--cyan);background:rgba(25,212,255,.1);border:1px solid rgba(25,212,255,.4)}
+.empty{padding:26px;text-align:center;color:var(--muted);border-radius:18px;border:1px dashed rgba(110,160,255,.3)}
+
+/* ── 공고문 보기 ── */
+.viewer{margin-top:26px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(3,10,36,.7);border:1px solid rgba(110,160,255,.28)}
+.seg button{height:34px;padding:0 14px;border-radius:999px;border:0;font-size:13px;font-weight:800;color:var(--muted);background:transparent}
+.seg button.on{color:#fff;background:linear-gradient(90deg,#5b3fc4,#1a7fb8)}
+.seg button small{font-weight:600;opacity:.8}
+.print{height:38px;padding:0 16px;border-radius:12px;font-size:13px;font-weight:800;color:var(--gold2);background:rgba(246,196,84,.08);border:1px solid rgba(246,196,84,.5);display:inline-flex;align-items:center;gap:8px}
+.print svg{width:16px;height:16px}
+
+.sheet{position:relative;background:#fff;color:#0f172a;border-radius:6px;padding:56px 64px 60px;box-shadow:0 30px 80px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06)}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,#0b2a6f,#1a7fb8 55%,var(--gold))}
+.s-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#64748b;padding-bottom:14px;border-bottom:1px solid #e2e8f0}
+.s-meta b{color:#0f172a}
+.s-meta i{font-style:normal;white-space:nowrap}
+.trans-note{margin-top:16px;padding:10px 14px;border-radius:8px;font-size:12.5px;color:#7c5a00;background:#fff8e6;border:1px solid #f3d98a}
+.s-title{margin:28px 0 22px;text-align:center;font-size:24px;font-weight:900;letter-spacing:.02em}
+.s-intro{font-size:15px;line-height:1.95;text-align:justify;word-break:keep-all}
+.s-div{margin:22px 0 10px;text-align:center;font-weight:800;letter-spacing:.5em}
+.s-items{list-style:none;border-top:1px solid #e2e8f0}
+.s-items li{display:grid;grid-template-columns:250px 1fr;gap:12px;padding:13px 4px;border-bottom:1px solid #e2e8f0;font-size:14.5px;line-height:1.75;word-break:keep-all}
+.s-items li b{font-weight:800}
+.s-sign{margin-top:40px;text-align:center}
+.s-date{font-size:15.5px;font-weight:700;letter-spacing:.04em}
+.s-co{margin-top:18px;font-size:19px;font-weight:900}
+.s-addr{margin-top:4px;font-size:13px;color:#475569}
+.s-ceo{margin-top:12px;font-size:17px;font-weight:800;letter-spacing:.08em}
+.s-ceo small{margin-inline-start:10px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:#64748b}
+
+/* ── footer ── */
+footer{margin-top:56px;padding:26px 0 34px;border-top:1px solid rgba(25,212,255,.12);background:rgba(3,10,36,.45)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.f-info{font-size:12.5px;color:var(--muted);line-height:1.9}
+.f-info a{color:var(--cyan)}
+.f-home{height:40px;padding:0 16px;border-radius:12px;display:inline-flex;align-items:center;font-size:13px;font-weight:700;color:var(--cyan);border:1px solid rgba(0,212,255,.3);background:rgba(0,212,255,.05)}
+
+@media(max-width:820px){
+  .search{grid-template-columns:1fr 1fr}
+  .search .field:first-child,.sbtns{grid-column:1/-1}
+  .sbtns .btn{flex:1}
+  .sheet{padding:40px 22px 44px}
+  .s-items li{grid-template-columns:1fr;gap:2px}
+  .item{grid-template-columns:44px 1fr;gap:12px}
+  .no{width:42px;height:42px;font-size:16px}
+  .status{grid-column:2;justify-self:start}
+}
+@media(max-width:430px){.brand small{display:none}.home span{display:none}}
+
+/* ── 인쇄 / PDF: 선택한 공고문 한 장만 A4 로 ── */
+@media print{
+  @page{size:A4;margin:16mm 18mm}
+  html,body{background:#fff!important}
+  body::before,.nav,.hero,.panel,.list-head,.list,.toolbar,footer{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .viewer{margin:0}
+  .sheet{box-shadow:none;border-radius:0;padding:0}
+  .sheet::before{display:none}
+  .s-title{margin:18px 0 16px;font-size:21px}
+  .s-intro{font-size:13.5px;line-height:1.85}
+  .s-items li{padding:9px 2px;font-size:13px;line-height:1.6;grid-template-columns:44% 1fr}
+  .s-sign{margin-top:28px}
+  .trans-note{margin-top:12px}
+  .sheet.print-hide{display:none!important}
+}
+</style>
 </head>
 <body>
 
-  <!-- 상단 네비게이션 바: 홈페이지(k-aiconet.com) 이동 연동 -->
-  <header class="top-nav">
-    <div class="top-nav-inner">
-      <a href="https://www.k-aiconet.com/korea" class="nav-brand" title="주식회사 케이에이아이코넷 부산 법인 홈페이지로 이동">
-        <img class="brand-coin" src="/usai-coin-192.webp" alt="" width="32" height="32">
-        <span>K-AI <span class="blue">CONET</span></span>
-      </a>
-      <div class="nav-actions">
-        <span class="lang-pill">&#127760; KO</span>
-        <a href="https://www.k-aiconet.com/korea" class="btn-home" title="부산 법인 홈페이지로 돌아가기" aria-label="부산 법인 홈페이지로 돌아가기">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 10.5L12 3l9 7.5"/>
-            <path d="M5 9.5V20h5v-6h4v6h5V9.5"/>
-          </svg>
-          <span>&larr;</span>
-        </a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="https://www.k-aiconet.com/korea" title="주식회사 케이에이아이코넷 부산 법인 홈페이지">
+      <img src="/usai-coin-192.webp" alt="" width="34" height="34">
+      <span>K-AI <b>CONET</b> <small>KOREA</small></span>
+    </a>
+    <a class="home" href="https://www.k-aiconet.com/korea" aria-label="부산 법인 홈페이지로 돌아가기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+      <span>부산 법인 홈페이지</span>
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow"><i></i>Public Notices · 전자공고</div>
+    <h1><span>전자공고</span></h1>
+    <p class="lead">주식회사 케이에이아이코넷(K-AI CONET Co., Ltd.)의 상법상 공고를 게시합니다. 공고기간이 지난 공고도 삭제하지 않고 계속 게시합니다.</p>
+    <div class="chips">
+      <span class="chip"><i></i>공고방법: 회사 홈페이지(정관·등기)</span>
+      <span class="chip g"><i></i>법적 효력: 한국어 원문</span>
+      <span class="chip"><i></i>English: 참고용 번역</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="전자공고 검색">
+    <div class="search">
+      <div class="field">
+        <label for="q">제목 · 본문 검색</label>
+        <input id="q" type="search" placeholder="예: 주식분할, 구주권" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="from">게시일 (부터)</label>
+        <input id="from" type="date">
+      </div>
+      <div class="field">
+        <label for="to">게시일 (까지)</label>
+        <input id="to" type="date">
+      </div>
+      <div class="sbtns">
+        <button class="btn primary" type="button" id="btnSearch">검색</button>
+        <button class="btn ghost" type="button" id="btnReset">초기화</button>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main class="main-wrap">
-    <!-- 상단 헤더 (4번, 5번 형식) -->
-    <section class="page-header">
-      <div class="page-eyebrow">PUBLIC NOTICES &middot; 전자공고</div>
-      <h1 class="page-title">전자공고</h1>
-      <p class="page-desc">
-        주식회사 케이에이아이코넷(K-AI CONET Co., Ltd.)의 상법상 공고를 게시합니다. 공고기간이 지난 공고도 삭제하지 않고 계속 게시합니다.
-      </p>
-    </section>
+  <div class="list-head">
+    <h2>공고 목록</h2>
+    <span id="count"></span>
+  </div>
+  <div class="list" id="list" role="list"></div>
 
-    <!-- 검색 필터 영역 -->
-    <section class="search-panel" aria-label="전자공고 검색">
-      <div class="field-group">
-        <label for="search-keyword">제목&middot;본문 검색</label>
-        <input type="text" id="search-keyword" class="field-input" placeholder="예: 주식분할, 구주권" onkeyup="if(event.key==='Enter') filterTable()" />
+  <section class="viewer" aria-label="공고문">
+    <div class="toolbar">
+      <div class="seg" role="tablist" aria-label="언어">
+        <button type="button" data-lang="ko" class="on">한국어 원문</button>
+        <button type="button" data-lang="en">English <small>· 참고용</small></button>
       </div>
-      <div class="field-group">
-        <label for="search-from">게시일(부터)</label>
-        <input type="date" id="search-from" class="field-input" />
-      </div>
-      <div class="field-group">
-        <label for="search-to">게시일(까지)</label>
-        <input type="date" id="search-to" class="field-input" />
-      </div>
-      <div class="search-btns">
-        <button type="button" class="btn-search" onclick="filterTable()">검색</button>
-        <button type="button" class="btn-reset" onclick="resetSearch()">초기화</button>
-      </div>
-    </section>
+      <button class="print" type="button" id="btnPrint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/></svg>
+        공고문 인쇄 / PDF 저장
+      </button>
+    </div>
 
-    <!-- 공고 게시판 목록 테이블 -->
-    <section class="notice-table-wrap" aria-label="전자공고 목록">
-      <table class="notice-table">
-        <thead>
-          <tr>
-            <th class="col-no">번호</th>
-            <th>제목</th>
-            <th style="width:120px;">게시일</th>
-            <th style="width:210px;">공고기간</th>
-            <th style="width:120px;">만료일</th>
-          </tr>
-        </thead>
-        <tbody id="notice-tbody">
-          <tr id="row-notice-1" class="selected" onclick="selectNotice('notice-1')" data-date="2026-12-03" data-text="주식분할 및 구주권 제출 공고 1주의 금액 금 10,000원 100원">
-            <td class="col-no">1</td>
-            <td><span class="cat-badge">주식분할</span><span class="row-title-text">주식분할 및 구주권 제출 공고</span></td>
-            <td>2026-12-03</td>
-            <td>2026-12-04 ~ 2027-01-04</td>
-            <td>2027-01-04</td>
-          </tr>
-          <tr id="empty-row" class="empty-row hidden">
-            <td colspan="5">등록된 공고가 없습니다.</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- 공고 상세 본문 (선택된 공고 표시, 인쇄 시 해당 공고 또는 전체 출력 가능) -->
-
-    <!-- 공고번호 제1호: 주식분할 및 구주권 제출 공고 -->
-    <article id="notice-1" class="notice-sheet">
-      <div>
-        <div class="meta-bar">
-          <div class="meta-left">
-            <span class="meta-badge">공고번호 제1호</span>
-            <span>&middot; 게시일: 2026-12-03 &middot; 공고기간: 2026-12-04 ~ 2027-01-04 &middot; 만료일: 2027-01-04</span>
-          </div>
-          <button type="button" class="btn-sheet-print" onclick="printSingleNotice('notice-1')">공고문 인쇄 / PDF 저장</button>
+    <!-- ══ 공고번호 제1호: 주식분할 및 구주권 제출 공고 ══ -->
+    <article class="sheet" id="notice-1">
+      <!-- 한국어 원문 (법적 효력) -->
+      <div class="l-ko">
+        <div class="s-meta">
+          <span><b>공고번호 제1호</b> · <i>게시일 2026-12-03</i></span>
+          <span><i>공고기간 2026-12-04 ~ 2027-01-04</i> · <i>만료일 2027-01-04</i></span>
         </div>
-
-        <h2 class="notice-title">주식분할 및 구주권 제출 공고</h2>
-
-        <p class="notice-intro">
-          당사는 2026년 11월 23일 주주 전원의 서면결의(상법 제363조 제4항)에 의하여 1주의 금액 금 10,000원의 주식 1주를 분할하여 1주의 금액 금 100원의 주식 100주로 하기로 결의하였기에 상법 제329조의2 및 제440조의 규정에 의하여 아래와 같이 공고합니다.
-        </p>
-
-        <div class="divider-label">- 아 래 -</div>
-
-        <ul class="items-list">
-          <li>
-            <span class="item-title">1. 분할 전 1주의 금액 및 발행주식총수:</span>
-            <div class="item-desc">금 10,000원 / 기명식 보통주식 1,000주</div>
-          </li>
-          <li>
-            <span class="item-title">2. 분할 후 1주의 금액 및 발행주식총수:</span>
-            <div class="item-desc">금 100원 / 기명식 보통주식 100,000주</div>
-          </li>
-          <li>
-            <span class="item-title">3. 구주권 제출 기간:</span>
-            <div class="item-desc">2026년 12월 4일 ~ 2027년 1월 4일 (공고일 익일부터 1개월 이상)</div>
-          </li>
-          <li>
-            <span class="item-title">4. 주식분할 효력 발생일:</span>
-            <div class="item-desc">2027년 1월 5일 (구주권 제출 기간 만료일의 익일)</div>
-          </li>
-          <li>
-            <span class="item-title">5. 구주권 제출 장소:</span>
-            <div class="item-desc">부산광역시 사하구 제석로 111-1, 비동 501호(당리동, 파크빌리지) 당사 본점</div>
-          </li>
-          <li>
-            <span class="item-title">6. 참고사항:</span>
-            <div class="item-desc">당사는 주권을 발행하지 아니하였거나 주권미발행 확인서를 교부한 경우에도 위 구주권 제출 기간 만료일의 익일에 주식분할의 효력이 발생합니다.</div>
-          </li>
+        <h3 class="s-title">주식분할 및 구주권 제출 공고</h3>
+        <p class="s-intro">당사는 2026년 11월 23일 주주 전원의 서면결의(상법 제363조 제4항)에 의하여 1주의 금액 금 10,000원의 주식 1주를 분할하여 1주의 금액 금 100원의 주식 100주로 하기로 결의하였기에 상법 제329조의2 및 제440조의 규정에 의하여 아래와 같이 공고합니다.</p>
+        <div class="s-div">- 아 래 -</div>
+        <ul class="s-items">
+          <li><b>1. 분할 전 1주의 금액 및 발행주식총수:</b><span>금 10,000원 / 기명식 보통주식 1,000주</span></li>
+          <li><b>2. 분할 후 1주의 금액 및 발행주식총수:</b><span>금 100원 / 기명식 보통주식 100,000주</span></li>
+          <li><b>3. 구주권 제출 기간:</b><span>2026년 12월 4일 ~ 2027년 1월 4일 (공고일 익일부터 1개월 이상)</span></li>
+          <li><b>4. 주식분할 효력 발생일:</b><span>2027년 1월 5일 (구주권 제출 기간 만료일의 익일)</span></li>
+          <li><b>5. 구주권 제출 장소:</b><span>부산광역시 사하구 제석로 111-1, 비동 501호(당리동, 파크빌리지) 당사 본점</span></li>
+          <li><b>6. 참고사항:</b><span>당사는 주권을 발행하지 아니하였거나 주권미발행 확인서를 교부한 경우에도 위 구주권 제출 기간 만료일의 익일에 주식분할의 효력이 발생합니다.</span></li>
         </ul>
+        <div class="s-sign">
+          <div class="s-date">2026년 12월 3일</div>
+          <div class="s-co">주식회사 케이에이아이코넷</div>
+          <div class="s-addr">부산광역시 사하구 제석로 111-1, 비동 501호(당리동, 파크빌리지)</div>
+          <div class="s-ceo">대표이사 &nbsp;강 &nbsp;일<small>(직인 생략)</small></div>
+        </div>
       </div>
 
-      <div class="sign-area">
-        <div class="sign-date">2026년 12월 3일</div>
-        <div class="company-details">
-          <div class="company-name">주식회사 케이에이아이코넷</div>
-          <div class="company-addr">부산광역시 사하구 제석로 111-1, 비동 501호(당리동, 파크빌리지)</div>
-          <div class="ceo-seal-row">
-            <span class="ceo-text">대표이사 &nbsp; 강 &nbsp; 일</span>
-            <span class="seal-omit">(직인 생략)</span>
-          </div>
+      <!-- English courtesy translation (참고용) -->
+      <div class="l-en hidden" lang="en">
+        <div class="s-meta">
+          <span><b>Notice No. 1</b> · <i>Posted 2026-12-03</i></span>
+          <span><i>Notice period 2026-12-04 – 2027-01-04</i> · <i>Expires 2027-01-04</i></span>
+        </div>
+        <p class="trans-note">Courtesy translation for reference only. The Korean original is the legally effective notice and prevails in case of any discrepancy.</p>
+        <h3 class="s-title">Notice of Stock Split and Submission of Share Certificates</h3>
+        <p class="s-intro">By unanimous written resolution of all shareholders dated November 23, 2026 (Article 363(4) of the Korean Commercial Act), the Company resolved to split each share with a par value of KRW 10,000 into 100 shares with a par value of KRW 100 each. Pursuant to Articles 329-2 and 440 of the Korean Commercial Act, the Company hereby gives the following notice.</p>
+        <div class="s-div">- Particulars -</div>
+        <ul class="s-items">
+          <li><b>1. Par value and total issued shares before the split:</b><span>KRW 10,000 per share / 1,000 registered common shares</span></li>
+          <li><b>2. Par value and total issued shares after the split:</b><span>KRW 100 per share / 100,000 registered common shares</span></li>
+          <li><b>3. Period for submission of share certificates:</b><span>December 4, 2026 – January 4, 2027 (at least one month from the day after this notice)</span></li>
+          <li><b>4. Effective date of the stock split:</b><span>January 5, 2027 (the day after the submission period ends)</span></li>
+          <li><b>5. Place of submission:</b><span>Head office, Unit 501, Building B, 111-1 Jeseok-ro, Saha-gu, Busan, Republic of Korea (Dangri-dong, Park Village)</span></li>
+          <li><b>6. Note:</b><span>Even if the Company has not issued share certificates or has delivered a confirmation of non-issuance, the stock split takes effect on the day after the submission period ends.</span></li>
+        </ul>
+        <div class="s-sign">
+          <div class="s-date">December 3, 2026</div>
+          <div class="s-co">K-AI CONET Co., Ltd.</div>
+          <div class="s-addr">Unit 501, Building B, 111-1 Jeseok-ro, Saha-gu, Busan, Republic of Korea</div>
+          <div class="s-ceo">IL KANG, CEO &amp; Representative Director<small>(seal omitted)</small></div>
         </div>
       </div>
     </article>
-  </main>
+  </section>
+</main>
 
-  <!-- 하단 회사 정보 및 홈페이지 복귀 푸터 -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-info">
-        <p>주식회사 케이에이아이코넷 &middot; 대표이사 강일 &middot; 사업자등록번호 692-86-02873</p>
-        <p>부산광역시 사하구 제석로 111-1, 비동 501호(당리동, 파크빌리지) &middot; <a href="mailto:trade@k-aiconet.com">trade@k-aiconet.com</a></p>
-        <p style="margin-top:6px; color:#64748b;">&copy; 2026 K-AI CONET Co., Ltd.</p>
-      </div>
-      <a href="https://www.k-aiconet.com/korea" class="footer-home-link">&larr; 부산 법인 홈페이지로 돌아가기 (k-aiconet.com/korea)</a>
+<footer>
+  <div class="wrap">
+    <div class="f-info">
+      주식회사 케이에이아이코넷 · 대표이사 강일 · 사업자등록번호 692-86-02873<br>
+      부산광역시 사하구 제석로 111-1, 비동 501호(당리동, 파크빌리지) · <a href="mailto:trade@k-aiconet.com">trade@k-aiconet.com</a><br>
+      © 2026 K-AI CONET Co., Ltd.
     </div>
-  </footer>
+    <a class="f-home" href="https://www.k-aiconet.com/korea">← 부산 법인 홈페이지 (k-aiconet.com/korea)</a>
+  </div>
+</footer>
 
-  <script>
-    function selectNotice(targetId) {
-      document.querySelectorAll('#notice-tbody tr[id^="row-"]').forEach(row => {
-        row.classList.remove('selected');
-      });
-      const activeRow = document.getElementById('row-' + targetId);
-      if (activeRow) {
-        activeRow.classList.add('selected');
-      }
+<script>
+// 공고 목록 — 새 공고는 여기에 한 줄 추가하고, 위에 <article id="notice-N"> 를 하나 더 만든다.
+const NOTICES = [
+  { id: "notice-1", no: 1, cat: "주식분할", title: "주식분할 및 구주권 제출 공고",
+    posted: "2026-12-03", from: "2026-12-04", to: "2027-01-04",
+    text: "주식분할 구주권 제출 1주의 금액 10,000원 100원 발행주식총수 액면분할" },
+];
 
-      document.querySelectorAll('.notice-sheet').forEach(sheet => {
-        if (sheet.id === targetId) {
-          sheet.classList.remove('hidden');
-        } else {
-          sheet.classList.add('hidden');
-        }
-      });
-    }
+// 오늘(한국 시간) — 공고 상태 표시용
+const todayKST = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const statusOf = (n) => todayKST < n.from ? ["soon", "게시 예정"] : todayKST <= n.to ? ["live", "공고 중"] : ["done", "기간 만료"];
 
-    function filterTable() {
-      const kw = document.getElementById('search-keyword').value.trim().toLowerCase();
-      const fromDate = document.getElementById('search-from').value;
-      const toDate = document.getElementById('search-to').value;
-      const rows = document.querySelectorAll('#notice-tbody tr[id^="row-"]');
-      let visibleCount = 0;
-      let firstVisibleId = null;
+let current = NOTICES[0] ? NOTICES[0].id : null;
+let lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
 
-      rows.forEach(row => {
-        const rowText = (row.innerText + ' ' + (row.getAttribute('data-text') || '')).toLowerCase();
-        const rowDate = row.getAttribute('data-date') || '';
-        const matchKw = !kw || rowText.includes(kw);
-        const matchFrom = !fromDate || rowDate >= fromDate;
-        const matchTo = !toDate || rowDate <= toDate;
+function renderList(rows) {
+  const list = document.getElementById("list");
+  document.getElementById("count").textContent =
+    `총 ${rows.length}건 · 공고 중 ${rows.filter((n) => statusOf(n)[0] === "live").length}건`;
+  if (!rows.length) { list.innerHTML = '<div class="empty">조건에 맞는 공고가 없습니다.</div>'; return; }
+  list.innerHTML = rows.map((n) => {
+    const [cls, label] = statusOf(n);
+    return `<button type="button" role="listitem" class="item${n.id === current ? " on" : ""}" data-id="${n.id}">
+      <span class="no">${n.no}</span>
+      <span>
+        <span class="it-top"><span class="cat">${n.cat}</span><span class="it-title">${n.title}</span></span>
+        <span class="it-meta"><span>게시일 <b>${n.posted}</b></span><span>공고기간 <b>${n.from} ~ ${n.to}</b></span><span>만료일 <b>${n.to}</b></span></span>
+      </span>
+      <span class="status ${cls}">${label}</span>
+    </button>`;
+  }).join("");
+  list.querySelectorAll(".item").forEach((b) => b.addEventListener("click", () => select(b.dataset.id, true)));
+}
 
-        if (matchKw && matchFrom && matchTo) {
-          row.classList.remove('hidden');
-          visibleCount++;
-          if (!firstVisibleId) {
-            firstVisibleId = row.id.replace('row-', '');
-          }
-        } else {
-          row.classList.add('hidden');
-        }
-      });
+function select(id, scroll, keepUrl) {
+  current = id;
+  document.querySelectorAll(".item").forEach((b) => b.classList.toggle("on", b.dataset.id === id));
+  document.querySelectorAll(".sheet").forEach((s) => s.classList.toggle("hidden", s.id !== id));
+  if (!keepUrl) history.replaceState(null, "", `${lang === "en" ? "?lang=en" : location.pathname}#${id}`);
+  if (scroll) document.querySelector(".viewer").scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
-      const emptyRow = document.getElementById('empty-row');
-      if (visibleCount === 0) {
-        emptyRow.classList.remove('hidden');
-        document.querySelectorAll('.notice-sheet').forEach(s => s.classList.add('hidden'));
-      } else {
-        emptyRow.classList.add('hidden');
-        if (firstVisibleId) {
-          selectNotice(firstVisibleId);
-        }
-      }
-    }
+function setLang(l, init) {
+  lang = l;
+  document.querySelectorAll(".seg button").forEach((b) => b.classList.toggle("on", b.dataset.lang === l));
+  document.querySelectorAll(".l-ko").forEach((e) => e.classList.toggle("hidden", l !== "ko"));
+  document.querySelectorAll(".l-en").forEach((e) => e.classList.toggle("hidden", l !== "en"));
+  if (current) select(current, false, init);
+}
 
-    function resetSearch() {
-      document.getElementById('search-keyword').value = '';
-      document.getElementById('search-from').value = '';
-      document.getElementById('search-to').value = '';
-      filterTable();
-      selectNotice('notice-1');
-    }
+function search() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const f = document.getElementById("from").value;
+  const t = document.getElementById("to").value;
+  const rows = NOTICES.filter((n) => {
+    const hay = (n.title + " " + n.cat + " " + n.text + " " + (document.getElementById(n.id)?.innerText || "")).toLowerCase();
+    return (!q || hay.includes(q)) && (!f || n.posted >= f) && (!t || n.posted <= t);
+  });
+  if (rows.length && !rows.some((n) => n.id === current)) current = rows[0].id;
+  renderList(rows);
+  document.querySelector(".viewer").classList.toggle("hidden", !rows.length);
+  if (rows.length) select(current, false);
+}
 
-    function printSingleNotice(targetId) {
-      document.querySelectorAll('.notice-sheet').forEach(sheet => {
-        if (sheet.id !== targetId) {
-          sheet.classList.add('print-hide');
-        } else {
-          sheet.classList.remove('print-hide');
-        }
-      });
-      window.print();
-    }
+document.getElementById("btnSearch").addEventListener("click", search);
+document.getElementById("q").addEventListener("keydown", (e) => { if (e.key === "Enter") search(); });
+document.getElementById("btnReset").addEventListener("click", () => {
+  ["q", "from", "to"].forEach((k) => (document.getElementById(k).value = ""));
+  search();
+});
+document.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+document.getElementById("btnPrint").addEventListener("click", () => {
+  document.querySelectorAll(".sheet").forEach((s) => s.classList.toggle("print-hide", s.id !== current));
+  window.print();
+});
 
-    // URL 해시(#notice-1)로 직접 접근 시 자동 선택 지원
-    window.addEventListener('DOMContentLoaded', () => {
-      const hash = window.location.hash.replace('#', '');
-      if (hash === 'notice-1') {
-        selectNotice(hash);
-      }
-    });
-  </script>
+// 주소의 #notice-N 으로 바로 열기
+const hash = location.hash.replace("#", "");
+if (NOTICES.some((n) => n.id === hash)) current = hash;
+renderList(NOTICES);
+setLang(lang, true);
+</script>
 </body>
 </html>
