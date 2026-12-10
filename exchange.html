@@ -135,6 +135,7 @@ footer a:hover{color:#fff}
 h1.mega{margin-top:20px;font-family:Orbitron,sans-serif;font-weight:900;line-height:.98;font-size:clamp(44px,6vw,94px);letter-spacing:1px}
 h1.mega .u{display:block;color:#fff}
 h1.mega .x{display:block;background:linear-gradient(90deg,#19d4ff 0%,#1A5FFF 55%,#9B6DFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(26,95,255,.5))}
+.nc{margin-top:12px;font:500 13px 'DM Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);opacity:.9}
 .tagline{margin-top:20px;font-weight:900;font-size:clamp(22px,2.4vw,32px);line-height:1.25}
 .tagline .bl{color:var(--blue)}
 .tagline .gd{display:block;margin-top:6px;font-family:'Noto Sans KR',serif;font-style:italic;font-weight:400;color:var(--gold)}
@@ -220,6 +221,7 @@ h1.mega .x{display:block;background:linear-gradient(90deg,#19d4ff 0%,#1A5FFF 55%
   <div>
     <div class="tag"><i></i><span>USAI EXCHANGE · K-AI CONET WYOMING LLC · USA</span></div>
     <h1 class="mega"><span class="u">USAI</span><span class="x">EXCHANGE</span></h1>
+    <p class="nc" data-i="nc_tag"></p>
     <p class="tagline"><span data-i="h1a"></span> <span class="bl" data-i="h1b"></span><span class="gd" data-i="h1c"></span></p>
     <p class="sub" data-i="sub"></p>
     <div class="cta">
@@ -339,7 +341,7 @@ h1.mega .x{display:block;background:linear-gradient(90deg,#19d4ff 0%,#1A5FFF 55%
   <div>
     <div style="color:#fff;font-weight:700">K-AI CONET WYOMING LLC, USA</div>
     <div>1621 Central Ave, Cheyenne, WY 82001, USA · <a href="mailto:ceo@k-aiconet.com">ceo@k-aiconet.com</a></div>
-    <div><a href="/">Home</a> · <a href="/newyork">New York</a> · <a href="/korea">Busan R&amp;D</a></div>
+    <div><a href="/">Home</a> · <a href="/newyork">New York</a> · <a href="/korea">Busan R&amp;D</a> · <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></div>
     <p class="disc" data-i="disc"></p>
   </div>
   <div class="mono">© 2026 K-AI CONET WYOMING LLC</div>
@@ -348,7 +350,7 @@ h1.mega .x{display:block;background:linear-gradient(90deg,#19d4ff 0%,#1A5FFF 55%
 <script>
 const LANGS={en:"English",ko:"한국어",es:"Español",hi:"हिन्दी",ar:"العربية",ja:"日本語",zh:"中文"};
 const T={
-en:{nav_markets:"Markets",nav_pillars:"Exchange",nav_trust:"Trust",nav_road:"Roadmap",nav_home:"Home",open:"Open USAI Exchange",contact:"Contact us",
+en:{nc_tag:"Non-custodial wallet · Swap",nav_markets:"Markets",nav_pillars:"Exchange",nav_trust:"Trust",nav_road:"Roadmap",nav_home:"Home",open:"Open USAI Exchange",contact:"Contact us",
 h1a:"Global Trade.",h1b:"AI Finance.",h1c:"One wallet. One exchange.",
 sub:"USAI Exchange is the finance side of USAI Wallet. See live markets, swap coins in your own wallet, and — after Kraken integration — cash out to your bank. We never hold your funds.",
 chip_kraken:"Kraken integration · coming soon",fc_markets:"Markets",fc_custody:"Custody",
@@ -369,7 +371,7 @@ rd_eyebrow:"Roadmap",rd_h2:"Step by step",
 r1_t:"Markets",r1_p:"Live in the USAI Wallet app (December 2026).",r2_t:"Swap",r2_p:"Non-custodial swaps from the member's own wallet.",r3_t:"Cash out",r3_p:"Bank deposits through Kraken Ramp, after partner approval.",r4_t:"Vision",r4_p:"A Wyoming SPDI for global trade payments — a long-term goal.",
 end_h2:"One wallet. One exchange. One world of trade.",end_p:"USAI Exchange is open to invited USAI Wallet members.",
 disc:"USAI Exchange is not a bank and does not hold customer funds. Prices are shown for information only. USAI and KAIC are fee vouchers used inside USAI Wallet and are not listed on the exchange. Cash out will be offered only through licensed partners where permitted."},
-ko:{nav_markets:"시세",nav_pillars:"거래소",nav_trust:"신뢰",nav_road:"로드맵",nav_home:"홈",open:"USAI 거래소 열기",contact:"문의하기",
+ko:{nc_tag:"비수탁 지갑 · 바꾸기",nav_markets:"시세",nav_pillars:"거래소",nav_trust:"신뢰",nav_road:"로드맵",nav_home:"홈",open:"USAI 거래소 열기",contact:"문의하기",
 h1a:"글로벌 무역.",h1b:"AI 금융.",h1c:"하나의 월렛. 하나의 거래소.",
 sub:"USAI Exchange는 USAI Wallet의 금융 축입니다. 실시간 시세를 보고, 내 지갑에서 직접 코인을 바꾸고, 크라켄 연동 후에는 내 은행계좌로 현금화합니다. 회사는 회원의 자금을 보관하지 않습니다.",
 chip_kraken:"크라켄 연동 · 준비 중",fc_markets:"마켓",fc_custody:"자금 보관",
@@ -390,7 +392,7 @@ rd_eyebrow:"로드맵",rd_h2:"한 단계씩",
 r1_t:"시세",r1_p:"USAI Wallet 앱에서 운영 중(2026년 12월).",r2_t:"바꾸기",r2_p:"회원 본인 지갑에서 하는 비수탁 스왑.",r3_t:"현금화",r3_p:"파트너 승인 후 크라켄 Ramp로 은행 입금.",r4_t:"비전",r4_p:"글로벌 무역결제를 위한 와이오밍 SPDI — 장기 목표.",
 end_h2:"하나의 월렛. 하나의 거래소. 하나의 무역 세계.",end_p:"USAI Exchange는 초청받은 USAI Wallet 회원에게 열려 있습니다.",
 disc:"USAI Exchange는 은행이 아니며 고객 자금을 보관하지 않습니다. 시세는 참고용입니다. USAI·KAIC는 USAI Wallet 안에서 쓰는 수수료 상품권이며 거래소에 상장되지 않습니다. 현금화는 허용되는 지역에서 라이선스 파트너를 통해서만 제공됩니다."},
-es:{nav_markets:"Mercados",nav_pillars:"Exchange",nav_trust:"Confianza",nav_road:"Hoja de ruta",nav_home:"Inicio",open:"Abrir USAI Exchange",contact:"Contáctanos",
+es:{nc_tag:"Billetera no custodial · Intercambio",nav_markets:"Mercados",nav_pillars:"Exchange",nav_trust:"Confianza",nav_road:"Hoja de ruta",nav_home:"Inicio",open:"Abrir USAI Exchange",contact:"Contáctanos",
 h1a:"Comercio global.",h1b:"Finanzas con IA.",h1c:"Una billetera. Un exchange.",
 sub:"USAI Exchange es el lado financiero de USAI Wallet. Consulta precios en vivo, intercambia monedas en tu propia billetera y, tras la integración con Kraken, retira a tu banco. Nunca custodiamos tus fondos.",
 chip_kraken:"Integración con Kraken · próximamente",fc_markets:"Mercados",fc_custody:"Custodia",
@@ -411,7 +413,7 @@ rd_eyebrow:"Hoja de ruta",rd_h2:"Paso a paso",
 r1_t:"Mercados",r1_p:"Activo en la app USAI Wallet (diciembre de 2026).",r2_t:"Intercambio",r2_p:"Intercambios sin custodia desde la billetera del miembro.",r3_t:"Retiro",r3_p:"Depósitos bancarios vía Kraken Ramp, tras la aprobación del socio.",r4_t:"Visión",r4_p:"Un SPDI de Wyoming para pagos del comercio global — meta a largo plazo.",
 end_h2:"Una billetera. Un exchange. Un mundo de comercio.",end_p:"USAI Exchange está abierto a miembros invitados de USAI Wallet.",
 disc:"USAI Exchange no es un banco y no custodia fondos de clientes. Los precios son solo informativos. USAI y KAIC son vales de comisión usados dentro de USAI Wallet y no se listan en el exchange. El retiro se ofrecerá solo mediante socios con licencia donde esté permitido."},
-hi:{nav_markets:"बाज़ार",nav_pillars:"एक्सचेंज",nav_trust:"भरोसा",nav_road:"रोडमैप",nav_home:"होम",open:"USAI Exchange खोलें",contact:"संपर्क करें",
+hi:{nc_tag:"नॉन-कस्टोडियल वॉलेट · स्वैप",nav_markets:"बाज़ार",nav_pillars:"एक्सचेंज",nav_trust:"भरोसा",nav_road:"रोडमैप",nav_home:"होम",open:"USAI Exchange खोलें",contact:"संपर्क करें",
 h1a:"वैश्विक व्यापार।",h1b:"AI वित्त।",h1c:"एक वॉलेट। एक एक्सचेंज।",
 sub:"USAI Exchange, USAI Wallet का वित्तीय हिस्सा है। लाइव बाज़ार देखें, अपने वॉलेट में कॉइन स्वैप करें, और Kraken एकीकरण के बाद अपने बैंक में कैश आउट करें। हम आपका पैसा कभी नहीं रखते।",
 chip_kraken:"Kraken एकीकरण · जल्द",fc_markets:"बाज़ार",fc_custody:"कस्टडी",
@@ -432,7 +434,7 @@ rd_eyebrow:"रोडमैप",rd_h2:"कदम दर कदम",
 r1_t:"बाज़ार",r1_p:"USAI Wallet ऐप में चालू (दिसंबर 2026)।",r2_t:"स्वैप",r2_p:"सदस्य के अपने वॉलेट से नॉन-कस्टोडियल स्वैप।",r3_t:"कैश आउट",r3_p:"पार्टनर की मंज़ूरी के बाद Kraken Ramp से बैंक जमा।",r4_t:"विज़न",r4_p:"वैश्विक व्यापार भुगतान के लिए Wyoming SPDI — दीर्घकालिक लक्ष्य।",
 end_h2:"एक वॉलेट। एक एक्सचेंज। व्यापार की एक दुनिया।",end_p:"USAI Exchange आमंत्रित USAI Wallet सदस्यों के लिए खुला है।",
 disc:"USAI Exchange बैंक नहीं है और ग्राहक का पैसा नहीं रखता। मूल्य केवल जानकारी के लिए हैं। USAI और KAIC, USAI Wallet में उपयोग होने वाले शुल्क वाउचर हैं और एक्सचेंज पर सूचीबद्ध नहीं हैं। कैश आउट केवल अनुमत स्थानों पर लाइसेंस प्राप्त पार्टनर से मिलेगा।"},
-ar:{nav_markets:"الأسواق",nav_pillars:"المنصة",nav_trust:"الثقة",nav_road:"خارطة الطريق",nav_home:"الرئيسية",open:"افتح USAI Exchange",contact:"تواصل معنا",
+ar:{nc_tag:"محفظة غير احتجازية · مبادلة",nav_markets:"الأسواق",nav_pillars:"المنصة",nav_trust:"الثقة",nav_road:"خارطة الطريق",nav_home:"الرئيسية",open:"افتح USAI Exchange",contact:"تواصل معنا",
 h1a:"تجارة عالمية.",h1b:"تمويل بالذكاء الاصطناعي.",h1c:"محفظة واحدة. منصة واحدة.",
 sub:"USAI Exchange هي الجانب المالي من USAI Wallet. تابع الأسعار المباشرة، وبادِل العملات من محفظتك الخاصة، وبعد التكامل مع Kraken اسحب إلى حسابك البنكي. نحن لا نحتفظ بأموالك أبداً.",
 chip_kraken:"التكامل مع Kraken · قريباً",fc_markets:"الأسواق",fc_custody:"الحفظ",
@@ -453,7 +455,7 @@ rd_eyebrow:"خارطة الطريق",rd_h2:"خطوة بخطوة",
 r1_t:"الأسواق",r1_p:"متاحة في تطبيق USAI Wallet (ديسمبر 2026).",r2_t:"المبادلة",r2_p:"مبادلات غير احتجازية من محفظة العضو.",r3_t:"السحب النقدي",r3_p:"إيداعات بنكية عبر Kraken Ramp بعد موافقة الشريك.",r4_t:"الرؤية",r4_p:"مؤسسة SPDI في وايومنغ لمدفوعات التجارة العالمية — هدف طويل الأمد.",
 end_h2:"محفظة واحدة. منصة واحدة. عالم واحد للتجارة.",end_p:"USAI Exchange متاحة لأعضاء USAI Wallet المدعوين.",
 disc:"USAI Exchange ليست بنكاً ولا تحتفظ بأموال العملاء. الأسعار للعلم فقط. USAI وKAIC قسائم رسوم تُستخدم داخل USAI Wallet ولا تُدرج في المنصة. سيُتاح السحب النقدي فقط عبر شركاء مرخّصين حيثما يُسمح بذلك."},
-ja:{nav_markets:"相場",nav_pillars:"取引所",nav_trust:"信頼",nav_road:"ロードマップ",nav_home:"ホーム",open:"USAI Exchangeを開く",contact:"お問い合わせ",
+ja:{nc_tag:"ノンカストディアル・ウォレット · スワップ",nav_markets:"相場",nav_pillars:"取引所",nav_trust:"信頼",nav_road:"ロードマップ",nav_home:"ホーム",open:"USAI Exchangeを開く",contact:"お問い合わせ",
 h1a:"グローバル貿易。",h1b:"AI金融。",h1c:"ひとつのウォレット。ひとつの取引所。",
 sub:"USAI ExchangeはUSAI Walletの金融の柱です。リアルタイム相場を確認し、自分のウォレットで直接スワップし、Kraken連携後は銀行口座へ換金できます。当社は資金を預かりません。",
 chip_kraken:"Kraken連携 · 準備中",fc_markets:"マーケット",fc_custody:"資金管理",
@@ -474,7 +476,7 @@ rd_eyebrow:"ロードマップ",rd_h2:"一歩ずつ",
 r1_t:"相場",r1_p:"USAI Walletアプリで稼働中(2026年12月)。",r2_t:"スワップ",r2_p:"会員自身のウォレットでのノンカストディアル・スワップ。",r3_t:"換金",r3_p:"パートナー承認後、Kraken Ramp経由で銀行入金。",r4_t:"ビジョン",r4_p:"グローバル貿易決済のためのワイオミングSPDI — 長期目標。",
 end_h2:"ひとつのウォレット。ひとつの取引所。ひとつの貿易の世界。",end_p:"USAI Exchangeは招待されたUSAI Wallet会員にご利用いただけます。",
 disc:"USAI Exchangeは銀行ではなく、顧客資金を預かりません。相場は参考情報です。USAI・KAICはUSAI Wallet内で使う手数料バウチャーで、取引所には上場しません。換金は認められた地域でライセンスパートナーを通じてのみ提供します。"},
-zh:{nav_markets:"行情",nav_pillars:"交易所",nav_trust:"信任",nav_road:"路线图",nav_home:"首页",open:"打开 USAI Exchange",contact:"联系我们",
+zh:{nc_tag:"非托管钱包 · 兑换",nav_markets:"行情",nav_pillars:"交易所",nav_trust:"信任",nav_road:"路线图",nav_home:"首页",open:"打开 USAI Exchange",contact:"联系我们",
 h1a:"全球贸易。",h1b:"AI 金融。",h1c:"一个钱包。一个交易所。",
 sub:"USAI Exchange 是 USAI Wallet 的金融板块。查看实时行情，在自己的钱包中直接兑换，并在 Kraken 集成后提现到银行账户。我们从不托管您的资金。",
 chip_kraken:"Kraken 集成 · 即将推出",fc_markets:"市场",fc_custody:"托管",
