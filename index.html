@@ -187,12 +187,14 @@ h1.mega .x{display:block;background:linear-gradient(90deg,#19d4ff 0%,#1A5FFF 55%
 @media (max-width:960px){
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
   .scene{height:440px}
-  .sys{transform:scale(.82)}
+  .sys{scale:.82}
   .links{display:none}
   .grid3,.grid2{grid-template-columns:1fr}
   .road{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (max-width:520px){.road{grid-template-columns:1fr}.card-f{display:none}.scene{height:360px}.sys{transform:scale(.68)}.navr .btn{display:none}.hero{padding-top:40px}}
+@media (max-width:520px){.road{grid-template-columns:1fr}.card-f{display:none}.scene{height:360px}.sys{scale:.66}.navr .btn{display:none}.hero{padding-top:40px}}
+/* 2026-12-19: .sys 는 float 애니메이션이 transform 을 덮어써서 transform:scale 이 안 먹었다 — scale 속성으로 줄여 위성 고리가 화면 밖으로 잘리지 않게 */
+@media (max-width:380px){.sys{scale:.6}.scene{height:330px}}
 [dir=rtl] h1 .l3{font-style:normal}
 </style>
 </head>
