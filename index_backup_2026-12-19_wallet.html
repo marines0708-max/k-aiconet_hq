@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-AI CONET — USAI Wallet · 48-hour automatic trade payment</title>
+<meta name="description" content="K-AI CONET LLC (Wyoming, USA). USAI Wallet — trade payment automatically released to the seller 48 hours after shipment is verified. Bank transfer (T/T) as standard, optional blockchain settlement. USPTO patent-pending.">
+<meta property="og:title" content="K-AI CONET — USAI Wallet">
+<meta property="og:description" content="Get paid in 48 hours. Automatically. Global B2B trade platform by K-AI CONET LLC, Wyoming, USA.">
+<meta property="og:image" content="https://k-aiconet.com/usai-coin-384.webp">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.k-aiconet.com/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://www.k-aiconet.com/#website",
+   "name": "K-AI CONET",
+   "alternateName": [
+    "케이에이아이코넷",
+    "k-aiconet.com"
+   ],
+   "url": "https://www.k-aiconet.com/",
+   "publisher": {
+    "@id": "https://www.k-aiconet.com/#organization"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://www.k-aiconet.com/#organization",
+   "name": "K-AI CONET WYOMING LLC",
+   "alternateName": "K-AI CONET",
+   "url": "https://www.k-aiconet.com/",
+   "logo": "https://www.k-aiconet.com/app-icon-512.png",
+   "email": "ceo@k-aiconet.com",
+   "telephone": "+1-646-530-6234",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1621 Central Ave",
+    "addressLocality": "Cheyenne",
+    "addressRegion": "WY",
+    "postalCode": "82001",
+    "addressCountry": "US"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://www.k-aiconet.com/korea#organization",
+   "name": "주식회사 케이에이아이코넷",
+   "legalName": "주식회사 케이에이아이코넷",
+   "alternateName": [
+    "케이에이아이코넷",
+    "(주)케이에이아이코넷",
+    "K-AI CONET Co., Ltd."
+   ],
+   "url": "https://www.k-aiconet.com/korea",
+   "logo": "https://www.k-aiconet.com/app-icon-512.png",
+   "email": "trade@k-aiconet.com",
+   "telephone": "+82-10-5166-4353",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "111-1 Jeseok-ro, Saha-gu",
+    "addressLocality": "Busan",
+    "addressCountry": "KR"
+   }
+  }
+ ]
+}
+</script>
+<style>
+@font-face{font-family:"Inter";src:url("Inter-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --cyan:#19d4ff; --gold:#f6c454; --gold2:#ffd98a; --ink:#f3f7ff; --muted:#aab8d8; --line:rgba(25,212,255,.22);
+  --card:rgba(14,40,110,.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:#040d2b}
+body{
+  font-family:Inter,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Arabic","Noto Sans Devanagari","Noto Sans JP","Noto Sans SC",sans-serif;
+  color:var(--ink); line-height:1.5; -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1200px 700px at 85% 0%, rgba(25,120,255,.35), transparent 60%),
+    radial-gradient(900px 600px at 10% 30%, rgba(0,212,255,.16), transparent 60%),
+    radial-gradient(1000px 600px at 90% 70%, rgba(25,120,255,.18), transparent 60%),
+    linear-gradient(170deg,#050f33 0%,#071d5a 30%,#040d2b 70%,#061540 100%);
+  position:relative;min-height:100vh;
+}
+body::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at 1px 1px, rgba(150,215,255,.12) 1px, transparent 1.6px) 0 0/28px 28px;
+  -webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.35) 40%,rgba(0,0,0,.35));mask-image:linear-gradient(#000,rgba(0,0,0,.35) 40%,rgba(0,0,0,.35))}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{position:relative;z-index:1;width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+[dir=rtl] .ltr{direction:ltr}
+html[lang="hi"] *,html[lang="ar"] *{letter-spacing:0!important}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(5,15,51,.72);border-bottom:1px solid rgba(25,212,255,.12)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em;font-size:15px}
+.brand img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 18px rgba(246,196,84,.35)}
+.brand span{color:#fff}.brand span b{color:var(--cyan);font-weight:900}
+.links{display:none;gap:22px;margin-inline-start:auto;font-size:13.5px;font-weight:600;color:var(--muted)}
+.links a:hover{color:#fff}
+.navr{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.links+.navr{margin-inline-start:0}
+@media(min-width:900px){.links{display:flex}}
+.btn{height:42px;padding:0 16px;border-radius:13px;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:1px solid transparent;white-space:nowrap;transition:filter .15s,transform .1s}
+.btn:active{transform:scale(.985)}
+.primary{color:#eaf0ff;background:linear-gradient(180deg,rgba(0,212,255,.5),rgba(0,140,220,.12));border-color:rgba(0,212,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -5px 10px rgba(0,0,0,.28),0 8px 24px rgba(0,160,255,.22)}
+.primary:hover{filter:brightness(1.06)}
+.ghost{color:var(--cyan);background:rgba(0,212,255,.04);border-color:rgba(0,212,255,.22)}
+.ghost:hover{background:rgba(0,212,255,.09);border-color:rgba(0,212,255,.36)}
+.lang{position:relative}
+.lang>button{height:36px;padding:0 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;color:#E9EEF6;background:linear-gradient(180deg,rgba(0,212,255,.5),rgba(0,140,220,.12));border:1px solid rgba(0,212,255,.75);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.lang ul{position:absolute;inset-inline-end:0;top:calc(100% + 6px);min-width:170px;list-style:none;background:#0a1d4d;border:1px solid rgba(25,212,255,.35);border-radius:14px;padding:4px;box-shadow:0 18px 40px -16px rgba(0,0,0,.8);display:none;direction:ltr}
+.lang.open ul{display:block}
+.lang li button{width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:600;border-radius:9px;cursor:pointer;text-align:left}
+.lang li button:hover{background:rgba(255,255,255,.08);color:#fff}
+.lang li button.on{color:#fff;background:linear-gradient(180deg,rgba(0,212,255,.35),rgba(0,140,220,.1))}
+.lang li button i{width:26px;font-style:normal;font-size:10px;font-weight:800;color:var(--cyan);letter-spacing:.06em}
+
+/* hero */
+.hero{padding:48px 0 30px}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+@media(min-width:1024px){.hero{padding:70px 0 40px}.hero .wrap{grid-template-columns:1fr 1.1fr;gap:60px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+h1{margin-top:14px;font-size:64px;line-height:1;font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,#f6c454,#ffd98a);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(min-width:1024px){h1{font-size:96px}}
+.sub{margin-top:14px;font-size:24px;font-weight:800;line-height:1.25;color:#fff}
+@media(min-width:1024px){.sub{font-size:30px}}
+.sub2{margin-top:6px;font-size:18px;font-weight:600;color:var(--cyan)}
+@media(min-width:1024px){.sub2{font-size:21px}}
+.small{margin-top:16px;font-size:14.5px;color:var(--muted);max-width:520px}
+.small b{color:var(--gold);font-weight:700}
+.small b.pat{display:block;margin-top:6px;text-wrap:balance}
+.cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn{height:48px;padding:0 20px;font-size:14.5px}
+.status{margin-top:18px;display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(25,212,255,.35);border-radius:999px;padding:7px 14px;background:rgba(25,212,255,.06)}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.coinwrap{display:flex;justify-content:center}
+.coin{position:relative;width:min(100%,420px)}
+.coin img{width:100%;height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(246,196,84,.28))}
+.coin::before{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,rgba(246,196,84,.22),transparent 60%);filter:blur(12px);z-index:-1}
+@media(max-width:1023px){.coin{width:min(68%,300px)}.coinwrap{order:-1}}
+
+/* map */
+.map{padding:10px 0 40px;overflow:hidden}
+.map img{width:100%;height:auto}
+@media(max-width:759px){.map img{width:150%;max-width:none;margin-inline-start:-25%}}
+
+/* sections */
+section.s{padding:64px 0}
+.h2{font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.h3{margin-top:10px;font-size:32px;font-weight:900;line-height:1.15;letter-spacing:-.01em}
+@media(min-width:1024px){.h3{font-size:40px}}
+.lead{margin-top:14px;font-size:17px;color:var(--muted);max-width:720px}
+.grid{display:grid;gap:14px;margin-top:28px}
+@media(min-width:760px){.grid.c3{grid-template-columns:repeat(3,1fr)}.grid.c2{grid-template-columns:repeat(2,1fr)}}
+.card{position:relative;border-radius:22px;padding:2px;background:linear-gradient(160deg,rgba(25,212,255,.45),rgba(246,196,84,.3) 50%,rgba(25,212,255,.1))}
+.card>div{border-radius:20px;padding:24px;height:100%;background:radial-gradient(120% 50% at 50% 0%,rgba(120,200,255,.14),transparent 55%),linear-gradient(170deg,rgba(14,40,110,.9),rgba(6,18,58,.96))}
+.num{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--cyan)}
+.card h4{margin-top:10px;font-size:19px;font-weight:800;color:#fff}
+.card p{margin-top:8px;font-size:14.5px;color:var(--muted)}
+.card .big{font-size:34px;font-weight:900;color:var(--gold);line-height:1;margin-top:8px}
+.proof{display:flex;gap:14px;align-items:flex-start}
+.proof i{flex:0 0 36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900}
+.ok{background:rgba(31,196,140,.18);color:#4ff0b8;border:1px solid rgba(31,196,140,.5)}
+.usd{background:rgba(246,196,84,.14);color:var(--gold);border:1px solid rgba(246,196,84,.5)}
+.proof strong{display:block;font-size:16px;color:#fff}.proof span{font-size:13.5px;color:var(--muted)}
+.ent{display:flex;flex-direction:column;gap:6px}
+.ent .tag{font-size:11px;font-weight:800;letter-spacing:.18em;color:var(--cyan);text-transform:uppercase}
+.ent h4{margin-top:0}
+.ent address{font-style:normal;font-size:13.5px;color:var(--muted);line-height:1.55}
+.ent .role{font-size:13.5px;color:#fff;font-weight:600}
+.founder{display:grid;gap:22px;align-items:center}
+@media(min-width:900px){.founder{grid-template-columns:260px 1fr}}
+.founder .ph{border-radius:22px;aspect-ratio:1/1;background:linear-gradient(160deg,rgba(25,212,255,.25),rgba(246,196,84,.18));display:grid;place-items:center;font-size:72px;font-weight:900;color:rgba(255,255,255,.75)}
+.founder p{margin-top:10px;font-size:16px;color:var(--muted)}
+.founder .name{font-size:26px;font-weight:900;color:#fff}.founder .title{font-size:13px;font-weight:800;letter-spacing:.18em;color:var(--gold);text-transform:uppercase}
+.contact .grid a{color:var(--cyan);font-weight:700}
+footer{position:relative;z-index:1;border-top:1px solid rgba(25,212,255,.12);padding:28px 0 40px;font-size:13px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+footer b{background:linear-gradient(90deg,#f6c454,#ffd98a);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+footer .usa{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:999px;border:1px solid rgba(25,212,255,.45);color:var(--cyan);font-weight:800;font-size:11px;letter-spacing:.14em}
+.go-site{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:800;color:#fff;border:1px solid rgba(25,212,255,.55);background:linear-gradient(180deg,rgba(0,212,255,.22),rgba(0,140,220,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.go-site:hover{border-color:var(--gold);color:var(--gold)}
+.here-badge{align-self:flex-start;display:inline-block;margin-top:12px;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#071a52;background:linear-gradient(90deg,#f6c454,#ffd98a);border-radius:999px;padding:4px 11px}
+</style>
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#071a52">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="K-AI CONET">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="usai-coin-192.webp" alt=""><span>K-AI <b>CONET</b></span></a>
+  <div class="links">
+    <a href="#what" data-i="nav_what"></a>
+    <a href="#how" data-i="nav_how"></a>
+    <a href="#wallet" data-i="nav_wallet"></a>
+    <a href="#company" data-i="nav_company"></a>
+    <a href="#contact" data-i="nav_contact"></a>
+  </div>
+  <div class="navr">
+    <div class="lang" id="lang">
+      <button type="button" aria-haspopup="listbox" aria-expanded="false">🌐 <span id="langCode">EN</span></button>
+      <ul role="listbox" id="langList"></ul>
+    </div>
+    <a class="btn primary" href="https://usai-wallet.vercel.app" data-i="login"></a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="eyebrow"><i></i><span data-i="eyebrow"></span></div>
+    <h1 data-i="h1"></h1>
+    <div class="sub" data-i="sub"></div>
+    <div class="sub2" data-i="sub2"></div>
+    <p class="small"><span data-i="small"></span><b class="pat" data-i="smallAccent"></b></p>
+    <div class="cta">
+      <a class="btn primary" href="https://usai-wallet.vercel.app" data-i="login"></a>
+      <a class="btn ghost" href="mailto:ceo@k-aiconet.com?subject=USAI%20Wallet%20access%20request" data-i="request"></a>
+    </div>
+    <div><span class="status"><i></i><span data-i="status"></span></span></div>
+  </div>
+  <div class="coinwrap"><div class="coin"><img src="usai-coin-384.webp" alt="USAI coin" width="384" height="384" fetchpriority="high"></div></div>
+</div></header>
+
+<div class="map"><div class="wrap"><img src="world-map-1056.webp" srcset="world-map-1056.webp 1056w, world-map.webp 2035w" sizes="(min-width:1180px) 1140px, 100vw" alt="" loading="lazy"></div></div>
+
+<section class="s" id="what"><div class="wrap">
+  <div class="h2" data-i="what_k"></div>
+  <h2 class="h3" data-i="what_h"></h2>
+  <p class="lead" data-i="what_p"></p>
+  <div class="grid c3">
+    <div class="card"><div><div class="num">01</div><h4 data-i="w1_h"></h4><p data-i="w1_p"></p></div></div>
+    <div class="card"><div><div class="num">02</div><h4 data-i="w2_h"></h4><p data-i="w2_p"></p></div></div>
+    <div class="card"><div><div class="num">03</div><h4 data-i="w3_h"></h4><p data-i="w3_p"></p></div></div>
+  </div>
+</div></section>
+
+<section class="s" id="how"><div class="wrap">
+  <div class="h2" data-i="how_k"></div>
+  <h2 class="h3" data-i="how_h"></h2>
+  <p class="lead" data-i="how_p"></p>
+  <div class="grid c2">
+    <div class="card"><div class="proof"><i class="ok">✓</i><div><strong data-i="p1"></strong><span data-i="p1s"></span></div></div></div>
+    <div class="card"><div class="proof"><i class="usd">$</i><div><strong data-i="p2"></strong><span data-i="p2s"></span></div></div></div>
+  </div>
+  <div class="grid c3">
+    <div class="card"><div><div class="num" data-i="step"></div><div class="big">1</div><h4 data-i="s1_h"></h4><p data-i="s1_p"></p></div></div>
+    <div class="card"><div><div class="num" data-i="step"></div><div class="big">2</div><h4 data-i="s2_h"></h4><p data-i="s2_p"></p></div></div>
+    <div class="card"><div><div class="num" data-i="step"></div><div class="big">3</div><h4 data-i="s3_h"></h4><p data-i="s3_p"></p></div></div>
+  </div>
+</div></section>
+
+<section class="s" id="wallet"><div class="wrap">
+  <div class="h2">USAI Wallet</div>
+  <h2 class="h3" data-i="wal_h"></h2>
+  <p class="lead" data-i="wal_p"></p>
+  <div class="grid c3">
+    <div class="card"><div><h4 data-i="f1_h"></h4><p data-i="f1_p"></p></div></div>
+    <div class="card"><div><h4 data-i="f2_h"></h4><p data-i="f2_p"></p></div></div>
+    <div class="card"><div><h4 data-i="f3_h"></h4><p data-i="f3_p"></p></div></div>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="https://usai-wallet.vercel.app" data-i="login"></a>
+    <a class="btn ghost" href="mailto:ceo@k-aiconet.com?subject=USAI%20Wallet%20access%20request" data-i="request"></a>
+  </div>
+  <p class="small" style="margin-top:12px" data-i="wal_note"></p>
+</div></section>
+
+<section class="s" id="company"><div class="wrap">
+  <div class="h2" data-i="co_k"></div>
+  <h2 class="h3" data-i="co_h"></h2>
+  <p class="lead" data-i="co_p"></p>
+  <div class="grid c3">
+    <div class="card"><div class="ent"><div class="tag" data-i="hq"></div><h4>K-AI CONET WYOMING LLC</h4><div class="role" data-i="hq_role"></div><address class="ltr">1621 Central Ave<br>Cheyenne, WY 82001, USA</address><div class="role ltr" style="color:var(--gold)">FinCEN MSB · 31000330790661</div><span class="here-badge" data-i="here"></span></div></div>
+    <div class="card"><div class="ent"><div class="tag" data-i="ny"></div><h4>K-AI CONET INC</h4><div class="role" data-i="ny_role"></div><address class="ltr">418 Broadway, STE N<br>Albany, NY 12207, USA</address><a class="go-site" href="newyork.html"><span data-i="visit"></span> →</a></div></div>
+    <div class="card"><div class="ent"><div class="tag" data-i="bs"></div><h4>K-AI CONET Co., Ltd.</h4><div class="role" lang="ko">주식회사 케이에이아이코넷</div><div class="role" data-i="bs_role"></div><address class="ltr">111-1 Jeseok-ro, Saha-gu<br>Busan, Republic of Korea</address><a class="go-site" href="korea.html"><span data-i="visit"></span> →</a></div></div>
+  </div>
+  <div class="grid c2">
+    <div class="card"><div><h4 data-i="ip_h"></h4><p data-i="ip_p"></p></div></div>
+    <div class="card"><div><h4 data-i="cp_h"></h4><p data-i="cp_p"></p></div></div>
+  </div>
+</div></section>
+
+<section class="s" id="founder"><div class="wrap">
+  <div class="h2" data-i="fo_k"></div>
+  <div class="founder" style="margin-top:18px">
+    <div class="ph">IK</div>
+    <div>
+      <div class="title" data-i="fo_t"></div>
+      <div class="name">IL KANG</div>
+      <p data-i="fo_p1"></p>
+      <p data-i="fo_p2"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="s contact" id="contact"><div class="wrap">
+  <div class="h2" data-i="ct_k"></div>
+  <h2 class="h3" data-i="ct_h"></h2>
+  <div class="grid c3">
+    <div class="card"><div><h4 data-i="ct_gen"></h4><p><a href="mailto:ceo@k-aiconet.com">ceo@k-aiconet.com</a></p><p class="ltr"><a href="tel:+16465306234">+1 (646) 530-6234</a></p></div></div>
+    <div class="card"><div><h4 data-i="ct_trade"></h4><p><a href="mailto:trade@k-aiconet.com">trade@k-aiconet.com</a></p></div></div>
+    <div class="card"><div><h4 data-i="ct_app"></h4><p><a href="https://usai-wallet.vercel.app">usai-wallet.vercel.app</a></p></div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b>K-AI CONET WYOMING LLC</b><span class="usa">USA</span> <span class="ltr" style="white-space:nowrap;display:block;margin-top:4px"><a href="tel:+16465306234">+1 (646) 530-6234</a></span></div>
+  <div>© 2026 K-AI CONET WYOMING LLC · <span data-i="rights"></span> · <a href="/privacy" data-i="pp"></a> · <a href="/terms" data-i="tos"></a></div>
+</div></footer>
+
+<script>
+const LANGS={en:"English",ko:"한국어",es:"Español",hi:"हिन्दी",ar:"العربية",ja:"日本語",zh:"中文"};
+const T={
+en:{nav_what:"What we do",nav_how:"How it works",nav_wallet:"USAI Wallet",nav_company:"Company",nav_contact:"Contact",login:"Member log in",request:"Request access",
+eyebrow:"Global B2B Trade Platform",h1:"48 HOURS",sub:"Trade payment automatically released",sub2:"after shipment · with optional blockchain settlement",small:"Bank transfer (T/T) as standard · Paid only when the goods ship",smallAccent:"USPTO patent-pending world-first",status:"Members only · By invitation",
+what_k:"What we do",what_h:"We make international trade pay on time.",what_p:"K-AI CONET builds USAI Wallet, a B2B platform where exporters and importers meet, verify their shipping documents and get paid automatically — without weeks of waiting and “did the money arrive?” calls.",
+w1_h:"AI buyer–seller matching",w1_p:"Verified companies, matched by product, market and compliance profile.",w2_h:"Documents & shipment verified",w2_p:"Commercial invoice, packing list and bill of lading checked against the carrier record in one place.",w3_h:"Automatic settlement",w3_p:"Payment is locked when the deal is agreed and released to the seller 48 hours after the shipment is confirmed.",
+how_k:"How it works",how_h:"Paid only when the goods ship.",how_p:"The buyer’s payment is held under the contract, not by us. Once the shipment is confirmed, a 48-hour window gives both sides time to object — then the seller is paid automatically.",
+p1:"Shipment departed port",p1s:"B/L matched with carrier record",p2:"Auto-paid to seller in 48h",p2s:"No manual approval needed",step:"Step",
+s1_h:"Agree the deal",s1_p:"Match, chat and confirm the terms. The buyer’s payment is locked.",s2_h:"Ship & upload documents",s2_p:"C/I · P/L · B/L are uploaded and matched with the carrier.",s3_h:"Get paid in 48 hours",s3_p:"After the grace period the payment is released — by bank transfer (T/T) or on-chain.",
+wal_h:"One app for the whole trade.",wal_p:"From first contact to final payment — matching, chat with automatic translation, documents, shipment tracking and settlement — in the language of each party.",
+f1_h:"7 languages",f1_p:"English, 한국어, Español, हिन्दी, العربية, 日本語, 中文. Each side works in their own language; messages are translated automatically.",f2_h:"Bank transfer first",f2_p:"T/T is the standard. Blockchain settlement (USDC on Polygon) is optional for partners who want it.",f3_h:"We never hold your money",f3_p:"Funds sit under the contract until the shipment is confirmed. The company is not a custodian.",
+wal_note:"USAI Wallet is in private operation with invited partners in the US, Korea, India and the Middle East.",
+co_k:"Company",co_h:"A U.S. company with a Korean engineering base.",co_p:"K-AI CONET LLC is organized in Wyoming and registered with FinCEN as a Money Services Business. A New York corporation handles marketing and events; the Busan company builds the product.",
+hq:"Headquarters",hq_role:"Core operations · IP · USAI Wallet",ny:"New York office",ny_role:"Marketing · Events · Partnerships",bs:"Busan R&D",bs_role:"Product development",visit:"Visit site",here:"You are here",
+ip_h:"Intellectual property",ip_p:"U.S. utility patent application 19/729,125 — automatic trade settlement upon shipment verification. Patent-pending; Korean applications filed with KIPO.",cp_h:"Compliance",cp_p:"FinCEN-registered MSB (31000330790661). Members are verified companies only; the platform does not take custody of client funds.",
+fo_k:"Founder",fo_t:"Founder & CEO",fo_p1:"Thirty years of building companies in construction, content and trade. Board Director of Seoul Web Fest (2015–2024); founder of the New York and Seoul AI Web Festivals.",fo_p2:"USAI Wallet began with a trade that failed at the payment step. The goal is simple: a seller who has shipped should be paid — on time, every time.",
+ct_k:"Contact",ct_h:"Talk to us.",ct_gen:"General",ct_trade:"Trade & partnerships",ct_app:"USAI Wallet",rights:"All rights reserved",pp:"Privacy",tos:"Terms"},
+
+ko:{nav_what:"하는 일",nav_how:"작동 방식",nav_wallet:"USAI Wallet",nav_company:"회사",nav_contact:"문의",login:"회원 로그인",request:"이용 문의",
+eyebrow:"글로벌 B2B 무역 플랫폼",h1:"48 HOURS",sub:"무역 대금, 선적 후 48시간 안에 자동 지급",sub2:"은행 송금이 기본 · 블록체인 정산은 선택",small:"T/T 은행 송금 표준 · 물건이 실려야만 지급",smallAccent:"USPTO 특허 출원 중 · 세계 최초(patent-pending)",status:"회원제 · 초청 전용",
+what_k:"하는 일",what_h:"무역 대금이 제때 들어오게 만듭니다.",what_p:"K-AI CONET은 USAI Wallet을 만듭니다. 수출자와 수입자가 만나고, 선적 서류를 확인하고, 자동으로 대금을 받는 B2B 플랫폼입니다 — 몇 주씩 기다리는 대금과 “돈 들어왔어요?” 전화 없이.",
+w1_h:"AI 바이어–셀러 매칭",w1_p:"검증된 회사끼리, 품목·시장·규제 프로필로 연결합니다.",w2_h:"서류·선적 확인",w2_p:"상업송장·포장명세서·선하증권을 선사 기록과 한 곳에서 대조합니다.",w3_h:"자동 정산",w3_p:"계약 시 대금을 잠그고, 선적이 확인된 뒤 48시간이 지나면 셀러에게 지급합니다.",
+how_k:"작동 방식",how_h:"물건이 실려야만 지급됩니다.",how_p:"바이어의 대금은 우리가 아니라 계약이 보관합니다. 선적이 확인되면 48시간 동안 양쪽이 이의를 낼 수 있고, 그 뒤 셀러에게 자동 지급됩니다.",
+p1:"선적 출항 확인",p1s:"B/L을 선사 기록과 대조",p2:"48시간 뒤 셀러에게 자동 지급",p2s:"사람의 승인 불필요",step:"단계",
+s1_h:"거래 합의",s1_p:"매칭·채팅으로 조건을 확정하면 바이어 대금이 잠깁니다.",s2_h:"선적 · 서류 등록",s2_p:"C/I · P/L · B/L을 올리면 선사 기록과 대조됩니다.",s3_h:"48시간 뒤 지급",s3_p:"유예가 끝나면 은행 송금(T/T) 또는 온체인으로 지급됩니다.",
+wal_h:"거래 전체를 앱 하나로.",wal_p:"첫 연락부터 최종 지급까지 — 매칭, 자동 번역 채팅, 서류, 선적 추적, 정산 — 각자 자기 언어로.",
+f1_h:"7개 언어",f1_p:"English, 한국어, Español, हिन्दी, العربية, 日本語, 中文. 각자 자기 언어로 쓰고, 메시지는 자동 번역됩니다.",f2_h:"은행 송금이 기본",f2_p:"T/T가 표준입니다. 블록체인 정산(Polygon USDC)은 원하는 파트너만 선택합니다.",f3_h:"고객의 돈을 맡지 않습니다",f3_p:"대금은 선적이 확인될 때까지 계약 아래 있습니다. 회사는 수탁자가 아닙니다.",
+wal_note:"USAI Wallet은 미국·한국·인도·중동의 초청 파트너와 비공개로 운영 중입니다.",
+co_k:"회사",co_h:"미국 회사, 한국의 개발 거점.",co_p:"K-AI CONET LLC는 와이오밍 법인이며 FinCEN에 MSB로 등록되어 있습니다. 뉴욕 법인은 마케팅·행사를, 부산 법인은 제품 개발을 맡습니다.",
+hq:"본사",hq_role:"핵심 운영 · 지식재산 · USAI Wallet",ny:"뉴욕 사무소",ny_role:"마케팅 · 행사 · 제휴",bs:"부산 R&D",bs_role:"제품 개발",visit:"사이트 보기",here:"현재 페이지",
+ip_h:"지식재산",ip_p:"미국 특허 출원 19/729,125 — 선적 확인 기반 무역 대금 자동 정산. 출원 중(patent-pending); 한국 특허청에도 출원.",cp_h:"규제 준수",cp_p:"FinCEN 등록 MSB(31000330790661). 회원은 검증된 회사만이며, 플랫폼은 고객 자금을 수탁하지 않습니다.",
+fo_k:"창업자",fo_t:"창업자 · 대표",fo_p1:"건설·콘텐츠·무역에서 30년간 회사를 만들어 왔습니다. 서울 웹페스트 이사(2015–2024), 뉴욕·서울 AI 웹페스티벌 창립자.",fo_p2:"USAI Wallet은 대금 단계에서 무산된 한 건의 무역에서 시작됐습니다. 목표는 단순합니다 — 물건을 실은 셀러는 제때, 반드시 돈을 받아야 합니다.",
+ct_k:"문의",ct_h:"연락 주세요.",ct_gen:"일반 문의",ct_trade:"무역 · 제휴",ct_app:"USAI Wallet",rights:"All rights reserved",pp:"개인정보",tos:"이용약관"},
+
+es:{nav_what:"Qué hacemos",nav_how:"Cómo funciona",nav_wallet:"USAI Wallet",nav_company:"Empresa",nav_contact:"Contacto",login:"Acceso de miembros",request:"Solicitar acceso",
+eyebrow:"Plataforma global B2B",h1:"48 HORAS",sub:"Pago comercial liberado automáticamente",sub2:"tras el embarque · con liquidación blockchain opcional",small:"Transferencia bancaria (T/T) como estándar · Se paga solo cuando la mercancía se embarca",smallAccent:"Patente en trámite en la USPTO · primera en el mundo",status:"Solo miembros · Por invitación",
+what_k:"Qué hacemos",what_h:"Hacemos que el comercio internacional pague a tiempo.",what_p:"K-AI CONET desarrolla USAI Wallet, una plataforma B2B donde exportadores e importadores se encuentran, verifican sus documentos de embarque y cobran automáticamente — sin semanas de espera ni llamadas de “¿llegó el dinero?”.",
+w1_h:"Emparejamiento comprador–vendedor con IA",w1_p:"Empresas verificadas, emparejadas por producto, mercado y perfil de cumplimiento.",w2_h:"Documentos y embarque verificados",w2_p:"Factura comercial, lista de empaque y conocimiento de embarque cotejados con el registro de la naviera en un solo lugar.",w3_h:"Liquidación automática",w3_p:"El pago se bloquea al acordar la operación y se libera al vendedor 48 horas después de confirmarse el embarque.",
+how_k:"Cómo funciona",how_h:"Se paga solo cuando la mercancía se embarca.",how_p:"El pago del comprador queda bajo el contrato, no en nuestras manos. Confirmado el embarque, una ventana de 48 horas permite objetar a ambas partes — luego el vendedor cobra automáticamente.",
+p1:"Embarque zarpó del puerto",p1s:"B/L cotejado con el registro de la naviera",p2:"Pago automático al vendedor en 48 h",p2s:"Sin aprobación manual",step:"Paso",
+s1_h:"Acordar la operación",s1_p:"Emparejar, conversar y confirmar los términos. El pago del comprador queda bloqueado.",s2_h:"Embarcar y subir documentos",s2_p:"C/I · P/L · B/L se cargan y se cotejan con la naviera.",s3_h:"Cobrar en 48 horas",s3_p:"Tras el período de gracia se libera el pago — por transferencia bancaria (T/T) o en cadena.",
+wal_h:"Una sola app para toda la operación.",wal_p:"Del primer contacto al pago final — emparejamiento, chat con traducción automática, documentos, seguimiento del embarque y liquidación — en el idioma de cada parte.",
+f1_h:"7 idiomas",f1_p:"English, 한국어, Español, हिन्दी, العربية, 日本語, 中文. Cada parte trabaja en su idioma; los mensajes se traducen automáticamente.",f2_h:"Primero la transferencia bancaria",f2_p:"T/T es el estándar. La liquidación blockchain (USDC en Polygon) es opcional para quien la prefiera.",f3_h:"Nunca custodiamos su dinero",f3_p:"Los fondos permanecen bajo el contrato hasta confirmarse el embarque. La empresa no es custodio.",
+wal_note:"USAI Wallet opera de forma privada con socios invitados en EE. UU., Corea, India y Oriente Medio.",
+co_k:"Empresa",co_h:"Una empresa estadounidense con base de ingeniería en Corea.",co_p:"K-AI CONET LLC está constituida en Wyoming y registrada ante FinCEN como Money Services Business. Una sociedad de Nueva York se ocupa de marketing y eventos; la empresa de Busan desarrolla el producto.",
+hq:"Sede",hq_role:"Operaciones · Propiedad intelectual · USAI Wallet",ny:"Oficina de Nueva York",ny_role:"Marketing · Eventos · Alianzas",bs:"I+D Busan",bs_role:"Desarrollo de producto",visit:"Visitar sitio",here:"Está aquí",
+ip_h:"Propiedad intelectual",ip_p:"Solicitud de patente de utilidad en EE. UU. 19/729,125 — liquidación comercial automática tras la verificación del embarque. En trámite; solicitudes coreanas presentadas ante la KIPO.",cp_h:"Cumplimiento",cp_p:"MSB registrada ante FinCEN (31000330790661). Solo empresas verificadas; la plataforma no custodia fondos de clientes.",
+fo_k:"Fundador",fo_t:"Fundador y CEO",fo_p1:"Treinta años creando empresas en construcción, contenidos y comercio. Director del consejo de Seoul Web Fest (2015–2024); fundador de los AI Web Festivals de Nueva York y Seúl.",fo_p2:"USAI Wallet nació de una operación que fracasó en el paso del pago. El objetivo es simple: quien ya embarcó debe cobrar — a tiempo, siempre.",
+ct_k:"Contacto",ct_h:"Hablemos.",ct_gen:"General",ct_trade:"Comercio y alianzas",ct_app:"USAI Wallet",rights:"Todos los derechos reservados",pp:"Privacidad",tos:"Términos"},
+
+hi:{nav_what:"हम क्या करते हैं",nav_how:"कैसे काम करता है",nav_wallet:"USAI Wallet",nav_company:"कंपनी",nav_contact:"संपर्क",login:"सदस्य लॉग इन",request:"एक्सेस का अनुरोध",
+eyebrow:"ग्लोबल B2B ट्रेड प्लेटफ़ॉर्म",h1:"48 घंटे",sub:"व्यापार भुगतान स्वतः जारी",sub2:"शिपमेंट के बाद · वैकल्पिक ब्लॉकचेन सेटलमेंट के साथ",small:"बैंक ट्रांसफ़र (T/T) मानक · भुगतान तभी जब माल शिप हो",smallAccent:"USPTO पेटेंट-पेंडिंग · विश्व में पहला",status:"केवल सदस्य · आमंत्रण द्वारा",
+what_k:"हम क्या करते हैं",what_h:"हम अंतरराष्ट्रीय व्यापार का भुगतान समय पर कराते हैं।",what_p:"K-AI CONET बनाता है USAI Wallet — एक B2B प्लेटफ़ॉर्म जहाँ निर्यातक और आयातक मिलते हैं, शिपिंग दस्तावेज़ सत्यापित करते हैं और स्वतः भुगतान पाते हैं — हफ़्तों के इंतज़ार और “पैसा आया क्या?” वाले फ़ोन के बिना।",
+w1_h:"AI खरीदार–विक्रेता मैचिंग",w1_p:"सत्यापित कंपनियाँ — उत्पाद, बाज़ार और अनुपालन प्रोफ़ाइल के आधार पर जोड़ी जाती हैं।",w2_h:"दस्तावेज़ और शिपमेंट सत्यापित",w2_p:"कमर्शियल इनवॉइस, पैकिंग लिस्ट और बिल ऑफ लेडिंग — एक ही जगह कैरियर रिकॉर्ड से मिलान।",w3_h:"स्वचालित सेटलमेंट",w3_p:"सौदा तय होते ही भुगतान लॉक होता है और शिपमेंट की पुष्टि के 48 घंटे बाद विक्रेता को जारी होता है।",
+how_k:"कैसे काम करता है",how_h:"भुगतान तभी, जब माल शिप हो।",how_p:"खरीदार का भुगतान हमारे पास नहीं, अनुबंध के अधीन रहता है। शिपमेंट की पुष्टि के बाद 48 घंटे में दोनों पक्ष आपत्ति कर सकते हैं — फिर विक्रेता को स्वतः भुगतान।",
+p1:"शिपमेंट बंदरगाह से रवाना",p1s:"B/L का कैरियर रिकॉर्ड से मिलान",p2:"48 घंटे में विक्रेता को स्वतः भुगतान",p2s:"किसी मैनुअल मंज़ूरी की ज़रूरत नहीं",step:"चरण",
+s1_h:"सौदा तय करें",s1_p:"मैच, चैट और शर्तें पक्की करें। खरीदार का भुगतान लॉक हो जाता है।",s2_h:"शिप करें और दस्तावेज़ अपलोड करें",s2_p:"C/I · P/L · B/L अपलोड होते हैं और कैरियर से मिलान होता है।",s3_h:"48 घंटे में भुगतान पाएँ",s3_p:"ग्रेस अवधि के बाद भुगतान जारी — बैंक ट्रांसफ़र (T/T) या ऑन-चेन।",
+wal_h:"पूरे व्यापार के लिए एक ऐप।",wal_p:"पहले संपर्क से अंतिम भुगतान तक — मैचिंग, स्वतः अनुवाद वाली चैट, दस्तावेज़, शिपमेंट ट्रैकिंग और सेटलमेंट — हर पक्ष की अपनी भाषा में।",
+f1_h:"7 भाषाएँ",f1_p:"English, 한국어, Español, हिन्दी, العربية, 日本語, 中文. हर पक्ष अपनी भाषा में काम करता है; संदेश स्वतः अनुवादित होते हैं।",f2_h:"पहले बैंक ट्रांसफ़र",f2_p:"T/T मानक है। ब्लॉकचेन सेटलमेंट (Polygon पर USDC) चाहने वाले साझेदारों के लिए वैकल्पिक।",f3_h:"हम आपका पैसा कभी नहीं रखते",f3_p:"शिपमेंट की पुष्टि तक राशि अनुबंध के अधीन रहती है। कंपनी कस्टोडियन नहीं है।",
+wal_note:"USAI Wallet अमेरिका, कोरिया, भारत और मध्य-पूर्व के आमंत्रित साझेदारों के साथ निजी रूप से संचालित है।",
+co_k:"कंपनी",co_h:"कोरियाई इंजीनियरिंग आधार वाली एक अमेरिकी कंपनी।",co_p:"K-AI CONET LLC वायोमिंग में गठित है और FinCEN में Money Services Business के रूप में पंजीकृत है। न्यूयॉर्क की कंपनी मार्केटिंग और आयोजन देखती है; बुसान की कंपनी उत्पाद बनाती है।",
+hq:"मुख्यालय",hq_role:"मुख्य संचालन · IP · USAI Wallet",ny:"न्यूयॉर्क कार्यालय",ny_role:"मार्केटिंग · आयोजन · साझेदारी",bs:"बुसान R&D",bs_role:"उत्पाद विकास",visit:"साइट देखें",here:"आप यहाँ हैं",
+ip_h:"बौद्धिक संपदा",ip_p:"अमेरिकी यूटिलिटी पेटेंट आवेदन 19/729,125 — शिपमेंट सत्यापन पर स्वचालित व्यापार सेटलमेंट। पेटेंट-पेंडिंग; KIPO में कोरियाई आवेदन दाख़िल।",cp_h:"अनुपालन",cp_p:"FinCEN-पंजीकृत MSB (31000330790661)। केवल सत्यापित कंपनियाँ सदस्य; प्लेटफ़ॉर्म ग्राहक निधि की कस्टडी नहीं लेता।",
+fo_k:"संस्थापक",fo_t:"संस्थापक और CEO",fo_p1:"निर्माण, कंटेंट और व्यापार में तीस वर्षों से कंपनियाँ बनाते आए हैं। Seoul Web Fest के बोर्ड डायरेक्टर (2015–2024); न्यूयॉर्क और सियोल AI Web Festival के संस्थापक।",fo_p2:"USAI Wallet की शुरुआत उस व्यापार से हुई जो भुगतान के चरण पर विफल हुआ। लक्ष्य सरल है: जिस विक्रेता ने माल भेज दिया, उसे भुगतान मिले — समय पर, हर बार।",
+ct_k:"संपर्क",ct_h:"हमसे बात करें।",ct_gen:"सामान्य",ct_trade:"व्यापार और साझेदारी",ct_app:"USAI Wallet",rights:"सर्वाधिकार सुरक्षित",pp:"गोपनीयता",tos:"शर्तें"},
+
+ar:{nav_what:"ما نقوم به",nav_how:"كيف يعمل",nav_wallet:"USAI Wallet",nav_company:"الشركة",nav_contact:"اتصل بنا",login:"دخول الأعضاء",request:"طلب الوصول",
+eyebrow:"منصة عالمية للتجارة بين الشركات",h1:"48 ساعة",sub:"الإفراج التلقائي عن دفعة التجارة",sub2:"بعد الشحن · مع تسوية اختيارية عبر البلوكتشين",small:"التحويل البنكي (T/T) هو الأساس · لا يُدفع إلا عند شحن البضاعة",smallAccent:"براءة اختراع قيد التسجيل لدى USPTO · الأولى عالميًا",status:"للأعضاء فقط · بالدعوة",
+what_k:"ما نقوم به",what_h:"نجعل التجارة الدولية تدفع في موعدها.",what_p:"تطوّر K-AI CONET منصة USAI Wallet، وهي منصة B2B يلتقي فيها المصدّرون والمستوردون، ويتحققون من مستندات الشحن، ويحصلون على الدفع تلقائيًا — دون أسابيع من الانتظار ومكالمات «هل وصل المال؟».",
+w1_h:"مطابقة المشتري والبائع بالذكاء الاصطناعي",w1_p:"شركات موثّقة، تُطابق حسب المنتج والسوق وملف الامتثال.",w2_h:"التحقق من المستندات والشحنة",w2_p:"الفاتورة التجارية وقائمة التعبئة وبوليصة الشحن تُطابق مع سجل الناقل في مكان واحد.",w3_h:"تسوية تلقائية",w3_p:"يُحجز الدفع عند الاتفاق على الصفقة ويُفرج عنه للبائع بعد 48 ساعة من تأكيد الشحن.",
+how_k:"كيف يعمل",how_h:"لا يُدفع إلا عند شحن البضاعة.",how_p:"دفعة المشتري محفوظة بموجب العقد، لا لدينا. بعد تأكيد الشحن، تتيح نافذة 48 ساعة للطرفين الاعتراض — ثم يُدفع للبائع تلقائيًا.",
+p1:"غادرت الشحنة الميناء",p1s:"تمت مطابقة B/L مع سجل الناقل",p2:"دفع تلقائي للبائع خلال 48 ساعة",p2s:"لا حاجة لموافقة يدوية",step:"الخطوة",
+s1_h:"الاتفاق على الصفقة",s1_p:"مطابقة ومحادثة وتأكيد الشروط. تُحجز دفعة المشتري.",s2_h:"الشحن ورفع المستندات",s2_p:"تُرفع C/I · P/L · B/L وتُطابق مع الناقل.",s3_h:"استلام الدفع خلال 48 ساعة",s3_p:"بعد فترة السماح يُفرج عن الدفع — بالتحويل البنكي (T/T) أو على السلسلة.",
+wal_h:"تطبيق واحد للصفقة كاملة.",wal_p:"من أول اتصال حتى الدفع النهائي — المطابقة، والمحادثة مع ترجمة تلقائية، والمستندات، وتتبع الشحنة، والتسوية — بلغة كل طرف.",
+f1_h:"7 لغات",f1_p:"English, 한국어, Español, हिन्दी, العربية, 日本語, 中文. يعمل كل طرف بلغته؛ وتُترجم الرسائل تلقائيًا.",f2_h:"التحويل البنكي أولًا",f2_p:"T/T هو المعيار. التسوية عبر البلوكتشين (USDC على Polygon) اختيارية لمن يرغب.",f3_h:"لا نحتفظ بأموالكم أبدًا",f3_p:"تبقى الأموال بموجب العقد حتى تأكيد الشحن. الشركة ليست أمين حفظ.",
+wal_note:"تعمل USAI Wallet بشكل خاص مع شركاء مدعوين في الولايات المتحدة وكوريا والهند والشرق الأوسط.",
+co_k:"الشركة",co_h:"شركة أمريكية بقاعدة هندسية في كوريا.",co_p:"K-AI CONET LLC مؤسسة في ولاية وايومنغ ومسجلة لدى FinCEN كشركة خدمات مالية (MSB). شركة نيويورك تتولى التسويق والفعاليات؛ وشركة بوسان تطوّر المنتج.",
+hq:"المقر الرئيسي",hq_role:"العمليات الأساسية · الملكية الفكرية · USAI Wallet",ny:"مكتب نيويورك",ny_role:"التسويق · الفعاليات · الشراكات",bs:"البحث والتطوير — بوسان",bs_role:"تطوير المنتج",visit:"زيارة الموقع",here:"أنت هنا",
+ip_h:"الملكية الفكرية",ip_p:"طلب براءة اختراع أمريكية رقم 19/729,125 — التسوية التجارية التلقائية عند التحقق من الشحن. قيد التسجيل؛ وطلبات كورية مودعة لدى KIPO.",cp_h:"الامتثال",cp_p:"MSB مسجلة لدى FinCEN (31000330790661). الأعضاء شركات موثّقة فقط؛ ولا تحتفظ المنصة بأموال العملاء.",
+fo_k:"المؤسس",fo_t:"المؤسس والرئيس التنفيذي",fo_p1:"ثلاثون عامًا من بناء الشركات في البناء والمحتوى والتجارة. عضو مجلس إدارة Seoul Web Fest (2015–2024)؛ مؤسس مهرجاني الويب بالذكاء الاصطناعي في نيويورك وسيول.",fo_p2:"بدأت USAI Wallet من صفقة فشلت عند خطوة الدفع. الهدف بسيط: البائع الذي شحن بضاعته يجب أن يُدفع له — في الموعد، في كل مرة.",
+ct_k:"اتصل بنا",ct_h:"تحدث معنا.",ct_gen:"استفسارات عامة",ct_trade:"التجارة والشراكات",ct_app:"USAI Wallet",rights:"جميع الحقوق محفوظة",pp:"الخصوصية",tos:"الشروط"},
+
+ja:{nav_what:"事業内容",nav_how:"仕組み",nav_wallet:"USAI Wallet",nav_company:"会社情報",nav_contact:"お問い合わせ",login:"会員ログイン",request:"利用のお問い合わせ",
+eyebrow:"グローバルB2B貿易プラットフォーム",h1:"48時間",sub:"貿易代金を船積み後に自動で支払い",sub2:"銀行送金が基本 · ブロックチェーン決済は任意",small:"銀行送金（T/T）が標準 · 貨物が船積みされた時だけ支払い",smallAccent:"USPTO特許出願中 · 世界初",status:"会員制 · 招待制",
+what_k:"事業内容",what_h:"国際貿易の代金を、期日どおりに。",what_p:"K-AI CONETはUSAI Walletを開発しています。輸出者と輸入者が出会い、船積書類を確認し、自動で代金を受け取るB2Bプラットフォームです — 何週間も待つ入金や「入金されましたか？」の電話なしで。",
+w1_h:"AIによるバイヤー・セラーのマッチング",w1_p:"認証済み企業同士を、品目・市場・コンプライアンス情報で結びます。",w2_h:"書類と船積みの確認",w2_p:"コマーシャルインボイス・パッキングリスト・船荷証券を船社の記録と一か所で照合します。",w3_h:"自動決済",w3_p:"取引合意時に代金をロックし、船積み確認の48時間後にセラーへ支払います。",
+how_k:"仕組み",how_h:"貨物が船積みされた時だけ支払い。",how_p:"バイヤーの代金は当社ではなく契約が保管します。船積みが確認されると48時間の異議期間があり、その後セラーに自動で支払われます。",
+p1:"船積み出港を確認",p1s:"B/Lを船社記録と照合",p2:"48時間後にセラーへ自動支払い",p2s:"手動承認は不要",step:"ステップ",
+s1_h:"取引に合意",s1_p:"マッチング・チャットで条件を確定。バイヤーの代金がロックされます。",s2_h:"船積みと書類アップロード",s2_p:"C/I · P/L · B/Lをアップロードし、船社と照合します。",s3_h:"48時間後に受け取り",s3_p:"猶予期間の後、銀行送金（T/T）またはオンチェーンで支払われます。",
+wal_h:"取引のすべてを、ひとつのアプリで。",wal_p:"最初の連絡から最終支払いまで — マッチング、自動翻訳チャット、書類、船積み追跡、決済 — それぞれの言語で。",
+f1_h:"7言語対応",f1_p:"English, 한국어, Español, हिन्दी, العربية, 日本語, 中文. 各当事者が自分の言語で操作し、メッセージは自動翻訳されます。",f2_h:"銀行送金が基本",f2_p:"T/Tが標準です。ブロックチェーン決済（Polygon上のUSDC）は希望するパートナーのみ任意で利用できます。",f3_h:"お客様の資金を預かりません",f3_p:"資金は船積み確認まで契約の下に置かれます。当社はカストディアンではありません。",
+wal_note:"USAI Walletは米国・韓国・インド・中東の招待パートナーと非公開で運用中です。",
+co_k:"会社情報",co_h:"韓国に開発拠点を持つ米国企業。",co_p:"K-AI CONET LLCはワイオミング州で設立され、FinCENにMoney Services Businessとして登録されています。ニューヨーク法人がマーケティングとイベントを、釜山法人が製品開発を担当します。",
+hq:"本社",hq_role:"中核事業 · 知的財産 · USAI Wallet",ny:"ニューヨークオフィス",ny_role:"マーケティング · イベント · 提携",bs:"釜山R&D",bs_role:"製品開発",visit:"サイトを見る",here:"現在のページ",
+ip_h:"知的財産",ip_p:"米国特許出願 19/729,125 — 船積み確認に基づく貿易代金の自動決済。出願中。韓国特許庁（KIPO）にも出願。",cp_h:"コンプライアンス",cp_p:"FinCEN登録MSB（31000330790661）。会員は認証済み企業のみ。プラットフォームは顧客資金を保管しません。",
+fo_k:"創業者",fo_t:"創業者 · CEO",fo_p1:"建設・コンテンツ・貿易の分野で30年にわたり会社を築いてきました。Seoul Web Fest理事（2015–2024）、ニューヨーク・ソウルAI Web Festival創設者。",fo_p2:"USAI Walletは、支払い段階で頓挫した一件の貿易から始まりました。目標は単純です — 船積みを終えたセラーは、期日どおり、必ず代金を受け取るべきだ。",
+ct_k:"お問い合わせ",ct_h:"お気軽にご連絡ください。",ct_gen:"一般",ct_trade:"貿易 · 提携",ct_app:"USAI Wallet",rights:"All rights reserved",pp:"プライバシー",tos:"利用規約"},
+
+zh:{nav_what:"我们的业务",nav_how:"运作方式",nav_wallet:"USAI Wallet",nav_company:"公司",nav_contact:"联系我们",login:"会员登录",request:"申请访问",
+eyebrow:"全球B2B贸易平台",h1:"48小时",sub:"贸易货款在装运后自动放款",sub2:"电汇为基本方式 · 区块链结算可选",small:"银行电汇（T/T）为标准 · 货物装运后才付款",smallAccent:"USPTO专利申请中 · 全球首创",status:"仅限会员 · 邀请制",
+what_k:"我们的业务",what_h:"让国际贸易按时收款。",what_p:"K-AI CONET 开发 USAI Wallet——一个B2B平台：出口商与进口商在此匹配、核验装运单据并自动收款，无需等待数周的货款，也不用再打电话问“钱到了吗？”。",
+w1_h:"AI 买卖家匹配",w1_p:"经认证的企业，按产品、市场与合规档案进行匹配。",w2_h:"单据与装运核验",w2_p:"商业发票、装箱单与提单在同一处与承运人记录核对。",w3_h:"自动结算",w3_p:"达成交易时锁定货款，装运确认48小时后放款给卖家。",
+how_k:"运作方式",how_h:"货物装运后才付款。",how_p:"买家的货款由合约托管，而非我们。装运确认后有48小时窗口供双方提出异议，之后自动付款给卖家。",
+p1:"船舶已离港",p1s:"提单与承运人记录已核对",p2:"48小时内自动付款给卖家",p2s:"无需人工审批",step:"步骤",
+s1_h:"达成交易",s1_p:"匹配、沟通并确认条款，买家货款即被锁定。",s2_h:"装运并上传单据",s2_p:"上传 C/I · P/L · B/L，并与承运人核对。",s3_h:"48小时内收款",s3_p:"宽限期结束后放款——通过银行电汇（T/T）或链上结算。",
+wal_h:"一个应用，完成整笔交易。",wal_p:"从首次联系到最终付款——匹配、自动翻译聊天、单据、货运跟踪与结算——各方使用自己的语言。",
+f1_h:"7种语言",f1_p:"English, 한국어, Español, हिन्दी, العربية, 日本語, 中文。各方使用自己的语言操作，消息自动翻译。",f2_h:"银行电汇优先",f2_p:"T/T 为标准方式。区块链结算（Polygon 上的 USDC）为可选项，供有需要的合作伙伴使用。",f3_h:"我们绝不保管您的资金",f3_p:"资金在装运确认前由合约托管。公司不是托管人。",
+wal_note:"USAI Wallet 目前与美国、韩国、印度及中东的受邀合作伙伴以非公开方式运营。",
+co_k:"公司",co_h:"一家在韩国设有工程基地的美国公司。",co_p:"K-AI CONET LLC 在怀俄明州设立，并在 FinCEN 注册为货币服务企业（MSB）。纽约公司负责市场与活动；釜山公司负责产品开发。",
+hq:"总部",hq_role:"核心运营 · 知识产权 · USAI Wallet",ny:"纽约办公室",ny_role:"市场 · 活动 · 合作",bs:"釜山研发",bs_role:"产品开发",visit:"访问网站",here:"当前页面",
+ip_h:"知识产权",ip_p:"美国实用专利申请 19/729,125——基于装运核验的贸易自动结算。专利申请中；已向韩国特许厅（KIPO）提交申请。",cp_h:"合规",cp_p:"FinCEN 注册 MSB（31000330790661）。会员仅限经认证企业；平台不托管客户资金。",
+fo_k:"创始人",fo_t:"创始人兼CEO",fo_p1:"三十年来在建筑、内容与贸易领域创办企业。首尔网络节（Seoul Web Fest）董事（2015–2024）；纽约与首尔 AI Web Festival 创始人。",fo_p2:"USAI Wallet 源于一笔在付款环节失败的交易。目标很简单：已经发货的卖家，应当按时、每次都收到货款。",
+ct_k:"联系我们",ct_h:"欢迎联系。",ct_gen:"一般咨询",ct_trade:"贸易与合作",ct_app:"USAI Wallet",rights:"版权所有",pp:"隐私",tos:"条款"}
+};
+const RTL=["ar"];
+function apply(l,save){
+  const d=T[l]||T.en;
+  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.getAttribute("data-i");if(d[k]!=null)el.textContent=d[k];});
+  document.documentElement.lang=l;document.documentElement.dir=RTL.includes(l)?"rtl":"ltr";
+  document.getElementById("langCode").textContent=l.toUpperCase();
+  document.querySelectorAll("#langList button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  if(save){try{localStorage.setItem("lang",l)}catch(e){}}
+}
+function detect(){
+  // 1) link parameter (?lang=ko)  2) visitor's own earlier choice  3) device language  4) English
+  const q=new URLSearchParams(location.search).get("lang");if(q&&T[q])return q;
+  try{const s=localStorage.getItem("lang");if(s&&T[s])return s}catch(e){}
+  const prefs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"]);
+  for(const p of prefs){const c=String(p).toLowerCase().split("-")[0];if(T[c])return c;}
+  return "en";
+}
+const list=document.getElementById("langList");
+Object.keys(T).forEach(l=>{const li=document.createElement("li");const b=document.createElement("button");b.type="button";b.dataset.l=l;b.innerHTML="<i>"+l.toUpperCase()+"</i>"+LANGS[l];b.onclick=()=>{apply(l,true);box.classList.remove("open")};li.appendChild(b);list.appendChild(li)});
+const box=document.getElementById("lang");
+box.querySelector("button").onclick=e=>{e.stopPropagation();box.classList.toggle("open")};
+document.addEventListener("click",()=>box.classList.remove("open"));
+apply(detect());
+</script>
+<style>
+.pwa-btn{position:fixed;right:16px;bottom:16px;z-index:60;display:none;align-items:center;gap:8px;padding:11px 16px;border-radius:999px;border:1px solid rgba(246,196,84,.7);background:linear-gradient(180deg,rgba(18,52,140,.96),rgba(6,18,58,.96));color:#fff;font:800 14px/1 Inter,system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 24px rgba(25,212,255,.25);cursor:pointer}
+.pwa-btn img{width:22px;height:22px;border-radius:6px}
+.pwa-btn.show{display:inline-flex}
+.pwa-x{margin-inline-start:4px;opacity:.6;font-size:16px;line-height:1;padding:0 2px}
+.pwa-tip{position:fixed;left:16px;right:16px;bottom:76px;z-index:61;display:none;max-width:420px;margin-inline:auto;padding:16px 18px;border-radius:18px;border:1px solid rgba(25,212,255,.45);background:rgba(6,18,58,.98);color:#eaf0ff;font:600 14.5px/1.55 Inter,system-ui,sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.pwa-tip b{color:#f6c454}
+.pwa-tip.show{display:block}
+</style>
+<button type="button" class="pwa-btn" id="pwaBtn"><img src="/app-icon-192.png" alt=""><span id="pwaLbl">Install app</span><span class="pwa-x" id="pwaX" aria-label="close">×</span></button>
+<div class="pwa-tip" id="pwaTip" role="dialog"></div>
+<script>
+(function(){
+  var L={
+    en:["Install app","On iPhone: tap the <b>Share</b> button at the bottom of Safari, then <b>Add to Home Screen</b>."],
+    ko:["앱 설치","아이폰: 사파리 아래쪽 <b>공유</b> 버튼을 누른 뒤 <b>홈 화면에 추가</b>를 누르세요."],
+    es:["Instalar app","En iPhone: toque <b>Compartir</b> en Safari y luego <b>Añadir a pantalla de inicio</b>."],
+    hi:["ऐप इंस्टॉल करें","iPhone पर: Safari में नीचे <b>Share</b> बटन दबाएँ, फिर <b>Add to Home Screen</b> चुनें।"],
+    ar:["تثبيت التطبيق","على iPhone: اضغط زر <b>المشاركة</b> أسفل Safari ثم <b>إضافة إلى الشاشة الرئيسية</b>."],
+    ja:["アプリをインストール","iPhone：Safari下部の<b>共有</b>ボタン →<b>ホーム画面に追加</b>をタップしてください。"],
+    zh:["安装应用","iPhone：点击 Safari 底部的<b>分享</b>按钮，然后选择<b>添加到主屏幕</b>。"]
+  };
+  function t(){var l=(document.documentElement.lang||"en").slice(0,2);return L[l]||L.en}
+  var btn=document.getElementById("pwaBtn"),lbl=document.getElementById("pwaLbl"),tip=document.getElementById("pwaTip"),x=document.getElementById("pwaX");
+  function paint(){lbl.textContent=t()[0];tip.innerHTML=t()[1]}
+  paint();new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  var standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var hidden=false;try{hidden=(Date.now()-(+localStorage.getItem("pwaHide")||0))<7*864e5}catch(e){}
+  var deferred=null;
+  if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferred=e;if(!standalone&&!hidden)btn.classList.add("show")});
+  window.addEventListener("appinstalled",function(){btn.classList.remove("show");tip.classList.remove("show")});
+  if(ios&&!standalone&&!hidden)btn.classList.add("show");
+  btn.addEventListener("click",function(e){
+    if(e.target===x){btn.classList.remove("show");tip.classList.remove("show");try{localStorage.setItem("pwaHide",Date.now())}catch(_){}return}
+    if(deferred){deferred.prompt();deferred.userChoice.finally(function(){deferred=null;btn.classList.remove("show")})}
+    else{tip.classList.toggle("show")}
+  });
+})();
+</script>
+<!-- Background music: each page has its own track (main / New York / Korea). Off by default; once a visitor turns it on, it stays on across these pages -->
+<style>
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none;width:0;height:0}
+footer{padding-bottom:84px}
+.bgm-btn{position:fixed;left:16px;bottom:16px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid rgba(246,196,84,.7);background:linear-gradient(180deg,rgba(18,52,140,.96),rgba(6,18,58,.96));display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 24px rgba(25,212,255,.25);padding:0}
+.bgm-btn .bars{display:flex;align-items:flex-end;gap:2.5px;height:16px}
+.bgm-btn .bars i{width:2.5px;background:#f6c454;border-radius:2px;opacity:.85}
+.bgm-btn .bars i:nth-child(1){height:7px}.bgm-btn .bars i:nth-child(2){height:13px}.bgm-btn .bars i:nth-child(3){height:16px}.bgm-btn .bars i:nth-child(4){height:10px}.bgm-btn .bars i:nth-child(5){height:6px}
+.bgm-btn.on .bars i{opacity:1;animation:bgmEq 1s ease-in-out infinite}
+.bgm-btn.on .bars i:nth-child(2){animation-delay:.2s}.bgm-btn.on .bars i:nth-child(3){animation-delay:.4s}.bgm-btn.on .bars i:nth-child(4){animation-delay:.6s}.bgm-btn.on .bars i:nth-child(5){animation-delay:.8s}
+.bgm-btn.wait{animation:bgmPulse 1.6s ease-in-out infinite}
+@keyframes bgmEq{0%,100%{height:4px}50%{height:16px}}
+@keyframes bgmPulse{0%,100%{box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 0 0 rgba(246,196,84,.55)}50%{box-shadow:0 12px 30px rgba(0,0,0,.45),0 0 0 9px rgba(246,196,84,0)}}
+@media (prefers-reduced-motion:reduce){.bgm-btn.on .bars i,.bgm-btn.wait{animation:none}}
+</style>
+<button type="button" class="bgm-btn" id="bgmBtn" aria-label="Play music" aria-pressed="false"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></button>
+<audio id="bgmAu" data-src="/bgm-funk-groove.mp3" preload="none" loop></audio>
+<script>
+(function(){
+  var K="bgmState",b=document.getElementById("bgmBtn"),a=document.getElementById("bgmAu"),SRC=a.getAttribute("data-src");a.volume=.5;
+  function load(){try{return JSON.parse(sessionStorage.getItem(K)||"{}")}catch(e){return{}}}
+  function save(on){try{sessionStorage.setItem(K,JSON.stringify({on:on,t:a.currentTime||0,src:SRC}))}catch(e){}}
+  function set(on){b.classList.toggle("on",on);b.classList.remove("wait");b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Pause music":"Play music")}
+  function start(t){if(!a.src)a.src=SRC;if(t){var go=function(){try{a.currentTime=t}catch(e){}};a.readyState>0?go():a.addEventListener("loadedmetadata",go,{once:true})}return a.play()}
+  b.onclick=function(){if(a.paused){start().then(function(){set(true);save(true)}).catch(function(){set(false)})}else{a.pause();set(false);save(false)}};
+  a.addEventListener("play",function(){set(true)});
+  setInterval(function(){if(!a.paused)save(true)},2000);
+  window.addEventListener("pagehide",function(){if(!a.paused)save(true)});
+  var s=load();
+  if(s.on){start(s.src===SRC?s.t:0).then(function(){set(true)}).catch(function(){b.classList.add("wait");b.setAttribute("aria-label","Tap to continue music")})}
+})();
+</script>
+<script src="/scroll-thumb.js" defer></script>
+</body>
+
+</html>

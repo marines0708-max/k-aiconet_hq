@@ -1,10 +1,10 @@
-// K-AI CONET — minimal service worker: network first, cached copy when offline
-const CACHE = "kaiconet-v1";
-const CORE = ["/", "/index.html", "/newyork.html", "/korea.html", "/usai-coin-192.webp", "/usai-coin-384.webp", "/world-map-1056.webp", "/app-icon-192.png"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {})); self.skipWaiting(); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
-self.addEventListener("fetch", e => {
-  const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
-  e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {}); return res; }).catch(() => caches.match(req).then(r => r || caches.match("/index.html"))));
+// 2026-12-19: k-aiconet.com 홈페이지 앱 설치를 끝냈다 — 설치 앱은 USAI Exchange(exchange.k-aiconet.com) 하나.
+// 예전에 등록된 서비스워커가 이 파일을 받으면 캐시를 지우고 스스로 등록을 해제한다.
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", e => {
+  e.waitUntil((async () => {
+    const ks = await caches.keys();
+    await Promise.all(ks.map(k => caches.delete(k)));
+    await self.registration.unregister();
+  })());
 });

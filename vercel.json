@@ -3,32 +3,140 @@
   "rewrites": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "kaiconetwyoming.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "kaiconetwyoming.com"
+        }
+      ],
       "destination": "/index.html"
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "www.kaiconetwyoming.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.kaiconetwyoming.com"
+        }
+      ],
       "destination": "/index.html"
     }
   ],
   "redirects": [
-    { "source": "/k-aiconet-busan-FINAL.html", "destination": "/korea", "permanent": true },
-    { "source": "/k-aiconet-busan-FINAL", "destination": "/korea", "permanent": true },
-    { "source": "/k-aiconet-newyork-FINAL.html", "destination": "/newyork", "permanent": true },
-    { "source": "/k-aiconet-newyork-FINAL", "destination": "/newyork", "permanent": true },
-    { "source": "/kaiconetwyoming-FINAL.html", "destination": "/", "permanent": true },
-    { "source": "/kaiconetwyoming-FINAL", "destination": "/", "permanent": true },
-
-    { "source": "/index_:lang(kr|en|es|hi|ar|ja|zh).html", "destination": "/exchange", "permanent": true },
-    { "source": "/index_:lang(kr|en|es|hi|ar|ja|zh)", "destination": "/exchange", "permanent": true },
-    { "source": "/index_backup_2026-10-20.html", "destination": "/", "permanent": true },
-    { "source": "/index_backup_2026-10-20", "destination": "/", "permanent": true },
-    { "source": "/k-aiconet-busan-EN.html", "destination": "/korea", "permanent": true },
-    { "source": "/k-aiconet-busan-EN", "destination": "/korea", "permanent": true },
-    { "source": "/k-aiconet-busan-EN_backup_2026-10-20.html", "destination": "/korea", "permanent": true },
-    { "source": "/k-aiconet-busan-EN_backup_2026-10-20", "destination": "/korea", "permanent": true },
-    { "source": "/k-aiconet-busan-FINAL_backup_2026-10-20.html", "destination": "/korea", "permanent": true },
-    { "source": "/k-aiconet-busan-FINAL_backup_2026-10-20", "destination": "/korea", "permanent": true }
+    {
+      "source": "/k-aiconet-busan-FINAL.html",
+      "destination": "/korea",
+      "permanent": true
+    },
+    {
+      "source": "/k-aiconet-busan-FINAL",
+      "destination": "/korea",
+      "permanent": true
+    },
+    {
+      "source": "/k-aiconet-newyork-FINAL.html",
+      "destination": "/newyork",
+      "permanent": true
+    },
+    {
+      "source": "/k-aiconet-newyork-FINAL",
+      "destination": "/newyork",
+      "permanent": true
+    },
+    {
+      "source": "/kaiconetwyoming-FINAL.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/kaiconetwyoming-FINAL",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index_:lang(kr|en|es|hi|ar|ja|zh).html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index_:lang(kr|en|es|hi|ar|ja|zh)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index_backup_2026-10-20.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index_backup_2026-10-20",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/k-aiconet-busan-EN.html",
+      "destination": "/korea",
+      "permanent": true
+    },
+    {
+      "source": "/k-aiconet-busan-EN",
+      "destination": "/korea",
+      "permanent": true
+    },
+    {
+      "source": "/k-aiconet-busan-EN_backup_2026-10-20.html",
+      "destination": "/korea",
+      "permanent": true
+    },
+    {
+      "source": "/k-aiconet-busan-EN_backup_2026-10-20",
+      "destination": "/korea",
+      "permanent": true
+    },
+    {
+      "source": "/k-aiconet-busan-FINAL_backup_2026-10-20.html",
+      "destination": "/korea",
+      "permanent": true
+    },
+    {
+      "source": "/k-aiconet-busan-FINAL_backup_2026-10-20",
+      "destination": "/korea",
+      "permanent": true
+    },
+    {
+      "source": "/exchange",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/exchange.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index_backup_2026-12-19_wallet.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index_backup_2026-12-19_wallet",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/app",
+      "destination": "https://exchange.k-aiconet.com",
+      "permanent": false
+    },
+    {
+      "source": "/app/:path*",
+      "destination": "https://exchange.k-aiconet.com",
+      "permanent": false
+    },
+    {
+      "source": "/site.webmanifest",
+      "destination": "https://exchange.k-aiconet.com/manifest.webmanifest",
+      "permanent": false
+    }
   ]
 }
